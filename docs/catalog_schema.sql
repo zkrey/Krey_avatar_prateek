@@ -24,3 +24,22 @@ create index if not exists garments_cloth_type_idx on garments (cloth_type);
 -- Read-only public access for the anon key (browse the catalog). Writes are service-role only.
 alter table garments enable row level security;
 create policy "public read garments" on garments for select using (true);
+
+
+-- ---------------------------------------------------------------------------------------
+-- Taste-probe sessions (closet sandbox paint-test). One row per finished forced-choice
+-- probe: the picks plus the derived taste read. Research capture, separate from the app.
+-- Written by app/taste_store.py (service-role key); see app/taste_core.py for the read.
+create table if not exists taste_sessions (
+    session_id  text primary key,           -- ts_<ms>_<rand> from taste_store.new_session_id()
+    created_at  timestamptz default now(),
+    persona     text,                        -- headline label (e.g. "Minimalist", "Desi Fusion")
+    confidence  float8,                      -- 0..1, mean per-axis margin scaled by decisive volume
+    n_choices   int,                         -- decisive picks (skips excluded)
+    choices     jsonb,                       -- [{winner_id, loser_id}, …] — canonical garment ids
+    axes        jsonb,                       -- per-axis {top, margin, distribution, n}
+    meta        jsonb                        -- ua / timestamp / any client context
+);
+
+-- Writes are service-role only (no public insert); reads are for analysis, not the anon key.
+alter table taste_sessions enable row level security;
