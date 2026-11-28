@@ -1,0 +1,365 @@
+<style>
+:root{
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --color-text-primary:#1A1A2E;
+  --color-text-secondary:#55556A;
+  --color-text-tertiary:#8A8A9A;
+  --color-background-primary:#FFFFFF;
+  --color-background-secondary:#F4F3FA;
+  --color-border-secondary:#E4E2F0;
+  --color-border-tertiary:#ECEBF4;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+.root{padding:1.6rem 1.1rem;font-family:var(--font-sans,sans-serif);max-width:1000px;margin:0 auto;color:var(--color-text-primary);background:var(--color-background-primary);}
+.kicker{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#7F77DD;}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;margin-top:5px;}
+.doc-sub{font-size:12px;color:var(--color-text-secondary);margin-top:4px;line-height:1.55;}
+.note{background:var(--color-background-secondary);border-radius:10px;padding:13px 16px;margin:16px 0;font-size:11.5px;color:var(--color-text-secondary);line-height:1.65;}
+.note strong{color:var(--color-text-primary);font-weight:600;}
+.toc{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:10px;padding:13px 16px;margin:14px 0;column-count:2;column-gap:24px;font-size:11px;color:var(--color-text-secondary);line-height:1.9;}
+.toc b{color:#7F77DD;}
+h2{font-size:14px;font-weight:600;margin:30px 0 12px;letter-spacing:-0.01em;padding-bottom:7px;border-bottom:0.5px solid var(--color-border-tertiary);}
+h2 .n{display:inline-block;font-size:10px;font-weight:600;color:#fff;background:#7F77DD;border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:middle;}
+h3{font-size:12px;font-weight:600;margin:18px 0 9px;}
+p{font-size:11.5px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:9px;}
+p b,li b,td b{color:var(--color-text-primary);font-weight:600;}
+ul{margin:0 0 10px 0;padding-left:0;list-style:none;}
+li{font-size:11.5px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:6px;padding-left:15px;position:relative;}
+li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:#B0AEE8;}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:11px;}
+th{text-align:left;font-size:9.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-tertiary);padding:7px 9px;border-bottom:1px solid var(--color-border-tertiary);}
+td{padding:7px 9px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);line-height:1.45;vertical-align:top;}
+code{font-family:var(--font-mono,ui-monospace,monospace);font-size:10px;background:var(--color-background-secondary);border-radius:4px;padding:1px 5px;color:#3C3489;}
+pre{font-family:var(--font-mono,ui-monospace,monospace);font-size:10px;background:var(--color-background-secondary);border-radius:9px;padding:12px 14px;margin:10px 0 14px;color:#3C3489;line-height:1.55;overflow-x:auto;white-space:pre;}
+.verdict-bake{color:#1D7D58;font-weight:600;}
+.verdict-have{color:#7F77DD;font-weight:600;}
+.verdict-flag{color:#A36F1A;font-weight:600;}
+
+.fork{background:#FFF8EE;border:1px solid #E8C98A;border-radius:12px;padding:15px 16px;margin:14px 0;}
+.fork .fh{font-size:12px;font-weight:600;color:#7A4F12;margin-bottom:4px;}
+.fork .fhs{font-size:11px;color:#8A6A38;line-height:1.5;margin-bottom:11px;}
+.forkcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fopt{background:#fff;border:0.5px solid #E8C98A;border-radius:9px;padding:11px 12px;}
+.fopt.win{border:1.5px solid #1D7D58;}
+.fopt .ot{font-size:11.5px;font-weight:600;color:var(--color-text-primary);}
+.fopt .od{font-size:10px;color:var(--color-text-secondary);margin-top:5px;line-height:1.5;}
+.fopt .pro{font-size:10px;color:#1D7D58;margin-top:6px;line-height:1.4;}
+.fopt .con{font-size:10px;color:#A32D2D;margin-top:3px;line-height:1.4;}
+.hybrid{background:#EEEDFE;border-radius:9px;padding:11px 13px;margin-top:10px;font-size:10.5px;color:#3C3489;line-height:1.55;}
+.hybrid b{color:#2A2470;}
+
+.locked{background:#F2FBF7;border:1px solid #9FD3BC;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:11px;color:#166149;line-height:1.6;}
+.locked b{color:#0F4A37;font-weight:600;}
+.locked .tag{display:inline-block;font-size:9px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#fff;background:#1D7D58;border-radius:5px;padding:1px 7px;margin-right:7px;vertical-align:middle;}
+
+.diagram{background:var(--color-background-secondary);border-radius:12px;padding:18px 14px;margin:14px 0;}
+.layer{display:flex;align-items:stretch;gap:10px;margin-bottom:7px;}
+.rail{width:80px;flex-shrink:0;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:8.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-text-tertiary);padding:4px;line-height:1.3;}
+.nodes{flex:1;display:flex;gap:7px;flex-wrap:wrap;align-content:center;}
+.node{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:8px 10px;flex:1 1 auto;min-width:120px;}
+.node .nt{font-size:10.5px;font-weight:600;color:var(--color-text-primary);}
+.node .nd{font-size:9px;color:var(--color-text-secondary);margin-top:2px;line-height:1.35;}
+.node.green{border-color:#9FD3BC;background:#F2FBF7;}
+.node.violet{border-color:#C5C2F0;background:#F6F5FE;}
+.node.amber{border-color:#E8C98A;background:#FFF8EE;}
+.node.dark{background:#1A1A1A;border-color:#1A1A1A;}
+.node.dark .nt{color:#F5F5F0;}
+.node.dark .nd{color:#A9A9A2;}
+.privacy{font-size:8px;font-weight:600;color:#1D7D58;background:#E3F5EC;border-radius:5px;padding:1px 6px;display:inline-block;margin-top:5px;}
+.flowdown{text-align:center;color:#B0AEE8;font-size:13px;line-height:1;margin:1px 0 1px 90px;}
+
+.gate{display:flex;align-items:stretch;gap:10px;margin:8px 0;}
+.gate .gn{width:80px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:9px;padding:8px 4px;font-size:9px;font-weight:600;line-height:1.3;}
+.gate.s0 .gn{background:#F2FBF7;color:#166149;border:1px solid #9FD3BC;}
+.gate.s1 .gn{background:#FFF8EE;color:#7A4F12;border:1px solid #E8C98A;}
+.gate.s2 .gn{background:#F6F5FE;color:#3C3489;border:1px solid #C5C2F0;}
+.gate .gb{flex:1;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:9px;padding:9px 12px;}
+.gate .gb .gt{font-size:11px;font-weight:600;color:var(--color-text-primary);}
+.gate .gb .gd{font-size:10px;color:var(--color-text-secondary);margin-top:3px;line-height:1.5;}
+.gate .gb .gf{font-size:9.5px;color:#A32D2D;margin-top:4px;}
+.gate .gb .gf b{color:#8A2323;}
+.gatecost{font-size:8.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;margin-top:4px;}
+
+.banner{background:#FFF8EE;border:1px solid #E8C98A;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:10.5px;color:#7A4F12;line-height:1.6;}
+.banner b{color:#5A3A0A;}
+.callout{background:var(--color-background-secondary);border-radius:9px;padding:11px 14px;margin:10px 0;font-size:10.5px;color:var(--color-text-secondary);line-height:1.6;}
+.callout b{color:var(--color-text-primary);}
+.formula{background:#1A1A1A;border-radius:9px;padding:12px 15px;margin:10px 0;font-family:var(--font-mono,monospace);font-size:10.5px;color:#F5F5F0;line-height:1.6;}
+.formula .hl{color:#B0AEE8;}
+.foot{background:var(--color-background-secondary);border-radius:10px;padding:14px 16px;margin-top:14px;font-size:11px;color:var(--color-text-secondary);line-height:1.65;}
+.foot strong{color:var(--color-text-primary);font-weight:600;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:680px){.two,.forkcols{grid-template-columns:1fr;}.toc{column-count:1;}.gate{flex-direction:column;}.gate .gn{width:100%;}}
+</style>
+
+<div class="root">
+<div class="kicker">Krey sub-project · avatar / digital twin backend · slots into the reference architecture</div>
+<div class="doc-title">Krey — Avatar Sub-Project: Twin Extraction &amp; Generative Render</div>
+<div class="doc-sub">Engineering spec for the avatar workstream taken over after Mikhaile's departure. It resolves the reference architecture's §2 render fork, slots her Capture Pipeline Spec in as the validated front-end, and bakes in an input-eligibility cascade so random / misleading / inappropriate uploads never reach the GPU. Read alongside <code>krey_reference_architecture.html</code> (systems + cost), <code>krey_m1_master_spec_backend_handoff.html</code> (§7 guardrail, §8b render_jobs), and <code>krey_backend_data_model.html</code>. Kept in lockstep with all three.</div>
+
+<div class="note"><strong>The one-sentence decision this doc locks.</strong> Generative diffusion try-on (B) renders the picture; a separate rule-computed fit-score answers "does it fit"; true 3D drape (A) is deferred to the M2 made-to-measure tier where fit-truth is the paid product. Everything downstream — cost, data need, privacy surface, build order — follows from that. Her whole capture pipeline survives the decision and feeds it with zero waste.</div>
+
+<div class="toc">
+<b>1</b> §2 resolved — the render decision &nbsp;&middot;&nbsp;
+<b>2</b> Two services — the split &nbsp;&middot;&nbsp;
+<b>3</b> The validated front-end (her capture pipeline) &nbsp;&middot;&nbsp;
+<b>4</b> Service A contract — twin extraction &nbsp;&middot;&nbsp;
+<b>5</b> Service B contract — render + fit-score &nbsp;&middot;&nbsp;
+<b>6</b> The eligibility cascade — make the input earn the render &nbsp;&middot;&nbsp;
+<b>7</b> GPU cost model, corrected &nbsp;&middot;&nbsp;
+<b>8</b> Model selection &nbsp;&middot;&nbsp;
+<b>9</b> Data &amp; training &nbsp;&middot;&nbsp;
+<b>10</b> Retention, privacy &amp; invariants &nbsp;&middot;&nbsp;
+<b>11</b> Inherited stack &nbsp;&middot;&nbsp;
+<b>12</b> Repo handover notes &nbsp;&middot;&nbsp;
+<b>13</b> Reconciliation items &nbsp;&middot;&nbsp;
+<b>14</b> Build sequence &nbsp;&middot;&nbsp;
+<b>15</b> Open items
+</div>
+
+<h2><span class="n">1</span>§2 resolved — the render decision</h2>
+<p>The reference architecture flagged §2 as "the one decision nobody made explicitly." Mikhaile's <b>Pivot</b> page recorded the intent — "from the initial 3D avatar to a more 2D one for the MVP" — but left the approach blank, and her accuracy ledger still listed "cloth drape physics · mesh construction" as the landmark downstream use. So the fork was never formally closed. It is closed here.</p>
+
+<div class="fork">
+<div class="fh">⚑ Render engine — the fork, now decided</div>
+<div class="fhs">Drives per-render GPU-seconds (the 94–98% cost lever), whether a 3D asset is needed per garment, and how truthful the fit story is.</div>
+<div class="forkcols">
+<div class="fopt">
+<div class="ot">A · 3D mesh + cloth-sim + Blender</div>
+<div class="od">Fit a parametric body (SMPL) from measurements; model each garment in 3D; physics-drape; photorealistic render.</div>
+<div class="pro">+ True-to-body drape — strongest fit signal.</div>
+<div class="con">− A 3D asset per garment = an unpriced content op that doesn't scale to open inventory. Heaviest GPU-seconds. Slow to ship.</div>
+</div>
+<div class="fopt win">
+<div class="ot">B · Generative diffusion try-on &nbsp;<span class="verdict-bake">← CHOSEN for M1</span></div>
+<div class="od">Person photo + 2D garment photo (both already held) → composited render. No mesh, no cloth-sim, no per-garment 3D asset.</div>
+<div class="pro">+ Uses photos you already hold; far fewer GPU-seconds; scales to unlimited inventory; ships in weeks by wrapping an existing model.</div>
+<div class="con">− Visual approximation: identity/garment consistency and literal fit are weaker → handled by the decoupled fit-score + fine-tune.</div>
+</div>
+</div>
+<div class="hybrid"><b>The decouple that makes it work:</b> split the one job into two cheap ones. <b>"Show me on me"</b> → generative render (B). <b>"Does it fit me"</b> → a separate score computed with no render at all, from measurements × garment metadata (size, cut, stretch). You keep the entire fitting-room value prop without paying for 3D drape — and the flattering render is never allowed to override the fit-score's caution (that would be the dark-pattern version of ourselves).</div>
+</div>
+
+<div class="locked"><span class="tag">Locked</span><b>M1 render = generative (B) + rule-computed fit-score. 3D (A) reserved for premium / fit-critical surfaces post-launch</b> — premium subscriber tier · B2B in-store · made-to-measure — where literal fit-accuracy is the paid product and justifies A-grade precision. Her capture output plugs into both. See §1.1.</div>
+
+<h3>1.1 · Post-launch phasing — Path A as the premium tier</h3>
+<p>B ships now; A is built later, gated on <b>enough accumulated images + social-media access</b> to train it (consented user photos + Instagram own-posts, per her §7 accuracy roadmap). B is the wedge that accumulates that data. When A arrives it is not a replacement — it is a <b>paid upgrade</b> that monetises three ways off one 3D pipeline:</p>
+<ul>
+<li><b>Premium subscription tier + subscriber tag.</b> True-to-body 3D drape sits above Unlimited as a status tier; the tag is aspirational ("the premium twin"), framed as status not scrutiny — same pattern as the verified tick. Annual only, per locked decisions (no monthly).</li>
+<li><b>B2B in-store (Magic Mirror).</b> A-grade precision bakes into the experience-store design and sells at a higher cost — the physical surface where fit-truth commands a premium and twin-verified purchases drive returns to near-zero.</li>
+<li><b>Made-to-measure.</b> The M2 tailor marketplace is the third A consumer — the 5-photo + height pipeline already captures what a tailor needs; no new collection.</li>
+</ul>
+<div class="callout"><b>Pipeline mapping.</b> One 3D pipeline, three revenue surfaces (consumer status tier · B2B store · made-to-measure), all deferred until the data to build A exists. The generative-first launch is what earns that data — so the phasing is self-funding: B grows the user base and the image corpus, which unlocks A, which upsells the same users and powers the B2B line.</div>
+
+<h2><span class="n">2</span>Two services — the split</h2>
+<p>What reads as one "avatar backend" is two workloads with different cost profiles, vendors and lifecycles. Keep them separate so either can be swapped without touching the other. They map exactly onto the reference architecture's existing boxes — nothing new in scope, just the deployment shape of what's already specced.</p>
+
+<div class="diagram">
+<div class="layer">
+<div class="rail">Client · on-device</div>
+<div class="nodes">
+<div class="node green"><div class="nt">Capture + local store</div><div class="nd">5 photos in app-private sandbox · never auto-uploaded</div></div>
+<div class="node green"><div class="nt">Pose est. → 17 keypoints</div><div class="nd">MediaPipe · <span class="privacy">keypoints leave, not photos-by-default</span></div></div>
+<div class="node green"><div class="nt">Stage-0 screen</div><div class="nd">no-human / blur / exposure reject · ~₹0</div></div>
+</div>
+</div>
+<div class="flowdown">↓</div>
+<div class="layer">
+<div class="rail">Service A · CPU</div>
+<div class="nodes">
+<div class="node violet"><div class="nt">Twin Extraction / measurement + guardrail engine</div><div class="nd">Stage-1 vet · keypoints→proportions · skin/hair/eye per-attribute detection · aggregation · accuracy ledger → <code>body_models</code></div></div>
+</div>
+</div>
+<div class="flowdown">↓</div>
+<div class="layer">
+<div class="rail">Service B · GPU</div>
+<div class="nodes">
+<div class="node amber"><div class="nt">VTO Render worker (Stage-2)</div><div class="nd">generative try-on · token-gated · graded fidelity · serverless GPU spin-up/down</div></div>
+<div class="node violet"><div class="nt">Fit-score engine</div><div class="nd">measurements × garment metadata → verdict · <b>no GPU</b></div></div>
+</div>
+</div>
+<div class="flowdown">↓</div>
+<div class="layer">
+<div class="rail">Data</div>
+<div class="nodes">
+<div class="node"><div class="nt">Postgres + pgvector</div><div class="nd">body_models · personas · embeddings (Supabase)</div></div>
+<div class="node"><div class="nt">Object storage (R2)</div><div class="nd">render outputs · assets · zero egress</div></div>
+<div class="node"><div class="nt">Queue (Upstash Redis)</div><div class="nd">absorbs render bursts</div></div>
+</div>
+</div>
+</div>
+
+<table>
+<tr><th>This sub-project</th><th>= reference-architecture box</th><th>= master-spec entity</th></tr>
+<tr><td><b>Service A</b> — Twin Extraction</td><td>Measurement + guardrail engine (keypoints → proportions → cross-check)</td><td>§7 guardrail cross-check → <code>body_models</code></td></tr>
+<tr><td><b>Service B</b> — VTO Render worker</td><td>Render workers + queue</td><td>§8b <code>render_jobs</code> · <code>outfits.vto_result_url</code></td></tr>
+<tr><td><b>Fit-score engine</b></td><td>(the decouple; rule engine, no render)</td><td>writes <code>outfits.fit_score</code></td></tr>
+</table>
+<div class="callout"><b>Current team flow — two parallel lanes converge on VTO.</b> <b>Mick's avatar build</b> = Service A (the twin: <code>body_models</code>, measurements, attributes), now being taken over. <b>Sohan's clothing-fit work</b> = the garment side + the fit-score engine (size charts, cut, stretch → verdict), running in parallel. <b>VTO = the two combined:</b> the generative render composites Mick's person-representation with Sohan's garment, and the fit-score joins Mick's measurements to Sohan's garment metadata. The §1 decouple isn't new scope — it's the seam where the two lanes already meet, which is why keeping A and B separable also keeps the two owners separable.</div>
+
+<h2><span class="n">3</span>The validated front-end — her capture pipeline, reused whole</h2>
+<p>The <code>Krey_Avatar_Capture_Pipeline_Spec</code> is a mostly-complete, doctrine-aligned spec for Service A's capture half. It is adopted wholesale — not rebuilt — because it independently landed on the pretrained-keypoints + declared-anchor + confirm-step approach and its core insight is what makes B cheap. Retained in full:</p>
+<ul>
+<li><b>Aggregation math</b> — per-photo accuracy separated from aggregate recognition; 5 independent photos shrink variance by 1/√N, so a <b>65% per-photo reading aggregates to ~84%</b>. We never needed an accurate model — we needed enough photos + averaging.</li>
+<li><b>5-photo format</b> — P1 front / P2 left / P3 right / P4 back / P5 face close-up, each mapped to landmark coverage + attribute use. P5 is critical (eye colour, cleanest skin sample, hairline boundary).</li>
+<li><b>Game-theory identity resolution</b> — weighted multi-signal scoring (occurrence 40 / centre 25 / bbox-size 20 / pose-match 15) picks the user among multiple faces; 3-way tree: silent auto / tap-to-identify (+10 tokens) / targeted retake.</li>
+<li><b>Per-attribute detection</b> — skin tone in LAB → Monk 10-scale, lighting-weighted average, std-dev confidence; hair colour with grey-world cast removal; geometric hair-boundary (adjacent-person exclusion); eye colour with Indian dark-brown prior.</li>
+<li><b>Accuracy ledger + confidence formula</b> — per-attribute floors/targets, confirmed-by-user flags, overall confidence (never surfaced), re-capture nudge under 0.60.</li>
+</ul>
+<div class="callout"><b>Naming note, for the record:</b> the "game theory" here is ensemble aggregation + weighted-signal identity resolution + incentive design. The label is immaterial; the mechanism is exactly right, and the aggregation is load-bearing for the cost model in §7.</div>
+<p><b>The connecting element:</b> under B, the 5-photo capture does triple duty — (1) aggregation → robust attributes for the fit-score + reco layer at ~84%, (2) 17 keypoints → proportions for the fit-score, (3) the real photo pixels → the conditioning input the generative model renders on. Choosing B consumes every part of her work.</p>
+
+<h2><span class="n">4</span>Service A contract — twin extraction</h2>
+<p>Runs once at onboarding (and on re-capture nudges). Light compute, mostly CPU. Emits a compact <code>body_models</code> record — the twin — with a confidence on every field so the frontend only ever prompts when genuinely uncertain (the doctrine-correct version of the "confirm your data" screen: pre-fill everything, tax the user only below threshold).</p>
+<pre>POST /twin/extract        // after Stage-0 + Stage-1 pass (see §6)
+in :  { user_id, photos[5]:ref, keypoints_17,
+        declared:{ height, weight, body_type, gender, dob } }
+out:  body_models {
+        monk_tone:      { value:1-10, confidence, confirmed_by_user },
+        hair_colour:    { value, confidence, confirmed_by_user },
+        hair_texture:   { value, confidence },
+        eye_colour:     { value, confidence },
+        landmarks_17:   { coverage_pct, positions[] },
+        measurements:   { shoulder, bust, waist, hip, inseam, ...
+                          each: { value_cm, confidence } },   // scale-anchored on declared height
+        declared:       { ...echoed... },
+        overall_confidence: float,      // never surfaced to user
+        eligibility:    { passed:bool, stage:0|1|2, quality_flags[] }
+      }</pre>
+<div class="callout">Two rules carried from the reference architecture: declared <b>height is the scale anchor</b> (monocular measurement is scale-ambiguous without it), and declared <b>body_type is a cross-check</b>, not the source of truth. Weight-over-time later recalibrates measurements via the §7 guardrail — no new collection.</div>
+
+<h2><span class="n">5</span>Service B contract — render + fit-score</h2>
+<p>Two calls, deliberately independent. The fit-score is cheap and always runs; the render is expensive and token-gated, and only fires after the eligibility cascade (§6) and the <code>canRender</code> chokepoint clear.</p>
+<pre>POST /fit/score           // no GPU — rule engine
+in :  { twin_id, garment:{ size_chart, cut, fabric_stretch } }
+out:  { verdict:"fits"|"snug"|"size_up"|"size_down",
+        regions:[{ area, note }], confidence }
+
+POST /render/tryon        // GPU — via queue, token-gated
+in :  { twin_id, user_image_ref, garment_image_ref, fidelity_tier }
+out:  { vto_result_url,            // → R2 → CDN → reveal
+        render_seconds, model_version }
+gate: canRender = auth && dob_ok && eligibility.passed && tokens_ok</pre>
+<div class="banner"><b>Hard guardrail.</b> The render flatters; the fit-score tells the truth. When they disagree, the fit-score's caution wins the copy — a snug garment is never sold as a clean fit because the picture looks good. This protects the exact wear/save/skip signal the V2 engine will run on.</div>
+
+<h2><span class="n">6</span>The eligibility cascade — make the input earn the render</h2>
+<p>Because GPU is 94–98% of the bill, the governing principle is: <b>nothing reaches the GPU until progressively-more-expensive-but-still-cheap checks confirm it deserves the spend.</b> Random, misleading, dismal, or inappropriate inputs — a dog, a wall, a blurred mess, someone else's face, an NSFW image — die upstream at ~₹0. GPU runs last, never first. Cost-defense and safety-defense are the <b>same gate</b>, enforced once at <code>canRender</code> (Invariant 2), so every new entry point is cheap and safe by construction.</p>
+
+<div class="gate s0">
+<div class="gn">STAGE 0<br>SCREEN<div class="gatecost" style="color:#1D7D58">~₹0 · device</div></div>
+<div class="gb"><div class="gt">On-device, instant</div><div class="gd">No face / no human silhouette (dog, wall, object); severe blur, over/under-exposure, low-res. Reuses her Outcome-C "no face" + lighting-quality scoring — promoted from soft nudge to hard gate.</div><div class="gf"><b>Fail →</b> retake coach ("that one was a little dark — try again? +15 tokens waiting"). Garbage never even uploads.</div></div>
+</div>
+<div class="gate s1">
+<div class="gn">STAGE 1<br>VET<div class="gatecost" style="color:#7A4F12">cheap · CPU</div></div>
+<div class="gb"><div class="gt">Cloud CPU, no GPU</div><div class="gd">NSFW/inappropriate; not-the-account's-person (friend, celebrity, random face); same-person-across-5 fails; likely-minor face vs declared DOB; quality still too poor to render well. This is the real gate — Stage 0 is spoofable client UX.</div><div class="gf"><b>Fail →</b> retake, hard block (safety), or route to review. Age signal feeds the DOB/parental flow, never an automated verdict.</div></div>
+</div>
+<div class="gate s2">
+<div class="gn">STAGE 2<br>RENDER<div class="gatecost" style="color:#3C3489">₹ · GPU</div></div>
+<div class="gb"><div class="gt">Cloud GPU — only reached if 0 + 1 pass</div><div class="gd">Even here, spend is <b>graded by input trust</b>: high confidence → full fidelity; uncertain → the cheap fast-mode render already reserved for guests, or a cached proxy; low → no render, coach a retake.</div></div>
+</div>
+
+<div class="callout"><b>Five connecting elements that make this nearly free to build:</b>
+<ul>
+<li><b>Her ledger IS the cost governor.</b> "Random/garbage" is just low confidence + failed detections — the number she already computes. Wire the confidence ledger to the GPU dial; don't build a new garbage-detector.</li>
+<li><b>Graded, not binary.</b> GPU-seconds spent in proportion to how likely the render is to delight vs be rejected. The two fidelity tiers (guest fast-mode vs full) already exist — just route low-trust inputs down the cheap lane.</li>
+<li><b>A rejected render is 100% wasted GPU.</b> Quality-gating before the render prevents double-spend even from earnest users with bad lighting — it pays for itself on your best users, not just trolls.</li>
+<li><b>Close the token leak.</b> Capture tokens (+20 first photo, +15 each) currently reward a troll uploading 5 dog photos. Fix: tokens accrue but stay <b>held/unclaimed until the input passes the validity gate</b> (extends the existing "locked until account created" rule). Garbage earns nothing.</li>
+<li><b>Perceptual-hash dedup.</b> Re-submitting the same input returns a cached result, not a fresh render.</li>
+</ul></div>
+
+<div class="banner"><b>Three honest caveats — do not skip.</b> (1) An over-aggressive quality gate is a <b>discrimination vector</b> — if "low quality" disproportionately fails darker-skinned users in poor light you've built a bias engine and a churn engine; thresholds must be calibrated on the best available consented Indian set (pilot / synthetic pre-launch; real users + NIFT post-launch) and the fail path must always be gentle coaching, never a wall. (2) Face-based <b>age estimation is unreliable and legally fraught</b> — one signal that routes to review only, never the compliance story (it's a standing counsel item under adults-only-in-practice). (3) <b>Client checks are spoofable</b> — Stage 0 is a cost/UX optimisation, Stage 1 server-side is the security boundary.</div>
+
+<h2><span class="n">7</span>GPU cost model, corrected</h2>
+<p>The reference architecture's §9–§10 implicitly assume <b>every request = one full render</b>. With the cascade, that is pessimistic. Two multipliers pull the projected bill below the §9 ceiling and make it honest:</p>
+<div class="formula">effective_gpu_cost ≈ requests <span class="hl">× P(passes gate)</span> <span class="hl">× gpu_seconds(fidelity_tier)</span></div>
+<table>
+<tr><th>Term</th><th>Effect</th><th>Source</th></tr>
+<tr><td><b>P(passes gate)</b> &lt; 1</td><td>Garbage / random / inappropriate inputs cost ~₹0 (die at Stage 0/1). The "valid-render rate."</td><td>Cascade §6</td></tr>
+<tr><td><b>gpu_seconds(tier)</b></td><td>Low-trust inputs render at a fraction of full GPU-seconds (fast-mode / proxy). The "fidelity mix."</td><td>Graded fidelity §6</td></tr>
+<tr><td>base gpu_seconds/render</td><td><span class="verdict-flag">Still a placeholder.</span> The 30s figure assumes Path A; under B it is materially lower — <b>benchmark before trusting any number.</b></td><td>Ref-arch §3</td></tr>
+</table>
+<div class="callout">So the cost model this sub-project hands to finance takes <b>valid-render rate</b> and <b>fidelity mix</b> as inputs — not a flat renders/user × full-cost. And the ₹999/yr Unlimited price stays <b>reasoned-not-validated</b> until B is benchmarked on one E2E L4; that benchmark is the gate on every downstream number.</div>
+
+<h2><span class="n">8</span>Model selection</h2>
+<table>
+<tr><th>Job</th><th>Approach</th><th>Note</th></tr>
+<tr><td>Pose / keypoints</td><td>MediaPipe (on-device)</td><td>Free, fast, the privacy boundary. No training.</td></tr>
+<tr><td>Skin tone (Monk)</td><td>Deterministic LAB → nearest MST swatch</td><td>Colour math, not ML. Feeds palette/reco, not the render.</td></tr>
+<tr><td>Hair / eye colour</td><td>VLM zero-shot, confidence-gated</td><td>Confirm-step handles misses. Upgrade to a small classifier only if flaky.</td></tr>
+<tr><td>VTO render</td><td>Pretrained generative try-on (IDM-VTON / OOTDiffusion / CatVTON class)</td><td><span class="verdict-flag">Pull current best-in-class at build time</span> — the landscape moves monthly; do not hard-commit now. Optional fine-tune §9.</td></tr>
+<tr><td>Fit-score</td><td>Rule engine (measurements × garment metadata)</td><td>No model, no GPU.</td></tr>
+</table>
+<p><b>Nothing is trained from scratch.</b> Every learned component is pretrained or deterministic — which is precisely why the "how do we get images to train" blocker dissolves (§9, §12).</p>
+
+<h2><span class="n">9</span>Data &amp; training</h2>
+<p>From-scratch training is off the table on both sides. The only data needs are small:</p>
+<ul>
+<li><b>Extraction calibration</b> — a few hundred-to-low-thousand consented, labelled images across the Monk range and Indian body types, to calibrate the deterministic/pretrained readings. Not a training corpus.</li>
+<li><b>Optional VTON fine-tune</b> — the base try-on model under-represents Indian garments (saree drape, kurta, dupatta, lehenga); a modest fine-tune on your catalogue closes the fidelity gap. Only if benchmarks show it's needed — budget for it, don't assume the base model handles a saree.</li>
+</ul>
+<div class="callout"><b>Timing — do not gate the early build on data.</b> The M1 launch build needs <b>almost no data</b>: pretrained keypoints + deterministic colour + confidence-gated confirm work out of the box. Calibration data <b>accrues after launch</b>, in this order: consented user photos (the accumulating engine) → social-media access (Instagram own-posts, +8–12% skin per her §7 roadmap) → <b>NIFT</b>. NIFT consent realistically lands at or after launch, so treat it as a post-launch validation partner, <b>not an early dependency</b>. This same accumulation is exactly what unlocks Path A (§1.1) — so the data you gather to tighten B is the data that pays for A.</div>
+
+<h2><span class="n">10</span>Retention, privacy &amp; invariants — two regimes</h2>
+<p>Privacy is governed by <b>two distinct regimes, decided by consent + purpose</b> — <i>why</i> the capture was given — not by file type. The same photo is treated differently depending on whether the user volunteered it for a stated purpose. This is the line data-protection regimes (DPDP included) actually turn on, and it dissolves the apparent conflict between "photos must not sit on a server" and a cloud render pipeline.</p>
+
+<h3>10.1 · Scan-a-fit — zero-retention, on-device only</h3>
+<p>A garment scanned in the wild (a shop, a friend's outfit) is an <b>incidental</b> capture — the user never signed up to hand over that frame, and bystanders / location are in it. Segmentation runs on-device; <b>only the garment vector leaves</b>; the source frame is never written to phone storage and never touches the server. Nothing to store because nothing was consented for storage — the strict invariant, honored literally.</p>
+<div class="callout"><b>Status: unbuilt, unowned, a separate future workstream — not derived from Mikhaile's twin work.</b> Hers was body-part measurement on a consented photo; this is on-device garment isolation with zero retention — different model, regime and surface. Scope and staff it fresh when it comes up; if something scan-a-fit-shaped turns up in her repos, that's a surprise to inspect, not a shortcut. On-device garment segmentation is real engineering — budget it as its own model, and never let it "temporarily" send frames to a server (the exact drift the invariant exists to prevent).</div>
+
+<h3>10.2 · Twin / VTO — consented, stored, purpose-bound</h3>
+<p>A user who <b>voluntarily</b> uploads photos to build their avatar has consented to exactly that. Here photos <b>go to the server and are retained</b> — because retention has genuine downstream purpose: fit-scoring, render-quality, and the generative→3D graduation over time (Path A, §1.1, needs the accumulated corpus — you can't train tomorrow's 3D twin on data discarded today). Slice 1 and all of Mikhaile's work live here, and this flow is <b>meant</b> to reach the server. No transit-only gymnastics needed: the photo is stored because storage was consented for a stated purpose.</p>
+<p>Because this regime stores biometric-grade data long-term, three things are <b>hard build constraints</b>, not good practice:</p>
+<ul>
+<li><b>Consent must name the retention and the 3D use, specifically.</b> "Build my avatar" is not consent to "retain my body photos to train a future 3D model." DPDP is purpose-bound: the notice must state photos are stored, for fit / render / quality, <b>and</b> that they help build a future enhanced twin — consent to the roadmap, captured at upload, or the corpus can't lawfully fund Path A later.</li>
+<li><b>The 3D graduation is its own consent gate, not silent reuse.</b> Repurposing stored photos to train Path A is a new purpose. Cleanest: the premium-tier upgrade <b>is</b> the re-consent moment — "use my photos to build my 3D twin" — so the status upgrade and the data-use upgrade are one tap.</li>
+<li><b>Minors' photos never enter the retained store.</b> A stored, long-lived face + body corpus is the most sensitive thing Krey holds — this is why adults-only-in-practice holds. <code>cBehav=false</code> is not enough; minor captures must not persist for training at all.</li>
+<li><b>Age policy is jurisdiction-keyed.</b> The gate resolves the minor rule from <code>POLICY[jurisdiction]</code>, populated for India only in M1 (<code>jurisdiction='IN'</code>, fixed via <code>M1_JURISDICTION</code>); every other jurisdiction <b>default-denies</b>. The India row <b>blocks minors even with verifiable parental consent</b> — DPDP §9 would permit consent, but §10.2's no-persistence rule for minor captures is stricter, and the stricter rule wins (law sets the floor; product policy sits above it). Real country-detection (billing / SIM / declared residence) and additional policy rows are a post-launch, <b>counsel-gated</b> workstream — the code is shaped to hold whatever counsel decides; it does not decide the law.</li>
+</ul>
+<div class="callout"><b>Inputs vs outputs — don't conflate.</b> Derive-and-discard governs raw captures under consented retention windows (Service A still emits the compact <code>body_models</code> as the durable artifact). The render <b>output</b> (you wearing the garment, in R2) is a <b>user artifact</b> — content the user chose to create and keep, under retention / consent — categorically different from hoarding raw captures.</div>
+<p>Carried across both regimes: <b>Invariant 1</b> — no biometric, no render without account + verified DOB, enforced at the single <code>canRender</code> chokepoint. <b>DPDP</b> — India-hosted compute (E2E) for residency; the consent wording is a counsel item, not code — this doc flags the requirement, counsel drafts the clause.</p>
+
+<h2><span class="n">11</span>Inherited stack</h2>
+<p>Adopted unchanged from the reference architecture — no re-litigation. FastAPI modular monolith + two async workers (GPU render queue; sync/guardrail), <b>not microservices</b>. India-hosted serverless GPU <b>E2E Networks L4 (₹49/hr)</b> for residency + latency. Cloudflare R2 (zero egress), Supabase Postgres + pgvector, Upstash Redis queue, Groq LLM stylist, BunnyCDN. GPU dominates cost regardless of these picks, so they're hygiene, not the lever.</p>
+
+<h2><span class="n">12</span>Repo handover notes</h2>
+<p>Pending Mikhaile's full Git handover, from the Notion trail:</p>
+<table>
+<tr><th>Repo</th><th>What it is</th><th>Disposition under B</th></tr>
+<tr><td><code>zkrey/BodyPartsSegmentation</code></td><td>CV.1.1 — from-scratch instance-segmentation trainer (Mask R-CNN / U-Net / DeepLabV3+ / HRNet) for precise body-part masks → measurements. Path A. <b>This was the blocker</b> (needs a pixel-annotated body-part dataset that doesn't exist off-the-shelf).</td><td><span class="verdict-flag">Largely superseded</span> by pretrained keypoints. Don't continue the training effort — the blocker disappears rather than gets solved.</td></tr>
+<tr><td><code>zkrey/UserImageProcessing</code></td><td>CV.1.2 — feature extraction + preprocessing.</td><td><span class="verdict-have">Salvage candidate</span> — LAB conversion, skin cropping, lighting-quality scoring may be reusable in Service A. Confirm on handover.</td></tr>
+</table>
+
+<h2><span class="n">13</span>Reconciliation items</h2>
+<ul>
+<li><b>Token numbers.</b> Her capture ladder (~105 from photos, ~205 with confirms + vitals) vs the locked economy (<code>GRANT=100</code>, ~105 capture ladder). Close; one-line reconcile at the token pass. The eligibility-gate token-hold (§6) folds in here.</li>
+<li><b>Ledger language.</b> The accuracy ledger's "cloth drape physics · mesh construction" downstream use is Path-A residue — update to the B render path + fit-score.</li>
+<li><b>Lockstep.</b> When Service A/B contracts freeze, propagate to master spec (§7/§8b), data model (<code>body_models</code>, <code>outfits.fit_score</code>), and analytics (extraction + render events).</li>
+</ul>
+
+<h2><span class="n">14</span>Build sequence — cheapest slice first</h2>
+<table>
+<tr><th>#</th><th>Slice</th><th>Why first</th></tr>
+<tr><td>1</td><td><b>Skin-tone extraction</b> end-to-end (photo → Monk value) on serverless GPU/CPU</td><td>Deterministic, no training, lowest-risk — proves the whole toolchain (account, deploy, API, cost) on the cheapest piece.</td></tr>
+<tr><td>2</td><td><b>Measurement engine</b> (keypoints + declared → measurements) + accuracy ledger</td><td>Completes Service A. Still no GPU render.</td></tr>
+<tr><td>3</td><td><b>Eligibility cascade</b> (Stage 0/1) + token-hold</td><td>Must exist before any GPU spend — it's the cost/safety gate.</td></tr>
+<tr><td>4</td><td><b>Benchmark</b> generative try-on GPU-seconds on one E2E L4 → rebuild §7 cost + validate ₹999</td><td>Gate on every cost number. Do before wiring the render into the app.</td></tr>
+<tr><td>5</td><td><b>Wire Service B</b> (render worker + fit-score) behind <code>canRender</code></td><td>The core wow, last — once inputs are gated and cost is known.</td></tr>
+</table>
+<div class="callout"><b>Buildable by Claude Code</b> — FastAPI monolith, measurement engine, render worker, cascade, and the E2E/Supabase/R2/Upstash plumbing, step by step, with you creating accounts and holding keys. The one thing it couldn't decide — §2 — is now decided, so it has a target to build against.</div>
+
+<h2><span class="n">15</span>Open items</h2>
+<ul>
+<li>Benchmark generative GPU-seconds on one E2E L4; rebuild §7 and validate ₹999 (slice 4).</li>
+<li>Pick the specific VTON base model at build time (current best-in-class).</li>
+<li>Full Git handover from Mikhaile → confirm §12 salvage.</li>
+<li>Calibrate cascade quality thresholds pre-launch on the best consented set available (pilot users / synthetic); tighten on real users + NIFT post-launch (bias caveat, §6).</li>
+<li>NIFT data-partnership conversation — <b>post-launch</b> (consent realistically lands at/after launch; not an early dependency).</li>
+<li><b>Path A trigger</b> — enough accumulated consented images + social access to train 3D. On trigger, ship A as the premium subscriber tier + wire into B2B in-store + made-to-measure (§1.1).</li>
+<li><b>Scan-a-fit</b> — future, unowned, on-device garment segmentation with zero retention. Separate workstream, its own model; <b>not</b> derived from the twin build (§10.1). Don't assume it's "mostly done."</li>
+<li><b>Consent copy</b> — twin/VTO notice must name photo retention + the future 3D use; premium upgrade doubles as the 3D re-consent gate (§10.2). Counsel drafts; product wires the gate.</li>
+<li>Counsel: DPDP consent basis for render inputs; age-signal handling; render-input retention window.</li>
+</ul>
+
+<div class="foot"><strong>Bottom line.</strong> §2 is closed: <strong>generative render + decoupled fit-score for M1, 3D reserved for M2 made-to-measure.</strong> Mikhaile's capture pipeline survives intact and feeds it with zero waste; her instance-segmentation blocker disappears rather than needing to be solved. The eligibility cascade makes the input earn the render, so random and inappropriate uploads never touch the GPU, and the cost model now carries a valid-render rate and fidelity mix instead of a flat full-render assumption. Every cost figure remains a conservative ceiling until the generative path is benchmarked on real hardware — that benchmark is the one gate before any number is trustworthy.</div>
+</div>

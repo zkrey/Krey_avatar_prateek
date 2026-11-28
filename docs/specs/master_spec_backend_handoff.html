@@ -1,0 +1,427 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.root{padding:1.6rem 1.1rem;font-family:var(--font-sans,sans-serif);max-width:980px;margin:0 auto;color:var(--color-text-primary);}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;}
+.doc-sub{font-size:12px;color:var(--color-text-secondary);margin-top:4px;line-height:1.55;}
+.kicker{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#7F77DD;}
+.note{background:var(--color-background-secondary);border-radius:10px;padding:13px 16px;margin:16px 0;font-size:11.5px;color:var(--color-text-secondary);line-height:1.65;}
+.note strong{color:var(--color-text-primary);font-weight:600;}
+h2{font-size:14px;font-weight:600;margin:30px 0 12px;letter-spacing:-0.01em;padding-bottom:7px;border-bottom:0.5px solid var(--color-border-tertiary);}
+h2 .n{display:inline-block;font-size:10px;font-weight:600;color:#fff;background:#7F77DD;border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:middle;}
+h3{font-size:12px;font-weight:600;margin:18px 0 9px;color:var(--color-text-primary);}
+p{font-size:11.5px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:9px;}
+p b,li b{color:var(--color-text-primary);font-weight:600;}
+ul{margin:0 0 10px 0;padding-left:0;list-style:none;}
+li{font-size:11.5px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:6px;padding-left:15px;position:relative;}
+li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:#B0AEE8;}
+
+.statbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;}
+.stat{background:var(--color-background-secondary);border-radius:9px;padding:13px 10px;text-align:center;}
+.stat .v{font-size:22px;font-weight:600;}
+.stat .l{font-size:9.5px;color:var(--color-text-secondary);margin-top:3px;line-height:1.3;}
+
+.moats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0;}
+.moat{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-left:2.5px solid #7F77DD;border-radius:9px;padding:11px 13px;}
+.moat .t{font-size:12px;font-weight:600;}
+.moat .d{font-size:10.5px;color:var(--color-text-secondary);margin-top:4px;line-height:1.5;}
+
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:11px;}
+th{text-align:left;font-size:9.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-tertiary);padding:7px 9px;border-bottom:1px solid var(--color-border-tertiary);}
+td{padding:7px 9px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);line-height:1.45;vertical-align:top;}
+td b{color:var(--color-text-primary);font-weight:600;}
+td.mono,code{font-family:var(--font-mono,ui-monospace,monospace);font-size:10px;}
+code{background:var(--color-background-secondary);border-radius:4px;padding:1px 5px;color:#3C3489;}
+
+.cluster{margin-bottom:14px;}
+.cluster-h{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.cluster-h .pill{font-size:9px;font-weight:600;background:var(--color-background-secondary);border-radius:7px;padding:1px 7px;color:var(--color-text-secondary);}
+.scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:7px;}
+.sc{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:9px;padding:9px 11px;}
+.sc.p{border-left:2.5px solid #7F77DD;}
+.sc.a{border-left:2.5px solid #6F6ACB;}
+.sc.t{border-left:2.5px solid #1D9E75;}
+.sc.d{border-left:2.5px solid #C9913A;}
+.sc.s{border-left:2.5px solid #888780;}
+.sc.n{border-left:2.5px solid #D85A30;}
+.sc .num{font-size:9px;color:var(--color-text-tertiary);}
+.sc .name{font-size:11.5px;font-weight:600;line-height:1.25;margin-top:1px;}
+.sc .det{font-size:9.5px;color:var(--color-text-secondary);margin-top:4px;line-height:1.4;}
+.sc .st{font-size:9px;color:var(--color-text-tertiary);margin-top:5px;font-style:italic;line-height:1.35;}
+.tag-new{font-size:8px;font-weight:600;color:#fff;background:#D85A30;border-radius:5px;padding:0 5px;margin-left:5px;vertical-align:middle;}
+
+.flowbox{background:var(--color-background-secondary);border-radius:10px;padding:14px 16px;margin:12px 0;font-size:11px;color:var(--color-text-secondary);line-height:1.7;}
+.flowbox b{color:var(--color-text-primary);}
+.arrow{color:#7F77DD;font-weight:700;padding:0 4px;}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:680px){.two,.moats,.statbar{grid-template-columns:1fr 1fr;}.scgrid{grid-template-columns:1fr;}}
+
+.guard{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:10px;padding:14px;margin:12px 0;}
+.guard .gh{font-size:11.5px;font-weight:600;margin-bottom:8px;}
+.conv{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0 10px;}
+.conv .node{background:var(--color-background-secondary);border-radius:8px;padding:9px 7px;font-size:10px;color:var(--color-text-secondary);line-height:1.35;}
+.conv .node b{display:block;color:var(--color-text-primary);font-size:11px;}
+.conv .mid{font-size:16px;color:#7F77DD;}
+.conv .full{grid-column:1/-1;background:#EEEDFE;border-radius:8px;padding:9px;font-size:10px;color:#3C3489;line-height:1.4;margin-top:2px;}
+.conv .full b{color:#2A2470;}
+
+.foot{background:var(--color-background-secondary);border-radius:10px;padding:14px 16px;margin-top:14px;font-size:11px;color:var(--color-text-secondary);line-height:1.65;}
+.foot strong{color:var(--color-text-primary);font-weight:600;}
+.parked{color:#A32D2D;font-weight:600;}
+.ok{color:#1D7D58;font-weight:600;}
+.assetlist{columns:2;column-gap:18px;font-size:10px;color:var(--color-text-secondary);line-height:1.7;}
+.assetlist code{font-size:9.5px;}
+</style>
+
+<div class="root">
+<div class="kicker">Single source of truth · M1 complete</div>
+<div class="doc-title">Krey — Milestone 1 Master Spec &amp; Backend Handoff</div>
+<div class="doc-sub">An AI fashion-styling app (made in India). This doc reconciles the full built design system into one authoritative reference and translates it into backend requirements for the development team. Supersedes the earlier 27-screen map; extends the existing data-model doc.</div>
+
+<div class="note"><strong>How to read this.</strong> §1–§3 are the product &amp; screen reconciliation (what was built). §4–§7 are the system models (discovery, tokens, sync) the UI assumes. §8 is the backend handoff (entities, services, APIs, AI, pipelines, privacy). §9–§11 are scope boundaries, open decisions, and the asset index. Everything described here exists as a clickable HTML phone mockup — see §11.</div>
+
+<h2><span class="n">1</span>At a glance</h2>
+<div class="statbar">
+  <div class="stat"><div class="v">~30</div><div class="l">screens built</div></div>
+  <div class="stat"><div class="v">~90</div><div class="l">distinct UI states</div></div>
+  <div class="stat"><div class="v">4</div><div class="l">defensible moats</div></div>
+  <div class="stat"><div class="v">100%</div><div class="l">M1 scope built</div></div>
+</div>
+<p><b>Product.</b> Krey reads who you are (body + context), how you think (style mindset), and what you want (goals), builds a high-fidelity avatar, and lets you try looks on it — from your own wardrobe (free) or new garments (token-gated), at home or live in-store. A gamified token economy rewards adding real data and spends on new renders. A validation loop (share a look, get a verdict) seeds a future social layer.</p>
+<div class="moats">
+  <div class="moat"><div class="t">1 · Made in India</div><div class="d">Indian heritage as product depth — regional craft, festive context, the family/peer/community audience dynamic — woven in as co-equal with Western, never siloed.</div></div>
+  <div class="moat"><div class="t">2 · The fits engine</div><div class="d">The broadest, most trend-current fits taxonomy (56 Western aesthetics + full Indian taxonomy), with Indian depth as the unfair advantage. Trends are first-class.</div></div>
+  <div class="moat"><div class="t">3 · The guardrail</div><div class="d">Auto-captured pose landmarks + face/photo reads verify every manual input, so no wrong data reaches the avatar. Extends into a continuous cross-check across live data feeds (§7).</div></div>
+  <div class="moat"><div class="t">4 · Earn-data / spend-on-render economy</div><div class="d">Tokens are earned by contributing validated data and spent rendering new garments. Owned-wardrobe styling stays free — the daily-habit driver.</div></div>
+</div>
+
+<h2><span class="n">2</span>Complete screen inventory (final)</h2>
+<p>Reconciled to the built state. Earlier plan kept Settings as 5 thin screens (S-23–27); these were <b>consolidated into 3 richer files</b>, freeing S-26/27 for Profile and Connect. Two named flows (Today's outfit, Goals) and the in-store wedge sit alongside the numbered set. <b>Guest mode</b> is a <i>state-overlay flow</i>, not a separate screen — it reuses S-17 Discover + S-12 try-on with signup walls; its entry (the "Continue with this preview" CTA) is built into S-02. See §3 and §8.</p>
+
+<div class="foot" style="border-color:#7C3AED;background:#F4EEFC;margin-top:14px;">
+<strong style="color:#5B23B8;">▣ Living source of truth — krey_app_prototype</strong><br>
+The numbered screens below are the <b>detailed per-screen spec</b>. They have since been wired together into one <b>consolidated, clickable prototype</b> (<span class="mono">krey_app_prototype</span>) — the current reference for the running app shell: the 5-tab dashboard, the universal try-on reveal, guest mode, and the token economy, all interactive. Where the two disagree, <b>the prototype is canonical</b>. It has also evolved past the original screen spec:
+<ul style="margin:8px 0 0;">
+<li><b>Dashboard → canonical 5 tabs</b> — Discover · Outfits · Wardrobe · Moodboards · Profile. The old <b>Home tab (S-14) was dropped</b> and its three jobs re-homed: time-aware greeting → top of Discover, “jump back in” recents → top of Outfits, in-store scan → top chrome.</li>
+<li><b>Discover (S-17)</b> — a lens row (For you · Trending · Ethnic · Indo-Western · Festive · Old Money · Street · Minimalist · Smart Casual · Y2K · Celebrity · Saved) + an <b>Indian / Western region toggle</b>, in a masonry feed with infinite scroll and skeleton loading. Saved is a single source-of-truth array shared with Outfits.</li>
+<li><b>Wardrobe (S-19)</b> — fixed canonical categories (Tops · Bottoms · Dress · Ethnic · Footwear · Accessories) + <b>Recently Added</b> &amp; <b>Favourite</b> filters; Outerwear dropped.</li>
+<li><b>Moodboards (S-20)</b> — named board types (My Boards · Colour Stories · Outfit Collections · Seasonal · Shared) + a create-board flow.</li>
+<li><b>Profile (S-26) absorbs Settings (S-23 / 24 / 25 / 27)</b> — one hub: Style Identity, Preference, Style Evolution, Saved Looks, Notification, and Settings → Account / Style Preference / Wardrobe Settings.</li>
+<li><b>Try-on reveal</b> — now carries the <b>product-knowledge panel</b> (Why it works on you · Style it 3 ways · Fabric, fit &amp; care · Good to know), the where-to-buy block, the 10-min hook, and <b>Inspo provenance</b> (“Inspired by @creator”).</li>
+<li><b>Inspo lens</b> — the creator / “on-me” social seed (see §9).</li>
+</ul></div>
+
+<div class="cluster">
+  <div class="cluster-h">Onboarding &amp; authentication <span class="pill">9</span></div>
+  <div class="scgrid">
+    <div class="sc p"><div class="num">S-01</div><div class="name">Splash / entry</div><div class="det">Brand intro, low-fi VTO hook, in-store promise, free-token prompt.</div></div>
+    <div class="sc p"><div class="num">S-02</div><div class="name">Create persona (capture)</div><div class="det">Photos, vitals, the guardrail verify (photo-derived vs typed), rough avatar result. Try-before-signup.</div><div class="st">3 states + guardrail</div></div>
+    <div class="sc p"><div class="num">S-03</div><div class="name">Sign up</div><div class="det">Google / phone / email / social.</div></div>
+    <div class="sc p"><div class="num">S-04</div><div class="name">Log in</div><div class="det">Returning user.</div></div>
+    <div class="sc p"><div class="num">S-05</div><div class="name">OTP — send</div><div class="det">Phone/email, trigger, countdown.</div></div>
+    <div class="sc p"><div class="num">S-06</div><div class="name">OTP — verify</div><div class="det">6-digit → success / resend / error.</div></div>
+    <div class="sc p"><div class="num">S-07</div><div class="name">Account check</div><div class="det">Routes returning → dashboard, new → setup.</div></div>
+    <div class="sc p"><div class="num">S-08</div><div class="name">Style preference <span style="font-size:9px;color:#1D9E75;">taste</span></div><div class="det">Aesthetics (Western + Indian co-equal), colours, fits.</div></div>
+    <div class="sc p"><div class="num">S-09</div><div class="name">Lifestyle + permissions <span style="font-size:9px;color:#1D9E75;">who</span></div><div class="det">Stepped story: days, region + festive, orbit, camera/photo/notif grants.</div></div>
+  </div>
+</div>
+
+<div class="cluster">
+  <div class="cluster-h">AI analysis, avatar &amp; mental discovery <span class="pill">6</span></div>
+  <div class="scgrid">
+    <div class="sc a"><div class="num">S-10</div><div class="name">AI analysis</div><div class="det">Builds the style profile; named persona ("the refined fusionist").</div></div>
+    <div class="sc a"><div class="num">S-11</div><div class="name">AI avatar</div><div class="det">Scanline build (−40 tokens) → reveal → sharpen to 100% (earns back).</div></div>
+    <div class="sc a"><div class="num">S-12</div><div class="name">Virtual try-on</div><div class="det">Persona looks, wardrobe-vs-suggested tags, compare. New renders −10.</div></div>
+    <div class="sc a"><div class="num">S-12B</div><div class="name">In-store live try-on</div><div class="det">Scan a garment in-store → see on avatar → "worth the fitting room?" The wedge.</div></div>
+    <div class="sc a"><div class="num">S-13</div><div class="name">Mentor questions <span style="font-size:9px;color:#1D9E75;">how</span></div><div class="det">Mindset read: this-or-that, self-led↔validation, classic↔experimental, 3-audience weighting.</div></div>
+    <div class="sc n"><div class="num">flow</div><div class="name">Goals <span class="tag-new">new</span> <span style="font-size:9px;color:#1D9E75;">what</span></div><div class="det">The 4th mental dimension — aspiration + what's changing → goal stated back. +15.</div></div>
+  </div>
+</div>
+
+<div class="cluster">
+  <div class="cluster-h">Dashboard, tabs &amp; daily flow <span class="pill">8</span></div>
+  <div class="scgrid">
+    <div class="sc t"><div class="num">S-14</div><div class="name">Dashboard · intent-led</div><div class="det">3 jobs — A wear today (→wardrobe) · B try in-store · C trending (→Discover). Avatar anchor; 5-tab nav.</div></div>
+    <div class="sc t"><div class="num">S-15</div><div class="name">Search</div><div class="det">Recents, trending, browse → autocomplete → results w/ aesthetic match + from-your-wardrobe.</div></div>
+    <div class="sc t"><div class="num">S-16</div><div class="name">Topics</div><div class="det">Editorial/guides hub; visual how-tos; ask-a-stylist consult (−10).</div></div>
+    <div class="sc t"><div class="num">S-17</div><div class="name">Discover · fits engine</div><div class="det">Editorial masonry, fits-radar, blend tuners, heritage-craft trail, jewellery pairing.</div></div>
+    <div class="sc t"><div class="num">S-18</div><div class="name">Outfits</div><div class="det">Saved grid, occasion filters, wardrobe-vs-suggested, collections/lookbooks.</div></div>
+    <div class="sc t"><div class="num">S-19</div><div class="name">Wardrobe</div><div class="det">Closet grid, auto-tag add (+5), pieces-to-looks multiplier, gap suggestion.</div></div>
+    <div class="sc t"><div class="num">S-20</div><div class="name">Moodboards</div><div class="det">Boards, mixed masonry pins (looks/garments/colours/mood), create flow.</div></div>
+    <div class="sc n"><div class="num">flow</div><div class="name">Today's outfit <span class="tag-new">new</span></div><div class="det">Intent A daily flow — context → wardrobe-only look → alternatives. Free.</div></div>
+  </div>
+</div>
+
+<div class="cluster">
+  <div class="cluster-h">Validation, tokens &amp; identity <span class="pill">3</span></div>
+  <div class="scgrid">
+    <div class="sc d"><div class="num">S-21</div><div class="name">Discovery share</div><div class="det">A/B "help me decide" + audience (friends/community/public) → live votes → verdict + love (+10). M2 social seed.</div></div>
+    <div class="sc d"><div class="num">S-22</div><div class="name">Token balance</div><div class="det">Balance, two-sided loop explainer, ways-to-earn, full ledger.</div></div>
+    <div class="sc n"><div class="num">S-26</div><div class="name">Profile <span class="tag-new">new</span></div><div class="det">Identity hub — persona headline, looks/loved/followers, About (style DNA), public view w/ tastemaker badge.</div></div>
+  </div>
+</div>
+
+<div class="cluster">
+  <div class="cluster-h">Settings &amp; connections <span class="pill">4</span></div>
+  <div class="scgrid">
+    <div class="sc s"><div class="num">S-23</div><div class="name">Settings</div><div class="det">Index + account/login (phone-first) + app prefs/about.</div></div>
+    <div class="sc s"><div class="num">S-24</div><div class="name">Style &amp; body</div><div class="det">Living profile — avatar fidelity, measurements (guardrail + re-scan), style identity re-tune.</div></div>
+    <div class="sc s"><div class="num">S-25</div><div class="name">Notifications &amp; privacy</div><div class="det">Notif groups; 3-audience default; trust card on photo use; data download/delete.</div></div>
+    <div class="sc n"><div class="num">S-27</div><div class="name">Connect accounts <span class="tag-new">new</span></div><div class="det">Health (weight) + social (shape from posts) → guardrail → avatar. Consent + sync. See §7.</div></div>
+  </div>
+</div>
+
+<h2><span class="n">3</span>Core user journeys</h2>
+<div class="flowbox">
+<b>First run (new user)</b><br>
+S-01 splash <span class="arrow">→</span> S-02 capture + guardrail (rough avatar) <span class="arrow">→</span> S-03 signup <span class="arrow">→</span> S-05/06 OTP <span class="arrow">→</span> S-07 check <span class="arrow">→</span> S-08 taste <span class="arrow">→</span> S-09 lifestyle <span class="arrow">→</span> S-13 mindset <span class="arrow">→</span> Goals <span class="arrow">→</span> S-10 analysis <span class="arrow">→</span> S-11 avatar build (−40) → sharpen <span class="arrow">→</span> S-12 first try-on <span class="arrow">→</span> S-14 dashboard.
+</div>
+<div class="flowbox">
+<b>Daily loop (retention)</b> &nbsp; S-14 → intent A "Today's outfit" → wardrobe-only look (free) → wear / save / share.<br>
+<b>Discovery loop</b> &nbsp; S-14 → intent C → S-17 Discover → aesthetic deep-dive → see-on-you (−10).<br>
+<b>In-store loop (wedge)</b> &nbsp; S-14 → intent B → S-12B scan garment → on avatar → wardrobe pairing → decide.<br>
+<b>Validation loop</b> &nbsp; S-18/S-20 share → S-21 A/B + audience → votes/comments → verdict + tokens → S-26 tastemaker grows.<br>
+<b>Maintenance (passive)</b> &nbsp; S-27 connect → health weight + social photos → guardrail → avatar auto-refreshes (§7).
+</div>
+<div style="background:var(--color-background-secondary);border:1px dashed #7F77DD;border-left:3px solid #7F77DD;border-radius:10px;padding:14px 16px;margin:12px 0;">
+<div style="font-size:11.5px;font-weight:600;color:#3C3489;margin-bottom:7px;">Guest mode — the parallel branch (loss-aversion, not a paywall)</div>
+<p style="font-size:11px;line-height:1.65;margin-bottom:8px;">At the S-02 preview, <b>"Continue with this preview"</b> (built — it sits beside "Save &amp; sharpen — sign up") drops the user into a <b>session-only guest mode</b> that lands on <b>S-17 Discover</b>. They taste the loop; every value-creating action is a signup wall. No pre-signup payment.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:9px 11px;"><div style="font-size:10px;font-weight:600;color:#1D7D58;margin-bottom:4px;">✓ Open in guest</div><div style="font-size:10px;color:var(--color-text-secondary);line-height:1.5;">Browse Discover (<b>trending / non-personalized</b> feed) · try <b>≈3 looks</b> on the rough preview avatar, <b>free</b> — outfit swaps onto the existing avatar never debit tokens.</div></div>
+<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:9px 11px;"><div style="font-size:10px;font-weight:600;color:#A36F1A;margin-bottom:4px;">○ Signup walls</div><div style="font-size:10px;color:var(--color-text-secondary);line-height:1.5;">Save (looks/boards/wardrobe) · sharpen avatar · earn/spend tokens · personalized feed · the <b>4th try-on</b>. Each wall is framed against token value — "your tokens + a sharp avatar, free when you sign up."</div></div>
+</div>
+<p style="font-size:10.5px;line-height:1.6;margin-top:9px;color:var(--color-text-secondary);"><b>Plumbing:</b> photos, rough avatar, and the pending token balance attach to an <b>anonymous session</b>. Sign up in-session → everything <b>migrates to the account, nothing redone</b>, and rejoins the main flow at signup; the high-fidelity avatar build (−40) runs here, netting the ≈25 the user was shown as "waiting." Abandon → session discarded (that loss <i>is</i> the pressure). Backend detail in §8.</p>
+</div>
+
+<h2><span class="n">4</span>Discovery data model</h2>
+<p>Three questions structure the entire intake, so the end-look feels self-validating. Each dimension is captured at a specific screen, and each input is flagged by how it's obtained.</p>
+<table>
+<thead><tr><th style="width:14%">Question</th><th style="width:20%">Dimension</th><th style="width:30%">Captured</th><th>Signals (auto / manual / inferred)</th></tr></thead>
+<tbody>
+<tr><td rowspan="2"><b>Who is the person</b><br>(physical + context)</td><td>Body</td><td>S-02 capture + guardrail</td><td><b>auto:</b> 17 pose landmarks, eye-colour, hair-texture · <b>manual:</b> height/weight/vitals, confirm hair-colour/skin-tone · <b>inferred:</b> widths/lengths, body-type</td></tr>
+<tr><td>Lifestyle / context</td><td>S-09 lifestyle</td><td><b>manual:</b> active days, region, festive context, social orbit</td></tr>
+<tr><td><b>How they think</b><br>(mindset)</td><td>Style mindset</td><td>S-08 taste · S-13 mindset</td><td><b>manual:</b> aesthetics, colours, fits, self-led↔validation, classic↔experimental, family/peer/community weighting</td></tr>
+<tr><td><b>What they want</b><br>(goals)</td><td>Aspiration + direction</td><td>Goals flow <span class="tag-new">new</span></td><td><b>manual:</b> aspirations (effortless polish, express roots…), life-changes (more events, experiment…)</td></tr>
+</tbody>
+</table>
+<p>Both halves are now fully captured: physical (S-02) and mental — taste (S-08), lifestyle (S-09), mindset (S-13), goals (Goals). Goals also delivers the self-validation payoff: a look feels right because it matches a stated goal, not just a trend.</p>
+
+<h2><span class="n">5</span>Token economy (rules for the token engine)</h2>
+<p>Server-authoritative. The client never sets balances — it requests earn/spend, the server validates and writes the ledger. <b>Earn</b> requires <i>validated</i> data (junk/duplicates rejected; vitals range-checked AND cross-checked vs photos). <b>Spend</b> gates new-garment renders only; owned-wardrobe styling is free.</p>
+<div class="two">
+<div>
+<h3 style="color:#1D7D58;">Earn (reason enum)</h3>
+<table>
+<tbody>
+<tr><td><code>onboarding_data</code></td><td>+65</td></tr>
+<tr><td><code>goal_set</code></td><td>+15</td></tr>
+<tr><td><code>avatar_sharpen</code></td><td>+20</td></tr>
+<tr><td><code>wardrobe_add</code> (per item, auto-tagged)</td><td>+5</td></tr>
+<tr><td><code>share_love</code> (community votes up)</td><td>+10</td></tr>
+<tr><td><code>connect_account</code> (health / social)</td><td>+15–20</td></tr>
+<tr><td><code>daily_checkin</code></td><td>+2</td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<h3 style="color:#A32D2D;">Spend (reason enum)</h3>
+<table>
+<tbody>
+<tr><td><code>avatar_build</code> (high-fidelity)</td><td>−40</td></tr>
+<tr><td><code>look_render</code> (new garment VTO)</td><td>−10</td></tr>
+<tr><td><code>instore_render</code></td><td>−10</td></tr>
+<tr><td><code>style_consult</code> (rendered answer)</td><td>−10</td></tr>
+<tr><td><b>Owned-wardrobe styling</b> (Today's outfit, re-style)</td><td><span class="ok">free</span></td></tr>
+</tbody>
+</table>
+<p style="margin-top:6px;font-size:10.5px;"><b>Why the avatar build costs.</b> The −40 build gives onboarding-earned tokens a purpose; sharpening earns them back, so quality data is rewarded both ways.</p>
+</div>
+</div>
+<p style="font-size:11px;"><b>Guest allowance &amp; pending balance.</b> Pre-signup/guest sessions earn the onboarding tokens (<code>onboarding_data</code> ≈+65) into a <b>pending balance on the anonymous session</b> — not yet a real wallet. <b>Guest try-ons are a free capped allowance (≈3)</b> that never debit this balance (outfit swaps on the rough avatar, not new renders). On signup the balance becomes real and the <code>avatar_build</code> (−40) runs, netting the ≈25 shown to the user as "waiting." No token <i>spend</i> is possible until the account exists; token <i>purchases</i> are post-signup top-ups only.</p>
+
+<h2><span class="n">6</span>The fits / recommendation engine</h2>
+<div class="foot" style="border-color:#7C3AED;background:#F4EEFC;">
+<strong style="color:#5B23B8;">✦ Astrological / auspicious-colour personalisation (Made-in-India depth)</strong><br>
+A culturally-native styling input. From the user's <b>birth date</b> (numerology birth-number → ruling planet) combined with the <b>weekday</b> (vaar → planetary ruler), the engine derives an <b>auspicious colour of the day</b> and can bias the daily look — especially office wear — toward it. Surfaced as a "Colour of the day" card on Home and an alignment chip on the render. Opt-in personalisation that leans into India's spiritual context (jyotish / vaar colours) without overriding taste — it <i>nudges</i> palette, it doesn't dictate the look. <span class="parked">Inputs:</span> birth date (collected in persona; sensitive — store per DPDP), device date. <span class="parked">Future:</span> full kundli / rashi + nakshatra colours if the user supplies birth time + place.</div>
+<p>The product's discovery surfaces (S-17 Discover, S-15 Search, Today's outfit, Topics) all draw on one engine. Backend needs an <b>aesthetic taxonomy catalog</b> (56 Western aesthetics + Indian taxonomy: heritage, Indo-Western fusion, Bollywood, handloom, streetwear; regional craft map — Ikat/Pochampally, Kanjeevaram/TN, Bandhani/Gujarat, Chikankari/Lucknow, Pashmina/Kashmir…), a <b>trend layer</b> (trend_score, seasonal/festive), <b>style embeddings</b> for user + garments, and a <b>ranker</b> that blends taste + mindset blend-sliders + trend-currency + India depth. Output feeds <code>discovery_feed</code> (already in the data model) and the "from your wardrobe" matches that thread through every surface.</p>
+
+<h2><span class="n">7</span>Passive sync + guardrail architecture <span class="tag-new" style="font-size:10px;">key</span></h2>
+<p>The connector (S-27) is not two features — it is one self-correcting loop. <b>Health gives weight; the user's own social photos give shape.</b> The S-02 measurement engine (17 landmarks + proportion extraction) runs <b>continuously</b> on the incoming social photo stream, and the guardrail — originally a one-time onboarding check — becomes a permanent referee between the two live signals.</p>
+<div class="guard">
+<div class="gh">The convergence</div>
+<div class="conv">
+  <div class="node"><b>Health</b>weight (Apple Health / Google Fit / Fitbit — the aggregator a smart scale writes to, not the watch)</div>
+  <div class="mid">+</div>
+  <div class="node"><b>Social</b>body shape from your own posted full-body photos (Instagram / TikTok own media)</div>
+  <div class="full"><b>Guardrail cross-check</b> → agree or <b>small</b> disagreement: update avatar silently · <b>large</b> disagreement (e.g. edited photo reads much slimmer than weight): hold + prompt one fresh shot · low-quality / not full-body: reject. Baseline calibrated at onboarding (height-anchored); engine reads the <b>trend in proportions, not absolute cm</b>.</div>
+</div>
+<p style="margin:2px 0 0;font-size:10.5px;"><b>Honest scope baked into the design:</b> (1) weight, not measurements, comes from health — measurements still come from photos; (2) age is a stored birthdate that increments itself — never synced; (3) social gives <i>your own posts</i> only (taste signal + shape), <b>not</b> a read of likes/saves/follows, which platform APIs do not permit; (4) Pinterest = inspiration pins (taste) only, not body. (5) UX caveat to handle at build: the system wants the <i>real</i> body for fit while social is often the <i>idealized</i> self — the cross-check is the defence, but it will sometimes visibly distrust a user's favourite photo.</p>
+<p style="margin:8px 0 0;font-size:10.5px;background:#EEEDFE;border-radius:8px;padding:9px 11px;color:#3C3489;line-height:1.55;"><b>Design principle — do the heavy lifting, keep the user lazy.</b> The guardrail is tuned for zero friction: small disagreements auto-apply, and only large ones surface a prompt. That prompt is <b>diplomatic, never accusatory</b> — CMS-editable copy on the <code style="font-size:9.5px;">edited_photo_detected</code> state, so brand owns the wording. "Large" is a number <b>engineering proposes back</b> from real variance data for product sign-off (§10). This lazy-by-default stance also guides downstream choices — timeouts, retries, default-accept behaviour elsewhere.</p>
+</div>
+
+<h2><span class="n">8</span>Backend handoff</h2>
+
+<h3>8a · Data entities</h3>
+<p>Extends the existing data-model doc (keep <code>users</code>, <code>wardrobe_items</code>, <code>outfits</code>, <code>moodboards</code>, <code>token_ledger</code>, <code>discovery_feed</code>, <code>notifications</code>). New/expanded entities below.</p>
+<table>
+<thead><tr><th style="width:22%">Entity</th><th style="width:10%">Status</th><th>Key fields (beyond id/user_id/timestamps)</th></tr></thead>
+<tbody>
+<tr><td class="mono">otp_codes</td><td>new</td><td>channel(phone/email), code_hash, expires_at, attempts — S-05/06</td></tr>
+<tr><td class="mono">consents</td><td>new</td><td>type(camera/photos/notif/location), granted bool, updated_at — S-09/S-25</td></tr>
+<tr><td class="mono">anon_sessions</td><td>new</td><td>session_id, body_model_ref, avatar_ref, pending_tokens, guest_renders_used (cap ≈3, <b>remote-config / feature-flag</b> — tunable, not hardcoded), expires_at, migrated_to_user — <b>guest mode</b>; migrates to <code>users</code> on signup, discarded on expiry</td></tr>
+<tr><td class="mono">body_models</td><td>new</td><td>height, weight, bust, waist, hips, shoulder, inseam, body_type, landmarks jsonb(17), proportions jsonb, source(manual/photo/health/social), confidence, verified — <b>guardrail-governed</b></td></tr>
+<tr><td class="mono">avatars</td><td>new</td><td>render_url, fidelity_pct, persona_id, version</td></tr>
+<tr><td class="mono">personas</td><td>existing</td><td>name, descriptor, tags, style_embedding vector(512)</td></tr>
+<tr><td class="mono">style_profiles</td><td>expand users</td><td>aesthetics[], colours[], fits[], blend{classic_experimental, western_indian, everyday_festive}, mindset{self_validation, audience_weights{family,peers,community}}, goals{aspirations[], life_changes[]}, lifestyle{days,region,festive,orbit}</td></tr>
+<tr><td class="mono">render_jobs</td><td>new</td><td>type(look/avatar/instore), input_refs, status, result_url, cost_tokens — async queue</td></tr>
+<tr><td class="mono">instore_scans</td><td>new</td><td>scan_image, detected_garment, wardrobe_match, result_url — S-12B</td></tr>
+<tr><td class="mono">aesthetics</td><td>new</td><td>name, region(western/indian), craft_refs, trend_score — fits taxonomy catalog</td></tr>
+<tr><td class="mono">shares / votes / comments</td><td>new</td><td>shares: look_ids[], question, audience(friends/community/public) · votes: share_id, choice · comments: text — S-21</td></tr>
+<tr><td class="mono">follows</td><td>new (M2 stub)</td><td>follower_id, followee_id, tastemaker_score — <b>versioned/swappable formula</b> (votes-weighted in M1, retunable post-launch)</td></tr>
+<tr><td class="mono">connections</td><td>new</td><td>provider, kind(health/social), scopes[], token_vault_ref, status, last_sync_at — S-27; <b>provider-agnostic</b>, staggered build (Google Fit→Apple Health→Fitbit; IG→Pinterest→TikTok)</td></tr>
+<tr><td class="mono">sync_events</td><td>new</td><td>connection_id, kind(weight/photo/post), payload, processed</td></tr>
+<tr><td class="mono">measurement_updates</td><td>new</td><td>body_model_id, weight_signal, photo_signal, agreement(agree/conflict), action(applied/held/prompt_reupload) — <b>the guardrail audit log</b></td></tr>
+<tr><td class="mono">discovery_feed</td><td>expand</td><td>lens(foryou/trending/ethnic/indo_western/festive/old_money/street/minimalist/smart_casual/y2k/celebrity/inspo/saved), region(indian/western), trending bool, provenance_ref → inspo_posts — powers the lens row, region toggle &amp; masonry feed</td></tr>
+<tr><td class="mono">catalog_items</td><td>new</td><td>garment_ref, brand, price, material, texture, quality(gsm/finish), origin, care, climate_note, styling_variants[], channels{online,store,offer}, <span class="mono">_fulfillment</span>{deliverable,eta_mins,source} — consolidates product-spec + feel + where-to-buy + 10-min hook (closes the §9 reconciliation); feeds the reveal “Fabric, fit &amp; care / Good to know” panel</td></tr>
+<tr><td class="mono">creators</td><td>new · M2</td><td>handle, type(creator/style_icon/partner), tastemaker_score, rights_profile — source profiles for the Inspo layer; extends <span class="mono">follows</span></td></tr>
+<tr><td class="mono">inspo_posts</td><td>new · M2</td><td>creator_id, look_ref, garment_breakdown, provenance{handle, archetype, context}, tried_on_count, rights{source(licensed/ugc/partner), status, expires_at}, visibility — a creator-attributed look renderable on any user's avatar</td></tr>
+<tr><td class="mono">tried_on</td><td>new · M2</td><td>user_id, inspo_post_id, render_job_id, saved bool — “saw it on themselves” events; powers the social counter + the on-me graph</td></tr>
+</tbody>
+</table>
+
+<h3>8b · Services / subsystems</h3>
+<table>
+<thead><tr><th style="width:26%">Service</th><th>Responsibility</th><th style="width:18%">Screens</th></tr></thead>
+<tbody>
+<tr><td><b>Auth, OTP &amp; sessions</b></td><td>Signup/login (Google/phone/email/social), OTP send/verify, account-check routing. <b>Anonymous guest sessions</b> — hold pre-signup body model + rough avatar + pending tokens + guest-render counter (cap ≈3); enforce signup walls; <b>migrate the session to the account on signup</b> (idempotent), discard on expiry.</td><td>S-02–07</td></tr>
+<tr><td><b>Measurement &amp; Guardrail engine</b></td><td>Landmark extraction, proportion inference, photo-quality + edited-photo detection, cross-check (manual↔photo↔health↔social), confidence, conflict handling. Runs on capture <i>and</i> continuously on sync stream.</td><td>S-02, S-24, S-27</td></tr>
+<tr><td><b>AI style analysis</b></td><td>Persona build &amp; naming, style embedding, profile assembly from photos + answers.</td><td>S-10, S-11</td></tr>
+<tr><td><b>VTO render</b></td><td>Generative avatar-wearing-garment; async job queue + result caching; token-gated.</td><td>S-12, S-12B</td></tr>
+<tr><td><b>Fits / recommendation</b></td><td>Aesthetic taxonomy, trend ranking, embedding match, India-depth weighting; computes discovery_feed + wardrobe matches.</td><td>S-15–19, Today</td></tr>
+<tr><td><b>Sync workers</b></td><td>Health pull (weight), social pull (own photos/posts), full-body filtering, hand off to guardrail; scheduled + webhook.</td><td>S-27</td></tr>
+<tr><td><b>Social / validation</b></td><td>Shares, votes, comments, audience routing, tastemaker score, public profile, follows (M2 stub).</td><td>S-21, S-26</td></tr>
+<tr><td><b>Token engine</b></td><td>Atomic ledger + balance, earn/spend rule validation, anti-gaming (validated-data gate).</td><td>S-22, all</td></tr>
+<tr><td><b>Notifications</b></td><td>Push by category, quiet hours.</td><td>S-25</td></tr>
+<tr><td><b>Wardrobe / auto-tag</b></td><td>Garment ingest, auto-tag type/colour/fabric, embedding.</td><td>S-19</td></tr>
+</tbody>
+</table>
+
+<h3>8c · API surface (sketch)</h3>
+<table>
+<thead><tr><th style="width:20%">Group</th><th>Endpoints</th></tr></thead>
+<tbody>
+<tr><td class="mono">/auth</td><td>signup · login · otp/send · otp/verify · account/check · session</td></tr>
+<tr><td class="mono">/guest</td><td>session/create · session/render (capped ≈3, <b>no token debit</b>) · session/migrate (on signup → account) · gating returns 401-with-wall on save/sharpen/personalize/4th-render</td></tr>
+<tr><td class="mono">/profile</td><td>body-model (get/patch) · avatar (get, render) · style-profile (get/patch) · discovery/answers</td></tr>
+<tr><td class="mono">/wardrobe</td><td>items (CRUD) · items/auto-tag · insights</td></tr>
+<tr><td class="mono">/looks</td><td>list · save · render (VTO, −tokens) · today (free)</td></tr>
+<tr><td class="mono">/instore</td><td>scan · render</td></tr>
+<tr><td class="mono">/discover</td><td>feed · aesthetics/:id · search · topics · consult (−tokens)</td></tr>
+<tr><td class="mono">/moodboards</td><td>CRUD · pins</td></tr>
+<tr><td class="mono">/social</td><td>shares (create) · shares/:id/votes · comments · profile/:id (public) · follow</td></tr>
+<tr><td class="mono">/tokens</td><td>balance · ledger · (earn/spend are server-side side-effects, never client-set)</td></tr>
+<tr><td class="mono">/connections</td><td>:provider/connect · oauth/callback · status · disconnect · webhooks/sync</td></tr>
+<tr><td class="mono">/privacy</td><td>data/export · data/delete · photos/clear</td></tr>
+<tr><td class="mono">/notifications · /settings</td><td>prefs (get/patch)</td></tr>
+</tbody>
+</table>
+
+<h3>8d · AI / ML components</h3>
+<ul>
+<li><b>Pose landmark extraction</b> (17 pts) + body-measurement inference (proportions from photos).</li>
+<li><b>Photo-quality + full-body classifier</b> and <b>edited-photo / FaceTune detector</b> — gates the sync stream and powers the guardrail conflict logic; exposes an <code>edited_photo_detected</code> state with a <b>CMS-editable copy slot</b> (diplomatic re-ask, not a hardcoded string).</li>
+<li><b>Face read</b> — eye-colour, hair-texture (auto); skin-tone/hair-colour (confirmed).</li>
+<li><b>Style embedding model</b> (user persona + garments), 512-dim — pairs with the fits taxonomy.</li>
+<li><b>Garment auto-tagger</b> — type / colour / fabric.</li>
+<li><b>VTO generative render</b> — avatar wearing a specified garment; the main inference cost centre.</li>
+<li><b>Fits classifier + trend ranker + recommender</b> — aesthetic assignment, trend-currency, India-depth weighting.</li>
+</ul>
+
+<h3>8e · Privacy, consent &amp; data rights</h3>
+<div class="foot" style="border-color:#7C3AED;background:#F4EEFC;">
+<strong style="color:#5B23B8;">🔒 Private vault — intimate wear, maximum-protection store</strong><br>
+A locked, private zone inside the wardrobe for intimate wear. Security model: <b>(1) access</b> — gated behind device biometric / PIN before the section renders; <b>(2) at rest</b> — items stored encrypted in an isolated keyspace (envelope encryption with a user-derived key is the target, so content is not readable server-side in plaintext); <b>(3) isolation</b> — vault items are <i>never</i> fed to discovery, recommendations, the tastemaker score, or any social surface, are <b>never shareable</b>, and are excluded from everything except the user's own export; <b>(4) economy</b> — adding a private item earns <b>no</b> tokens and emits no content-linked analytics. A deliberate trust feature for an intimate category; aligns with DPDP sensitive-data obligations. <span class="parked">Honest framing:</span> present to users as "encrypted &amp; only you can open it" — strong, specific protections — rather than an absolute "100% secure" claim, which no system can truthfully make. <span class="parked">Entity:</span> a separate <span class="mono">private_items</span> store (encrypted columns, access-logged), distinct from the main wardrobe table.</div>
+<ul>
+<li><b>Minimal OAuth scopes.</b> Health: read <i>weight + body-composition trend only</i> — never heart rate, sleep, workouts, location, medical. Social: read <i>own media + own posts only</i> — never likes, saves, follows, DMs, or others' content.</li>
+<li><b>Photo use is bounded:</b> photos build the avatar + fits and nothing else — never sold, never shown to others. (Note: HealthKit-class data must not be used for advertising.)</li>
+<li><b>Consent records</b> per grant; <b>disconnect anytime</b>; export + delete + photo-clear endpoints (S-25).</li>
+<li><b>Re-confirm social terms at build time</b> — IG/TikTok own-media access is permitted today; the likes/graph read is not, and platform policy shifts.</li>
+</ul>
+
+<h3>8f · Infra / performance — discussion points</h3>
+<ul>
+<li><b>Token writes</b> — ledger + balance atomically: single DB transaction vs event queue. (carried from data-model doc)</li>
+<li><b>Vector store</b> — pgvector on Postgres vs Pinecone/Weaviate for 512-dim embeddings.</li>
+<li><b>VTO cost</b> — TTL caching (Redis) + async job queue (BullMQ/Celery) for generation; gate on token balance before enqueue.</li>
+<li><b>Discovery freshness</b> — nightly recompute vs real-time trigger on wardrobe/pref change.</li>
+<li><b>Sync cadence &amp; debounce</b> — how often to pull health/social; how much change triggers a re-measure.</li>
+<li><b>Guardrail thresholds</b> — agreement tolerance between weight + photo signals; confidence floor to apply silently vs prompt.</li>
+</ul>
+
+<h2><span class="n">9</span>M1 / M2 boundary</h2>
+<div class="two">
+<div class="foot"><strong class="ok">M1 — built (this package)</strong><br>All onboarding, capture + guardrail, avatar + VTO (home &amp; in-store), full discovery (taste/lifestyle/mindset/goals), 5-tab home + daily flow, fits engine surfaces, validation loop UI, token economy, profile, settings, and the connect/sync <i>UI + architecture</i>. Sync integrations are designed and specced; <b>wiring is the first post-M1 task</b>. <b>Guest mode</b> entry is built (S-02 CTA) and the flow is fully specced (§3); its signup-wall overlays + the anonymous-session backend are a build task, not a separate screen.</div>
+<div class="foot"><strong>M2 — strategic fork (design later, not build-both)</strong><br><b>Path A — social network</b> (already-famous creators as affiliates · or build community on Krey) vs <b>Path B — "Savana" e-commerce</b> (brand storefronts + ad platform). E-commerce / "shop the look" / prices are M2 and were deliberately kept out of all M1 screens. <span class="parked">Parked:</span> B2B in-store kiosk (same engine, sold to stores/malls), Pet Outfits. Connectors wired post-validation.</div>
+</div>
+<div class="foot" style="border-color:#7C3AED;background:#F4EEFC;margin-top:14px;">
+<strong style="color:#5B23B8;">🛍 M1 build — "Where to buy" (shop direct, live from launch)</strong><br>
+On every render that contains a styled (non-wardrobe) garment, a <b>Where to buy</b> block appears below the product spec. It reads the brand composition of the look: a <b>single-brand</b> fit collapses to one "Shop the full look — [brand]" card; a <b>multi-brand</b> fit breaks out per piece, each showing which part belongs to which label. For each brand it surfaces whatever channels exist — <b>buy online</b> (link to the brand site) and / or <b>visit in store</b> (store name, area + city in the customer's region, WhatsApp, <b>call</b>, directions), plus any <b>live offer</b> the brand is running, tagged by where it applies (<b>online / in-store / both</b>). This is the M1 route to purchase: it lets a user buy a piece they love <i>now</i>, direct from the brand, and earns Krey a referral position — <b>before</b> the owned 10-min delivery (below) is live. It rides the single reveal path, so it appears across <i>all</i> render-producing surfaces (Discover, occasion planner, jump-back-in) automatically. Owned-wardrobe renders show no buy block — there's nothing to purchase. Together with the M2 segment this forms a commerce ladder: <b>M1 = refer to the brand's own channels → M2 = Krey owns the last mile.</b></div>
+<div class="foot" style="border-color:#C99A2E;background:#FBF6EA;margin-top:14px;">
+<strong style="color:#9A6E12;">⚡ M2 build — 10-minute quick delivery (last-mile, baked in from day one)</strong><br>
+The premise: a virtual try-on shows <i>fit and look</i> but can't convey <b>touch</b>. So every styled garment and every "complete the look" recommendation on the VTO reveal now carries the tactile spec a screen can't show — <b>material, texture, weight / quality (e.g. GSM, finish), true size, and origin</b> — alongside brand &amp; price. That spec sheet does double duty: it de-risks the decision when the customer can't feel the cloth, <i>and</i> it is precisely the metadata a fulfilment layer needs to dispatch the exact SKU. Each recommendation also holds a <span class="mono">_fulfillment</span> hook (deliverable flag · ~10-min ETA · partner source).<br><br>
+<b>Built in M1 (visible in the prototype):</b> the recommendation surface, the product / feel metadata model, and the "Get it in ~10 min" affordance on the reveal (tagged <b>M2</b> in-flow so stakeholders can see the segment without it being live). <b>M2 build:</b> partner inventory + live ETA, courier dispatch / routing, checkout &amp; payments, and pincode serviceability. Sits most naturally under <b>Path B (Savana)</b>, but the fulfilment hook is <b>path-agnostic</b> — it can light up without re-architecting the render or recommendation engine. <span class="parked">Data home:</span> the product-spec + <span class="mono">_fulfillment</span> fields should be reconciled into the §8a entity model (recommendation / garment) when the data layer is next updated.</div>
+
+<div class="foot" style="border-color:#A8327D;background:#FBEEF6;margin-top:14px;">
+<strong style="color:#8A2068;">✨ M2 build — Inspo / “on-me” creator layer (Path A · social)</strong><br>
+Discovery shouldn’t stop at flat looks. A user should be able to take a fit worn by a creator or a style icon and ask <i>“how does this look on me?”</i> Because the render engine already maps any garment set onto the user’s own avatar, an <b>inspiration look</b> and a <b>styled suggestion</b> are the same object to the renderer — only the <b>provenance</b> differs. The <b>Inspo lens</b> is the feed of creator-attributed looks; tapping one renders it on the user’s avatar, and the reveal carries an <b>“Inspired by @creator · N saw it on themselves”</b> card that closes the loop <i>discovery → try-on → social proof</i>.<br><br>
+<b>Built in M1 (visible in the prototype):</b> the Inspo lens, the provenance model on feed cards + the reveal, and the render-anyone’s-fit-on-you path — it rides the existing VTO engine, so <b>no new render architecture</b>. <b>M2 build:</b> creator onboarding + tooling, feed ranking (extends <span class="mono">follows.tastemaker_score</span>), the <span class="mono">tried_on</span> social graph behind the “saw it on themselves” counter, and creator payouts / affiliate position.<br><br>
+<b>Rights &amp; IP (design now, not later):</b> a <i>named real celebrity’s</i> look rendered onto a user is a likeness / endorsement risk — it requires a <b>licensed partnership</b> or <b>rights-cleared UGC</b>, never scraped. The prototype deliberately uses creator handles and style-icon <b>archetypes</b> (“Red-carpet muse”, “Bridal muse”) rather than real names. Every <span class="mono">inspo_posts</span> row therefore carries a <span class="mono">rights{source, status, expires_at}</span> block, and the layer needs <b>moderation + takedown</b>.<br><br>
+<b>The self-validation gate:</b> this layer ships <b>only after</b> avatar fidelity is trustworthy. “On me” is compelling when the user believes the render — and corrosive when they don’t — so the Inspo feed gates behind the same fidelity bar that unlocks the rest of the validation loop. <span class="parked">Sits under Path A;</span> the render + provenance hooks are path-agnostic and light up without re-architecting the engine.</div>
+
+<div class="foot" style="border-color:#2E6FA8;background:#EAF1F8;margin-top:14px;">
+<strong style="color:#1E4E78;">Production build — wardrobe upload &amp; auto-tagging</strong><br>
+The <b>Add item</b> capture-and-earn flow is storyboarded in M1 (Wardrobe → Add item → snap / choose from gallery → “Detected &amp; tagged” → lands in the right category, +5 tokens). The flow, category routing and token reward are wired; the <b>capture and the tagging are simulated</b> — there is no live camera / file picker, and the demo cycles a fixed item set with pre-set categories. Production needs: a real <b>camera + gallery / file picker</b>; an <b>ML garment auto-tagger</b> (type, category, dominant colour, ideally background removal) feeding the “Detected &amp; tagged” step; a <b>confirm / correct-the-tag</b> step so a mis-detection is fixable; <b>multi-item / bulk</b> upload; and coverage of <b>every category incl. Dress</b> (the demo cycle currently omits it). Writes to <span class="mono">wardrobe_items</span> (own=true) and shares the product-knowledge schema of <span class="mono">catalog_items</span>.</div>
+
+<div class="foot" style="border-color:#2E6FA8;background:#EAF1F8;margin-top:14px;">
+<strong style="color:#1E4E78;">Production build — “Style me” natural-language generation</strong><br>
+The centre <b>Style me</b> action is wired in M1: a prompt sheet (free-text vibe · Surprise me · optional mood), a matcher that maps intent + mood + region + weather to a look, a reflected-back rationale on the confirm page, and a <b>free Re-roll / Tweak</b> loop (only the render spends a token). The <b>intent parsing is keyword-matched, not real NLU</b> — it pattern-matches a fixed vocabulary so it feels responsive. Production needs a real <b>natural-language → outfit generation</b> pipeline: intent + constraint extraction (occasion, colour, formality, ethnic/western, fit), grounded against the user’s wardrobe + the catalog, conditioned on persona, region, weather and mood. Re-roll should diversify (not repeat); the rationale should be generated from the actual reasoning, not a template. Sits alongside <span class="mono">catalog_items</span> + the recommendation service.</div>
+
+<div class="foot" style="border-color:#2E6FA8;background:#EAF1F8;margin-top:14px;">
+<strong style="color:#1E4E78;">Flagged build — “Style what I own” (multi-render from the wardrobe)</strong><br>
+A distinct styling mode, separate from “Style me something new” (which draws on the catalog). The app <b>combines pieces already in the user’s wardrobe</b> into 3–4 <b>complete</b> outfits, renders each on her avatar, and presents them as a <b>grid to choose from</b> — she only picks the winner, never assembles pieces by hand. <b>Free</b> (wardrobe styling spends no tokens), which makes it the daily-habit, no-shopping loop. Today’s prototype is <b>single-render and mostly catalog-sourced</b>; the wardrobe-as-input, choose-from-a-set behaviour is the differentiated upgrade and is not yet built. Needs: a <b>batch path</b> on the <span class="mono">Render / VTO</span> engine (N renders per request), the Style-Intelligence service assembling valid full outfits from <span class="mono">wardrobe_items</span> (category coverage + colour/fit harmony), and a chooser UI. The principle to hold: <b>the app does the work; the user only chooses.</b></div>
+
+<h2><span class="n">10</span>Decisions — resolved &amp; locked</h2>
+<p>All six product decisions from the original open list are now resolved. Two of them hand a <b>number back to engineering to propose</b> (not invent) before ship; the pure-implementation choices stay engineering's call.</p>
+<table>
+<thead><tr><th style="width:4%">#</th><th style="width:24%">Decision</th><th>Resolution (locked)</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td>Health provider priority</td><td><b>Build all three, ship staggered:</b> Google Fit → Apple Health → Fitbit (broadest Android/India coverage first; Fitbit writes via Health Connect anyway). Design <code>connections</code> <b>provider-agnostic from day one</b> — no hardcoding to one provider.</td></tr>
+<tr><td><b>1b</b></td><td>Social provider priority</td><td><b>Build all three, ship staggered:</b> Instagram → Pinterest → TikTok (IG own-media is stable + in-scope; Pinterest is taste-only/no body; TikTok last, more API volatility). <b>Re-confirm each platform's API terms at build time, per platform.</b></td></tr>
+<tr><td><b>2</b></td><td>Guest render cap</td><td>Keep at <b>≈3</b>, but as a <b>remote-config / feature-flag value</b> (<code>anon_sessions.guest_renders_used</code> cap) that growth can tune without a redeploy — not a hardcoded constant.</td></tr>
+<tr><td><b>3</b></td><td>Edited-photo re-ask tone</td><td><b>Diplomatic &amp; negotiative, never accusatory</b> — framed as helping the user get a better result. A <b>CMS-editable string</b> tied to the <code>edited_photo_detected</code> state, so brand iterates wording without a release. Engineering exposes the state + copy slot only.</td></tr>
+<tr><td><b>4</b></td><td>Guardrail threshold</td><td><b>Design principle: do the heavy lifting, keep the user lazy.</b> Small weight-vs-shape disagreement → auto-apply silently (no friction). Large → hold + diplomatic prompt. <b>Engineering owes a proposed numeric threshold</b> ("&gt; X kg-equiv mismatch") from real variance distributions; product signs off, doesn't invent it.</td></tr>
+<tr><td><b>6</b></td><td>Tastemaker score</td><td><b>Blended, votes-weighted first</b> (S-21 validation votes are the only M1-measurable signal), as a <b>versioned/swappable formula</b> (e.g. <code>votes×w1 + early_adopter×w2</code>) shipped with conservative defaults. Objective = retention: reward the <b>self-validation → public-validation progression</b>, not raw vote count. Retune on real behavioural data, post-launch.</td></tr>
+<tr><td><b>7</b></td><td>Guest-mode fidelity</td><td><b>Guest mode degrades quantity, persistence &amp; personalisation-depth — never render quality.</b> The try-on pipeline is identical for guests; same model, same output. A guest who completes the avatar build gets the <b>same fidelity</b> as a member — any gap is an <b>input</b> gap (less profile/photo given), not a guest gap. Rationale: the &ldquo;see it on yourself&rdquo; moment is the entire conversion wedge; degrading the free render spends the one wow-shot before the user has reason to commit. Gate the upgrade on <b>keeping it</b> (saved history), <b>richer avatar</b>, and the <b>render cap</b> (≈ 3, decision #2) — i.e. limit <i>how many</i> and <i>whether it persists</i>, not <i>how good it looks</i>. <b>One exception:</b> the avatar-fidelity / self-validation bar before the Inspo &ldquo;on-me&rdquo; social layer is a legitimate <i>per-feature quality threshold</i> — posting yourself publicly demands higher fidelity than a private try-on. So: full fidelity for private guest renders, higher bar before social. Not in conflict.</td></tr>
+</tbody>
+</table>
+<h3>Owed back by engineering before ship</h3>
+<ul>
+<li><b>The "large disagreement" number</b> (Decision 4) — proposed from weight-vs-shape variance data, for product sign-off.</li>
+<li><b>Anonymous-session TTL</b> — how long a guest session persists before discard.</li>
+</ul>
+<h3>Still engineering's call (implementation, no product input needed)</h3>
+<ul>
+<li>Vector store choice, VTO queue/cache strategy, token-write pattern, discovery recompute cadence — the §8f set.</li>
+<li>Optional: a quick in-guest style quiz to warm the (otherwise non-personalized) guest feed — nice-to-have, not blocking.</li>
+</ul>
+
+<h2><span class="n">11</span>Asset index</h2>
+<p>The <b>consolidated prototype</b> and <b>this spec</b> are the living source of truth; the numbered mockups are the detailed per-screen reference they were built from. Every item is a self-contained HTML phone mockup (locked violet design system) or a planning doc — all in the delivery folder.</p>
+<div class="assetlist">
+<b>Living source of truth:</b> <code>krey_app_prototype</code> — the consolidated, clickable 5-tab app (Discover · Outfits · Wardrobe · Moodboards · Profile) with the wired try-on reveal, guest mode &amp; token economy · <code>krey_m1_master_spec_backend_handoff</code> (this doc).<br><br>
+<b>Per-screen spec mockups</b> (detailed reference; now consolidated into the prototype above): <code>krey_s01_splash</code> · <code>krey_s02_vto_capture</code> · <code>krey_s03_signup</code> · <code>krey_s04_login</code> · <code>krey_s05_otp_send</code> · <code>krey_s06_otp_verify</code> · <code>krey_s07_account_check</code> · <code>krey_s08_style_prefs</code> · <code>krey_s09_lifestyle</code> · <code>krey_s10_ai_analysis</code> · <code>krey_s11_ai_avatar</code> · <code>krey_s12_virtual_tryon</code> · <code>krey_instore_vto</code> (S-12B) · <code>krey_s13_mentor_questions</code> · <code>krey_goals_discovery</code> · <code>krey_s14_dashboard</code> · <code>krey_s15_search</code> · <code>krey_s16_topics</code> · <code>krey_s17_discover</code> · <code>krey_s18_outfits</code> · <code>krey_s19_wardrobe</code> · <code>krey_s20_moodboards</code> · <code>krey_a_today_outfit</code> · <code>krey_s21_discovery_share</code> · <code>krey_s22_token_balance</code> · <code>krey_s26_profile</code> · <code>krey_s23_settings</code> · <code>krey_s24_style_body</code> · <code>krey_s25_notifications_privacy</code> · <code>krey_s27_connect_accounts</code><br>
+<b>Docs:</b> <code>krey_screen_map_reconciled</code> · <code>krey_user_story_flow</code> · <code>krey_discovery_model</code> · <code>krey_sideproject_b2b_instore</code> · <code>krey_backend_data_model</code> <i>(entity model superseded by §8a)</i> · fits taxonomy (<code>fashion_fits_complete</code>, <code>social_media_fits_taxonomy</code>)
+</div>
+
+<div class="foot" style="margin-top:18px;"><strong>Bottom line for the backend team.</strong> The data model, services, and APIs above are derived directly from built UI — every field and endpoint has a screen it serves. The two pieces of real engineering depth are (1) the <strong>measurement + guardrail engine</strong> that must run on both onboarding capture and the continuous sync stream, cross-checking weight against photo-derived shape, and (2) the <strong>token engine</strong> as a server-authoritative, atomic, anti-gaming ledger. Everything else is conventional CRUD + an async render queue + a recommendation pipeline.</div>
+</div>
