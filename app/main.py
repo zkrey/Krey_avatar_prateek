@@ -86,6 +86,7 @@ _RESULTS = os.path.join(os.path.dirname(__file__), "results.html")
 _ADMIN = os.path.join(os.path.dirname(__file__), "admin.html")
 _WARDROBE = os.path.join(os.path.dirname(__file__), "wardrobe.html")
 _MYFITS = os.path.join(os.path.dirname(__file__), "myfits.html")
+_TASTE = os.path.join(os.path.dirname(__file__), "taste.html")
 
 
 def _render_template(path: str, title: str, og_title: str, og_image: str, data: dict) -> str:
@@ -1601,6 +1602,47 @@ def admin_data(x_admin_token: Optional[str] = Header(None, alias="X-Admin-Token"
     if not _admin_authed(x_admin_token):
         raise HTTPException(401, "bad token")
     return catalog_mod.admin_snapshot()
+
+
+@app.get("/closet/taste", response_class=HTMLResponse)
+def closet_taste():
+    """The taste probe (closet sandbox): forced A-vs-B garment choices → a taste read. Learns
+    taste from IMAGES + CHOICES, not a text form. Blackbox paint-test; not wired to the app."""
+    with open(_TASTE, encoding="utf-8") as f:
+        return f.read()
+
+
+@app.get("/closet/taste/pairs")
+def closet_taste_pairs(n: int = 12, seed: int = 0):
+    """Forced-choice pairs for the probe — each within one cloth_type and contrasting on >=1
+    taste axis (see app/taste_core). The page renders A vs B and posts the picks to /submit."""
+    from app import catalog as catalog_mod
+    from app import taste_core
+    garments = catalog_mod.list_garments()
+    pairs = taste_core.make_pairs(garments, n=n, seed=seed)
+    return {"pairs": [{"a": a, "b": b} for a, b in pairs],
+            "source": "supabase" if catalog_mod.catalog_configured() else "sample"}
+
+
+@app.post("/closet/taste/submit")
+def closet_taste_submit(payload: dict = Body(...)):
+    """Score a finished probe and (best-effort) log it. Body: {choices:[{winner_id,loser_id}],
+    meta?}. Garments are re-resolved from the catalog by id server-side, so the read is scored on
+    canonical tags, not client-sent ones. Returns the taste read + whether it was persisted."""
+    from app import catalog as catalog_mod
+    from app import taste_core, taste_store
+    by_id = {g["garment_id"]: g for g in catalog_mod.list_garments()}
+    choices = []
+    for c in (payload.get("choices") or []):
+        w, l = by_id.get(c.get("winner_id")), by_id.get(c.get("loser_id"))
+        if w and l:
+            choices.append({"winner": w, "loser": l})
+    read = taste_core.score_choices(choices)
+    sid = taste_store.new_session_id()
+    logged = taste_store.record_session(
+        sid, [{"winner_id": c["winner"]["garment_id"], "loser_id": c["loser"]["garment_id"]}
+              for c in choices], read, meta=payload.get("meta"))
+    return {"read": read, "session_id": sid, "persisted": logged.get("persisted", False)}
 
 # Default sink logs JSON lines; swap for the warehouse / Events service in production.
 analytics = Analytics()

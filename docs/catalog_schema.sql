@@ -304,3 +304,21 @@ create policy "anon del face_profiles"  on face_profiles for delete using (true)
 --   which channel drives shares:
 --     select channel, count(*) from garment_events where event_type='share'
 --       group by channel order by 2 desc;
+
+-- ---------------------------------------------------------------------------------------
+-- Taste-probe sessions (closet sandbox paint-test). One row per finished forced-choice
+-- probe: the picks plus the derived taste read. Research capture, separate from the app.
+-- Written by app/taste_store.py (service-role key); see app/taste_core.py for the read.
+create table if not exists taste_sessions (
+    session_id  text primary key,           -- ts_<ms>_<rand> from taste_store.new_session_id()
+    created_at  timestamptz default now(),
+    persona     text,                        -- headline label (e.g. "Minimalist", "Desi Fusion")
+    confidence  float8,                      -- 0..1, mean per-axis margin scaled by decisive volume
+    n_choices   int,                         -- decisive picks (skips excluded)
+    choices     jsonb,                       -- [{winner_id, loser_id}, …] — canonical garment ids
+    axes        jsonb,                       -- per-axis {top, margin, distribution, n}
+    meta        jsonb                        -- ua / timestamp / any client context
+);
+
+-- Writes are service-role only (no public insert); reads are for analysis, not the anon key.
+alter table taste_sessions enable row level security;
