@@ -31,7 +31,7 @@ provided the boundaries stay clean.
 
 2. **Ephemeral "guest twin" mode.** B2B in-store + guest-preview need a short-lived, no-account
    body model (QR → ~30-sec capture) alongside the consented-retained consumer path
-   (the two privacy regimes, sub-project spec §10). The twin builder must not assume an account.
+   (the two privacy regimes — see `privacy_consent.md`). The twin builder must not assume an account.
 
 3. **Garment input is source-agnostic.** A garment may come from `catalog | wardrobe | scan`
    (and B2B: a retailer's SKUs). Fit-score + render inputs carry a `source` and treat all alike,
