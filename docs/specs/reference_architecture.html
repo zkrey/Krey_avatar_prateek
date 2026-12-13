@@ -1,0 +1,364 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.root{padding:1.6rem 1.1rem;font-family:var(--font-sans,sans-serif);max-width:1000px;margin:0 auto;color:var(--color-text-primary);}
+.kicker{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#7F77DD;}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;margin-top:5px;}
+.doc-sub{font-size:12px;color:var(--color-text-secondary);margin-top:4px;line-height:1.55;}
+.note{background:var(--color-background-secondary);border-radius:10px;padding:13px 16px;margin:16px 0;font-size:11.5px;color:var(--color-text-secondary);line-height:1.65;}
+.note strong{color:var(--color-text-primary);font-weight:600;}
+.toc{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:10px;padding:13px 16px;margin:14px 0;column-count:2;column-gap:24px;font-size:11px;color:var(--color-text-secondary);line-height:1.9;}
+.toc b{color:#7F77DD;}
+h2{font-size:14px;font-weight:600;margin:30px 0 12px;letter-spacing:-0.01em;padding-bottom:7px;border-bottom:0.5px solid var(--color-border-tertiary);}
+h2 .n{display:inline-block;font-size:10px;font-weight:600;color:#fff;background:#7F77DD;border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:middle;}
+h3{font-size:12px;font-weight:600;margin:18px 0 9px;}
+p{font-size:11.5px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:9px;}
+p b,li b,td b{color:var(--color-text-primary);font-weight:600;}
+ul{margin:0 0 10px 0;padding-left:0;list-style:none;}
+li{font-size:11.5px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:6px;padding-left:15px;position:relative;}
+li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:#B0AEE8;}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:11px;}
+th{text-align:left;font-size:9.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-tertiary);padding:7px 9px;border-bottom:1px solid var(--color-border-tertiary);}
+td{padding:7px 9px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);line-height:1.45;vertical-align:top;}
+code{font-family:var(--font-mono,ui-monospace,monospace);font-size:10px;background:var(--color-background-secondary);border-radius:4px;padding:1px 5px;color:#3C3489;}
+.verdict-bake{color:#1D7D58;font-weight:600;}
+.verdict-have{color:#7F77DD;font-weight:600;}
+.verdict-flag{color:#A36F1A;font-weight:600;}
+
+.fork{background:#FFF8EE;border:1px solid #E8C98A;border-radius:12px;padding:15px 16px;margin:14px 0;}
+.fork .fh{font-size:12px;font-weight:600;color:#7A4F12;margin-bottom:4px;}
+.fork .fhs{font-size:11px;color:#8A6A38;line-height:1.5;margin-bottom:11px;}
+.forkcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fopt{background:#fff;border:0.5px solid #E8C98A;border-radius:9px;padding:11px 12px;}
+.fopt .ot{font-size:11.5px;font-weight:600;color:var(--color-text-primary);}
+.fopt .od{font-size:10px;color:var(--color-text-secondary);margin-top:5px;line-height:1.5;}
+.fopt .pro{font-size:10px;color:#1D7D58;margin-top:6px;line-height:1.4;}
+.fopt .con{font-size:10px;color:#A32D2D;margin-top:3px;line-height:1.4;}
+.hybrid{background:#EEEDFE;border-radius:9px;padding:11px 13px;margin-top:10px;font-size:10.5px;color:#3C3489;line-height:1.55;}
+.hybrid b{color:#2A2470;}
+
+.diagram{background:var(--color-background-secondary);border-radius:12px;padding:18px 14px;margin:14px 0;}
+.dlegend{display:flex;gap:16px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;}
+.lg{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--color-text-secondary);}
+.lg .sw{width:11px;height:11px;border-radius:3px;}
+.layer{display:flex;align-items:stretch;gap:10px;margin-bottom:7px;}
+.rail{width:74px;flex-shrink:0;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:8.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-text-tertiary);padding:4px;line-height:1.3;}
+.nodes{flex:1;display:flex;gap:7px;flex-wrap:wrap;align-content:center;}
+.node{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:8px 10px;flex:1 1 auto;min-width:120px;}
+.node .nt{font-size:10.5px;font-weight:600;color:var(--color-text-primary);}
+.node .nd{font-size:9px;color:var(--color-text-secondary);margin-top:2px;line-height:1.35;}
+.node.green{border-color:#9FD3BC;background:#F2FBF7;}
+.node.violet{border-color:#C5C2F0;background:#F6F5FE;}
+.node.dark{background:#1A1A1A;border-color:#1A1A1A;}
+.node.dark .nt{color:#F5F5F0;}
+.node.dark .nd{color:#A9A9A2;}
+.privacy{font-size:8px;font-weight:600;color:#1D7D58;background:#E3F5EC;border-radius:5px;padding:1px 6px;display:inline-block;margin-top:5px;}
+.forknode{background:#FFF8EE;border:1px dashed #D9A84A;border-radius:9px;padding:9px 11px;flex:1 1 100%;}
+.forknode .fnh{font-size:10px;font-weight:600;color:#7A4F12;}
+.forknode .fnh b{color:#5A3A0A;}
+.forknode .fnopts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;}
+.forknode .fno{flex:1;min-width:130px;background:#fff;border:0.5px solid #E8C98A;border-radius:7px;padding:6px 9px;font-size:9px;color:var(--color-text-secondary);line-height:1.4;}
+.forknode .fno b{color:var(--color-text-primary);}
+.flowdown{text-align:center;color:#B0AEE8;font-size:13px;line-height:1;margin:1px 0 1px 84px;}
+.external{display:flex;gap:7px;flex-wrap:wrap;margin-top:3px;}
+.ext{background:var(--color-background-primary);border:0.5px dashed var(--color-border-secondary);border-radius:7px;padding:6px 10px;font-size:9px;color:var(--color-text-secondary);}
+.ext b{color:var(--color-text-primary);font-weight:600;}
+
+.matrix{display:grid;grid-template-columns:90px 1fr 1fr;gap:8px;margin:12px 0;}
+.mx-h{font-size:9.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-tertiary);padding:4px 6px;align-self:center;}
+.mx-r{font-size:11px;font-weight:600;color:var(--color-text-primary);align-self:center;padding:4px 6px;}
+.mx{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:9px;padding:10px 12px;}
+.mx.boot{border-left:2.5px solid #1D7D58;}
+.mx.vc{border-left:2.5px solid #7F77DD;}
+.mx .mv{font-size:13px;font-weight:600;color:var(--color-text-primary);}
+.mx .ml{font-size:10px;color:var(--color-text-secondary);margin-top:2px;}
+
+.banner{background:#FFF8EE;border:1px solid #E8C98A;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:10.5px;color:#7A4F12;line-height:1.6;}
+.banner b{color:#5A3A0A;}
+.costtable td{font-size:10.5px;}
+.costtable .tot{font-weight:600;color:var(--color-text-primary);}
+.costtable tr.big td{color:#A32D2D;}
+.callout{background:var(--color-background-secondary);border-radius:9px;padding:11px 14px;margin:10px 0;font-size:10.5px;color:var(--color-text-secondary);line-height:1.6;}
+.callout b{color:var(--color-text-primary);}
+
+.foot{background:var(--color-background-secondary);border-radius:10px;padding:14px 16px;margin-top:14px;font-size:11px;color:var(--color-text-secondary);line-height:1.65;}
+.foot strong{color:var(--color-text-primary);font-weight:600;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:680px){.two,.forkcols,.matrix{grid-template-columns:1fr;}.toc{column-count:1;}}
+</style>
+
+<div class="root">
+<div class="kicker">Consolidated backend doc · systems view + cost/scenario modelling</div>
+<div class="doc-title">Krey — Backend Architecture, Stack &amp; Infrastructure</div>
+<div class="doc-sub">One reference for engineering, finance &amp; design: how the system fits together, what stack runs it, and what it costs across scenarios. Merges the reference-architecture (systems) view with the infrastructure-requirements (cost) doc — this is now the single source; the standalone requirements docx is folded in here.</div>
+
+<div class="note"><strong>The thread that ties this together.</strong> §2 is the one decision nobody made explicitly — <strong>how a render happens</strong>. It sets per-render GPU-seconds, the content pipeline, and the fit story. §3 shows the cost correction that flows from it (the earlier 42× error and the conservative 30s placeholder). Every cost figure later (§9–§10) is built on that placeholder and is therefore a <strong>conservative ceiling pending the §2 decision + a real benchmark</strong>. Read §2→§3 before trusting any number.</div>
+
+<div class="toc">
+<b>1</b> How to read this · the scenario matrix &nbsp;&middot;&nbsp;
+<b>2</b> Pivotal decision — render path &nbsp;&middot;&nbsp;
+<b>3</b> Render-cost correction &nbsp;&middot;&nbsp;
+<b>4</b> System diagram &nbsp;&middot;&nbsp;
+<b>5</b> Two planes — defer &amp; delight &nbsp;&middot;&nbsp;
+<b>6</b> On-device vs cloud &nbsp;&middot;&nbsp;
+<b>7</b> Service boundaries &nbsp;&middot;&nbsp;
+<b>8</b> The stack — by funding posture &nbsp;&middot;&nbsp;
+<b>9</b> Cost projection — six scenarios &nbsp;&middot;&nbsp;
+<b>10</b> Per-render unit economics &nbsp;&middot;&nbsp;
+<b>11</b> Verdict on the reviewed stack &nbsp;&middot;&nbsp;
+<b>12</b> Mapping to the master spec &nbsp;&middot;&nbsp;
+<b>13</b> Open items &amp; decisions
+</div>
+
+<h2><span class="n">1</span>How to read this · the scenario matrix</h2>
+<p>This is a working spec, not a final commitment — a shared, numerically-grounded view of what Krey needs to run smoothly at each stage. Costs are modelled across a <b>3×2 matrix</b>: three scopes (Milestone 1 / M1+M2 / Full incl. commerce) × two funding paths. <b>Bootstrapped</b> assumes slower organic growth and a lean team tolerating more manual ops for lower spend; <b>VC-backed</b> assumes faster paid growth and paying for managed reliability. The architecture pattern (§4) is identical across all six — only scale and specific vendors shift.</p>
+<div class="matrix">
+  <div class="mx-h"></div><div class="mx-h">Bootstrapped</div><div class="mx-h">VC-backed</div>
+  <div class="mx-r">Milestone 1</div>
+  <div class="mx boot"><div class="mv">5,000 DAU</div><div class="ml">3 renders/user/day</div></div>
+  <div class="mx vc"><div class="mv">15,000 DAU</div><div class="ml">5 renders/user/day</div></div>
+  <div class="mx-r">M1 + M2</div>
+  <div class="mx boot"><div class="mv">20,000 DAU</div><div class="ml">5 renders/user/day</div></div>
+  <div class="mx vc"><div class="mv">75,000 DAU</div><div class="ml">8 renders/user/day</div></div>
+  <div class="mx-r">Full (+ commerce)</div>
+  <div class="mx boot"><div class="mv">50,000 DAU</div><div class="ml">6 renders/user/day</div></div>
+  <div class="mx vc"><div class="mv">200,000 DAU</div><div class="ml">10 renders/user/day</div></div>
+</div>
+
+<h2><span class="n">2</span>The pivotal decision — how does a render actually happen?</h2>
+<p>The cost modelling and the reviewed stack both describe the render as "<b>download the body mesh + garment texture, run the cloth-drape simulation, render the frame</b>" — a <b>3D + physics + Blender</b> pipeline. That's defensible, but it's <b>one of two fundamentally different engines</b>, and choosing it silently locks in a content operation and a cost curve nobody signed off on.</p>
+<div class="fork">
+<div class="fh">⚑ Render engine: an unmade fork</div>
+<div class="fhs">Drives per-render GPU-seconds (the 94–98% cost lever), whether you need a 3D asset for every garment, and how truthful the "fit" story is.</div>
+<div class="forkcols">
+<div class="fopt">
+<div class="ot">A · 3D mesh + cloth-sim + Blender</div>
+<div class="od">Parametric body mesh (e.g. SMPL) from measurements; a 3D model per garment; physics drape; photorealistic Cycles render. <b>What the cost model assumes.</b></div>
+<div class="pro">+ Real drape &amp; true-to-body fit — strongest "worth the fitting room" signal.</div>
+<div class="con">− A 3D asset for <i>every</i> garment = a large, ongoing content op the cost model doesn't price. Heaviest GPU-seconds (the 30s+ placeholder lives here).</div>
+</div>
+<div class="fopt">
+<div class="ot">B · Generative diffusion try-on</div>
+<div class="od">A try-on diffusion model takes the avatar/person image + a <b>2D garment photo</b> (already held from catalogue + wardrobe) and composites the person wearing it. No meshes, no cloth sim.</div>
+<div class="pro">+ No 3D content pipeline; uses photos you already hold. Far fewer GPU-seconds/render → cheaper, faster, scales to "unlimited inventory."</div>
+<div class="con">− Visual approximation, not physics — identity/garment consistency and literal fit accuracy are weaker.</div>
+</div>
+</div>
+<div class="hybrid"><b>Recommended for Krey — a hybrid that plays to the moats.</b> Use <b>B (generative)</b> for the <i>visual</i> try-on at scale, and compute a separate <b>fit-confidence score from measurements + garment metadata</b> (size, cut, stretch) <i>without</i> a full 3D render — decoupling "show me on me" from "does it fit me." Keeps the guardrail/fit value prop (the "worth the fitting room?" framing) while avoiding the 3D content op and the heaviest GPU cost. Reserve true 3D drape (A) for a later premium/fit-critical tier if benchmarks justify it. <b>Whichever path: benchmark GPU-seconds before trusting any cost figure</b> — Path B's number is materially below the 30s placeholder, which was reasoned from a Blender render.</div>
+</div>
+
+<h2><span class="n">3</span>The render-cost correction</h2>
+<p>An earlier analysis (31 Mar 2026) assumed 50,000 DAU × 10 renders/day but budgeted GPU for only 500 hours/month — the actual compute implied by its own assumptions is <b>~42× higher</b>. That single error cascaded through every downstream number. This doc rebuilds on a <b>conservative 30-second placeholder</b> until a real benchmark exists.</p>
+<table>
+<thead><tr><th style="width:34%"></th><th>31 Mar 2026 draft</th><th>This document</th></tr></thead>
+<tbody>
+<tr><td>Render time assumed</td><td>5 seconds (unverified)</td><td><b>30 seconds</b> (conservative placeholder)</td></tr>
+<tr><td>GPU-hours/month (50k DAU × 10)</td><td>500 (stated, didn't match its own math)</td><td><b>~20,800</b> (computed from the assumption)</td></tr>
+<tr><td>Resulting monthly GPU cost</td><td>₹24,500</td><td><b>₹10,20,000+</b> at that scale</td></tr>
+</tbody>
+</table>
+<div class="callout"><b>The real cost lever.</b> Per-second serverless billing means the bill is identical whether framed as "hours" or "seconds" — what moves it is <b>GPU-seconds per render</b>, and that is set by the §2 render path. Levers that reduce it: (1) the <b>defer-&amp;-delight</b> split — instant low-res preview, full render async (§5); (2) <b>aggressive caching</b> of garment-side assets so only the body+drape is computed fresh; (3) a <b>non-photorealistic "fast mode"</b> for free/guest try-ons, reserving full fidelity for paid/signed-up tiers.</div>
+
+<h2><span class="n">4</span>System diagram</h2>
+<p>The 4-tier pattern, drawn as connected components. The render engine (the §2 fork) is the only marked-TBD box; everything else is concrete. Request flows top→bottom; dashed external services sit on the edges.</p>
+<div class="diagram">
+<div class="dlegend">
+  <div class="lg"><span class="sw" style="background:#F2FBF7;border:1px solid #9FD3BC;"></span>Interactive plane (instant · ~₹0 GPU)</div>
+  <div class="lg"><span class="sw" style="background:#F6F5FE;border:1px solid #C5C2F0;"></span>Deferred plane (async render)</div>
+  <div class="lg"><span class="sw" style="background:#FFF8EE;border:1px dashed #D9A84A;"></span>Unmade decision</div>
+</div>
+<div class="layer">
+  <div class="rail">Client · mobile</div>
+  <div class="nodes">
+    <div class="node green"><div class="nt">React Native app</div><div class="nd">UI, the 5-tab home, all screens</div></div>
+    <div class="node green"><div class="nt">On-device pose estimation</div><div class="nd">MediaPipe → 17 keypoints<span class="privacy">privacy boundary · keypoints leave the phone, not video/photos-by-default</span></div></div>
+    <div class="node green"><div class="nt">Lightweight preview</div><div class="nd">cached / proxy render — instant feel</div></div>
+  </div>
+</div>
+<div class="flowdown">↓</div>
+<div class="layer">
+  <div class="rail">Edge</div>
+  <div class="nodes">
+    <div class="node"><div class="nt">CDN</div><div class="nd">BunnyCDN / Cloudflare — serves images at India edge</div></div>
+    <div class="node"><div class="nt">Object storage</div><div class="nd">Cloudflare R2 — zero egress; renders, assets, photos</div></div>
+  </div>
+</div>
+<div class="flowdown">↓</div>
+<div class="layer">
+  <div class="rail">API &amp; app</div>
+  <div class="nodes">
+    <div class="node"><div class="nt">API gateway → app service</div><div class="nd">FastAPI (Python — native to the AI/render libs) · modular monolith</div></div>
+    <div class="node"><div class="nt">Auth &amp; sessions</div><div class="nd">OTP, OAuth, + anonymous guest sessions &amp; migration</div></div>
+    <div class="node"><div class="nt">Token engine</div><div class="nd">atomic ledger · earn/spend gate · server-authoritative</div></div>
+    <div class="node"><div class="nt">Domain CRUD</div><div class="nd">wardrobe · outfits · moodboards · social · discovery</div></div>
+  </div>
+</div>
+<div class="flowdown">↓</div>
+<div class="layer">
+  <div class="rail">Async · compute</div>
+  <div class="nodes">
+    <div class="node violet"><div class="nt">Queue</div><div class="nd">Upstash Redis — absorbs render bursts so GPUs don't fall over</div></div>
+    <div class="node violet"><div class="nt">Render workers</div><div class="nd">serverless GPU (RunPod / E2E L4) — spin up, render, shut down · token-gated</div></div>
+    <div class="forknode"><div class="fnh">⚑ <b>Render engine — the §2 fork (only TBD box)</b></div><div class="fnopts"><div class="fno"><b>A · 3D + cloth-sim + Blender</b> — mesh + physics + Cycles</div><div class="fno"><b>B · Generative diffusion</b> — image + 2D garment → composite (recommended, + separate fit-score)</div></div></div>
+    <div class="node"><div class="nt">Sync workers</div><div class="nd">health (weight) + social (own photos) pulls → guardrail</div></div>
+  </div>
+</div>
+<div class="flowdown">↓</div>
+<div class="layer">
+  <div class="rail">AI · brain</div>
+  <div class="nodes">
+    <div class="node"><div class="nt">Measurement + guardrail engine</div><div class="nd">keypoints → proportions → cross-check (manual/photo/health/social) → body_models</div></div>
+    <div class="node"><div class="nt">Fits / reco + vector search</div><div class="nd">aesthetic taxonomy · trend rank · embeddings (pgvector)</div></div>
+    <div class="node"><div class="nt">Garment auto-tagger</div><div class="nd">CLIP-style — type/colour/fabric + embedding</div></div>
+    <div class="node"><div class="nt">LLM — the stylist</div><div class="nd">Groq (Llama-class) — style consult, fast/cheap</div></div>
+  </div>
+</div>
+<div class="flowdown">↓</div>
+<div class="layer">
+  <div class="rail">Data</div>
+  <div class="nodes">
+    <div class="node dark"><div class="nt">PostgreSQL (+ pgvector)</div><div class="nd">all entities + embeddings — Supabase-managed; split vector store only past a benchmarked threshold</div></div>
+    <div class="node dark"><div class="nt">Redis</div><div class="nd">cache + queue</div></div>
+    <div class="node dark"><div class="nt">Object storage (R2)</div><div class="nd">images · renders · assets</div></div>
+    <div class="node dark"><div class="nt">Secrets / token-vault</div><div class="nd">OAuth tokens (health/social), encrypted at rest</div></div>
+  </div>
+</div>
+<div style="margin:12px 0 0 84px;">
+  <div style="font-size:8.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:5px;">External services (edges)</div>
+  <div class="external">
+    <div class="ext"><b>OTP / SMS</b> — phone verify (S-05/06)</div>
+    <div class="ext"><b>OAuth — health</b> Google Fit → Apple Health → Fitbit</div>
+    <div class="ext"><b>OAuth — social</b> Instagram → Pinterest → TikTok</div>
+    <div class="ext"><b>Push</b> — notifications</div>
+  </div>
+</div>
+</div>
+<p style="font-size:10.5px;"><b>Data flow, one render request:</b> trigger (on-device keypoints) → search (vector DB for the garment/vibe) → queue (buffers burst) → render (GPU worker: assets from R2, the §2 engine) → deliver (image to R2 → CDN → push/reveal).</p>
+
+<h2><span class="n">5</span>Two planes — interactive vs deferred ("defer &amp; delight")</h2>
+<p>The core trick: split every visual moment into two planes, so the app feels instant while heavy work runs off the critical path.</p>
+<div class="two">
+<div class="foot"><strong style="color:#1D7D58;">Interactive plane — instant, ~₹0 GPU</strong><br>On-device pose estimation, lightweight/proxy preview, cached popular looks, and all CRUD/UI. Always an immediate response. The "free" daily wardrobe styling lives here — cheap because it leans on cache + device, not fresh renders.</div>
+<div class="foot"><strong style="color:#7F77DD;">Deferred plane — async high-fidelity</strong><br>"See it on me (new garment)" → token check → enqueue → GPU worker renders → lands in R2 → pushed to the user. The token-gated, cost-bearing path. Guest mode runs a cheaper/faster tier (its ≈3-render cap lives here).</div>
+</div>
+
+<h2><span class="n">6</span>On-device vs cloud — what runs where</h2>
+<p>This is the two planes (§5) made physical: which work happens on the phone, and which in the cloud. The governing principle — <b>push to the device everything that's cheap and latency-sensitive; keep in the cloud everything that needs precision or must work on every phone.</b></p>
+<div class="two">
+<div class="foot"><strong style="color:#1D7D58;">On the device (phone) — the speed side</strong>
+<ul style="margin-top:8px;">
+<li><b>Photo capture + local storage</b> — app-private sandbox (a private store, not a browsable folder on modern iOS/Android); no upload needed, instant, private by default</li>
+<li><b>Pose estimation → keypoints</b> — responsive; keypoints-only is the privacy boundary</li>
+<li><b>Lightweight preview / proxy avatar</b> — instant feel, ~₹0 GPU (the interactive plane)</li>
+<li><b>Asset + look caching, all UI/CRUD</b> — native responsiveness, fewer repeat fetches</li>
+</ul>
+</div>
+<div class="foot"><strong style="color:#7F77DD;">In the cloud — the precision side</strong>
+<ul style="margin-top:8px;">
+<li><b>High-fidelity final render</b> — precision; a datacenter GPU is faster, and it works on every device</li>
+<li><b>AI brain</b> (fits/reco, LLM stylist, guardrail cross-check, auto-tagger) — model size + consistency, updated centrally</li>
+<li><b>Data of record</b> (Postgres + embeddings) — single source of truth, cross-device sync</li>
+<li><b>Health/social sync + guardrail</b> — server-side tokens; runs even when the app is closed</li>
+</ul>
+</div>
+</div>
+<div class="callout"><b>The counterintuitive part — which is the speed lever and which is the precision lever.</b> It's tempting to push the final render on-device "for speed and cost." But on-device <i>maxes speed</i> (no network round-trip) at the cost of <i>precision</i> — to fit a phone you're forced into smaller quantized models or lower-poly meshes. The cloud is where precision lives, and for the heavy final render a datacenter GPU is far faster than a phone anyway. So <b>on-device is the speed lever; cloud is the precision lever</b> — you don't pick one, you sequence them: instant on-device preview, then cloud high-fidelity. That <i>is</i> the defer-&amp;-delight design (§5), and it confirms the instinct rather than replacing it.</div>
+<h3>The India-market reason cloud wins the final render</h3>
+<p>Krey's core users — style-conscious women 20–28 in India — skew heavily to <b>mid-range and budget Android</b>, often without strong NPUs. If the experience depended on on-device rendering, you'd either exclude most of the market or hand them a degraded render. The cloud is the <b>equalizer</b>: it lets a ₹15k phone get the <i>same</i> precise render as a flagship. For a premium-feel app, that equality is the point.</p>
+<div class="banner"><b>On the cost instinct, honestly.</b> Pushing the <i>preview</i> to the device genuinely saves GPU money — and it already does in this design. Pushing the <i>final render</i> on-device to save money trades the GPU bill for: lower precision, excluded or degraded devices, battery drain + thermal throttling (which makes the app feel <i>slower</i> over a session), and a heavy app download — shipping a ~1&nbsp;GB model kills installs on storage- and data-constrained phones. For the final render, that's usually a bad trade.</div>
+<h3>Where on-device final render does fit — later, as a tier</h3>
+<p>As an optimization once benchmarks exist (not the foundation): a <b>"local HD mode" on flagships only</b> — detect a capable NPU, render locally on the few phones that can, cloud for everyone else. This only works on the <b>generative path</b> (§2): a quantized diffusion model can run on a top-tier 2026 phone in a few seconds, whereas a 3D/Blender cloth-sim final never runs on a phone. Treat it as a later tier, weighed against the real cost of <b>maintaining two render engines</b>.</p>
+
+<h2><span class="n">7</span>Service boundaries — don't over-build</h2>
+<p>For M1 (and likely M1+M2): a <b>modular monolith + a few async workers</b>, not microservices. One deployable FastAPI app with clean internal modules (auth, tokens, wardrobe, discovery, social), plus <b>independently-scaled workers</b> for the two genuinely separate workloads — the <b>GPU render queue</b> and the <b>sync/guardrail pipeline</b>. Microservices here would add ops overhead a lean team can't absorb, for boundaries not yet under independent load.</p>
+<p><b>What legitimately splits out first, and when:</b> the render workers (already separate — GPU lifecycle ≠ request/response); the vector store (split from pgvector only past a benchmarked catalogue/DAU threshold); and, at M2, the social/feed service if the validation loop becomes a real network.</p>
+
+<h2><span class="n">8</span>The stack — by funding posture</h2>
+<p>Compute and storage stay frugal in <i>both</i> postures — that lever doesn't change with funding, since GPU-hours dominate cost regardless of bank balance. What VC money buys is <b>managed reliability</b> elsewhere (DB tier, observability, a dedicated vector store, reserved-capacity GPU discounts).</p>
+<h3 style="color:#1D7D58;">7.1 Bootstrapped — frugal-first</h3>
+<table>
+<thead><tr><th style="width:24%">Layer</th><th style="width:30%">Choice</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>GPU compute</td><td>E2E Networks (L4, ₹49/hr)</td><td>India data-residency + low latency; cheapest Ada-class GPU.</td></tr>
+<tr><td>Object storage</td><td>Cloudflare R2</td><td>Zero egress fees — critical for an image app.</td></tr>
+<tr><td>Vector DB</td><td>Supabase pgvector (same DB)</td><td>No separate vector bill until a measured threshold.</td></tr>
+<tr><td>Relational DB</td><td>Supabase (Postgres)</td><td>Managed Postgres + auth/storage in one.</td></tr>
+<tr><td>LLM / chat</td><td>Groq (Llama-class)</td><td>Near-free per-token, fast enough to feel real-time.</td></tr>
+<tr><td>Queue</td><td>Upstash Redis (serverless)</td><td>No idle cost, scales to burst.</td></tr>
+<tr><td>CDN</td><td>BunnyCDN</td><td>Cheaper Asia volume tier.</td></tr>
+<tr><td>API framework</td><td>Python FastAPI</td><td>Native interop with the AI/render libs.</td></tr>
+<tr><td>Edge</td><td>React Native + MediaPipe</td><td>On-device pose est. — responsive + privacy boundary.</td></tr>
+</tbody>
+</table>
+<h3 style="color:#7F77DD;">7.2 VC-backed — hybrid (frugal compute, managed reliability)</h3>
+<table>
+<thead><tr><th style="width:24%">Layer</th><th style="width:30%">Choice</th><th>What changes vs bootstrapped</th></tr></thead>
+<tbody>
+<tr><td>GPU compute</td><td>E2E Networks reserved capacity</td><td>Reserved discount on the same hardware — get a direct quote.</td></tr>
+<tr><td>Object storage</td><td>Cloudflare R2 (unchanged)</td><td>Zero-egress economics don't improve with funding.</td></tr>
+<tr><td>Vector DB</td><td>Dedicated Pinecone or Milvus</td><td>Only once pgvector performance degrades at scale.</td></tr>
+<tr><td>Relational DB</td><td>Supabase Pro / Team tier</td><td>Higher connection limits, support, backups.</td></tr>
+<tr><td>LLM / chat</td><td>Groq for volume + blend</td><td>Cheap-fast for volume, premium model where quality matters.</td></tr>
+<tr><td>Queue</td><td>Upstash Redis (unchanged)</td><td>Switch only if another async need forces it.</td></tr>
+<tr><td>CDN</td><td>BunnyCDN + Cloudflare</td><td>Add a security/WAF layer over the edge.</td></tr>
+<tr><td>Observability</td><td>Datadog or Grafana Cloud</td><td>Bootstrapped teams can defer this; funded teams shouldn't.</td></tr>
+</tbody>
+</table>
+
+<h2><span class="n">9</span>Cost projection — six scenarios</h2>
+<div class="banner"><b>Read this as a conservative ceiling, not a quote.</b> Every figure uses the <b>30s/render placeholder (§3)</b>, which assumes the <b>3D/Blender path</b> (§2). If the generative path (B) is chosen, GPU-seconds/render — and therefore every total below — drops <b>materially</b>. All figures: E2E L4 (₹49/hr) GPU, R2 storage, Groq LLM, BunnyCDN. Vendor tier estimates (BunnyCDN volume, Supabase scaling) are reasonable, not quoted — get real quotes before any board use.</p></div>
+<table class="costtable">
+<thead><tr><th>Scenario</th><th>GPU hrs/mo</th><th>GPU cost</th><th>Storage</th><th>AI/LLM</th><th>CDN</th><th>DB</th><th>Total/mo</th></tr></thead>
+<tbody>
+<tr><td>M1 — Bootstrap</td><td>3,750</td><td>₹1,83,750</td><td>₹2,765</td><td>₹325</td><td>₹2,700</td><td>₹2,500</td><td class="tot">₹1,92,040</td></tr>
+<tr><td>M1 — VC</td><td>18,750</td><td>₹9,18,750</td><td>₹6,912</td><td>₹1,300</td><td>₹9,000</td><td>₹2,500</td><td class="tot">₹9,38,462</td></tr>
+<tr><td>M1+M2 — Bootstrap</td><td>25,000</td><td>₹12,25,000</td><td>₹11,059</td><td>₹1,950</td><td>₹16,200</td><td>₹2,500</td><td class="tot">₹12,56,709</td></tr>
+<tr class="big"><td>M1+M2 — VC</td><td>1,50,000</td><td>₹73,50,000</td><td>₹34,560</td><td>₹7,800</td><td>₹63,000</td><td>₹2,500</td><td class="tot">₹74,57,860</td></tr>
+<tr><td>Full — Bootstrap</td><td>75,000</td><td>₹36,75,000</td><td>₹27,648</td><td>₹5,200</td><td>₹40,500</td><td>₹2,500</td><td class="tot">₹37,50,848</td></tr>
+<tr class="big"><td>Full — VC</td><td>5,00,000</td><td>₹2,45,00,000</td><td>₹82,944</td><td>₹26,000</td><td>₹1,62,000</td><td>₹10,000</td><td class="tot">₹2,47,80,944</td></tr>
+</tbody>
+</table>
+<div class="callout"><b>The one fact to internalize:</b> GPU compute is <b>94–98% of the bill</b> in every scenario. Storage, AI/LLM, CDN and DB combined never exceed ~6%. The clever frugal-cloud picks (R2 vs IDrive, Groq vs GPT-4o) are good hygiene but <b>not</b> the lever that decides whether unit economics work — <b>seconds-per-render is</b>, and it's set by §2 + a benchmark.</div>
+
+<h2><span class="n">10</span>Per-render unit economics</h2>
+<p>A more durable lens than monthly totals (since DAU and renders/user both move): <b>cost per render</b>, which should stay roughly constant across scale.</p>
+<table>
+<thead><tr><th style="width:42%">Metric</th><th>Value (at the 30s placeholder)</th></tr></thead>
+<tbody>
+<tr><td>GPU cost per render</td><td><b>₹0.41</b></td></tr>
+<tr><td>All-in cost per render</td><td>≈ <b>₹0.43 – ₹0.50</b> (incl. storage/CDN/AI)</td></tr>
+<tr><td>vs the ₹29/week subscription idea</td><td>Break-even at <b>~58–67 renders/week</b> — directionally fine, but validate against real usage before relying on it.</td></tr>
+</tbody>
+</table>
+<p style="font-size:10.5px;">Under the generative path (B), per-render cost would fall well below ₹0.41 — improving every margin here. This is the strongest reason to resolve §2 early.</p>
+
+<h2><span class="n">11</span>Verdict on the reviewed stack — bake / already have / flag</h2>
+<table>
+<thead><tr><th style="width:30%">Element</th><th style="width:12%">Verdict</th><th>Reasoning</th></tr></thead>
+<tbody>
+<tr><td>On-device pose estimation (keypoints only)</td><td class="verdict-bake">Bake</td><td>Responsiveness + privacy boundary in one. Matches the guardrail's 17-landmark capture and the "photos never leave unnecessarily" stance exactly.</td></tr>
+<tr><td>Zero-egress object storage (R2)</td><td class="verdict-bake">Bake</td><td>Egress is the silent killer for image apps. Verified $0/GB egress — real, large saving.</td></tr>
+<tr><td>Serverless GPU + queue</td><td class="verdict-bake">Bake</td><td>Pay-per-render, burst-absorbing. Correct shape for a token-gated workload.</td></tr>
+<tr><td>pgvector consolidation; fast/cheap LLM (Groq)</td><td class="verdict-bake">Bake</td><td>Frugal defaults that fit M1; upgrade only on a measured threshold.</td></tr>
+<tr><td>India-hosted compute (E2E)</td><td class="verdict-bake">Bake</td><td>Real latency win for the India base; data-residency is forward-useful.</td></tr>
+<tr><td>4-tier pattern, defer-&amp;-delight, corrected 30s math</td><td class="verdict-have">Already folded in</td><td>Captured &amp; corrected here (§3–§5). The 42× error was caught; GPU pinned as the 94–98% lever.</td></tr>
+<tr><td>Render engine = 3D/Blender (silent)</td><td class="verdict-flag">Flag — §2</td><td>The one unmade decision. Likely should be generative (B) + a fit-score, not 3D. Changes the cost premise and removes a 3D content op.</td></tr>
+<tr><td>The 30s/render figure &amp; all costs on it</td><td class="verdict-flag">Flag</td><td>A placeholder reasoned from a Blender render. If generative, the real number — and the whole bill — is lower. Benchmark before board/budget use.</td></tr>
+<tr><td>Specific vendors &amp; "Bharat Stack" naming</td><td class="verdict-flag">Flag</td><td>Sound candidates, not commitments — get quotes (§13). "Bharat Stack" here = cost-cloud, <i>not</i> government DPI; keep the terms separate.</td></tr>
+</tbody>
+</table>
+
+<h2><span class="n">12</span>How this realizes the master spec</h2>
+<p>The diagram is §8 of the master spec made physical. Map: the <b>app service</b> owns the entities &amp; APIs (§8a/§8c); the <b>render workers + queue</b> are <code>render_jobs</code> made real (§8b); the <b>measurement + guardrail engine</b> is the §7 cross-check on device keypoints + the sync stream; the <b>sync workers</b> realize <code>connections</code>/<code>sync_events</code> in the staggered provider order (§10); the <b>token engine</b> is the server-authoritative ledger (§5); <b>pgvector + fits engine</b> serve <code>discovery_feed</code> (§6). No new scope — just the deployment shape of what's specced.</p>
+
+<h2><span class="n">13</span>Open items &amp; decisions</h2>
+<ul>
+<li><b>Resolve the render path (§2)</b> — the decision everything hangs on: generative (B) + fit-score, 3D (A), or a tiered hybrid. Nothing downstream is trustworthy until this is set.</li>
+<li><b>Benchmark GPU-seconds per render</b> on the chosen path, on one L4 — then update every figure in §9–§10.</li>
+<li><b>Guest vs signed-up render tier</b> — confirm the cheaper/faster guest mode and model it separately (ties to the §10 guest cap in the master spec).</li>
+<li><b>pgvector → dedicated vector store threshold</b> — confirm the DAU/catalogue size at which to split out; don't pre-pay for Pinecone before it.</li>
+<li><b>Validate E2E reserved-capacity pricing</b> directly with their sales for the VC scenario — published on-demand rates are a ceiling.</li>
+<li><b>Stress-test the Upstash Redis queue</b> under the burst pattern (e.g. 10,000 simultaneous render requests) before relying on it in production.</li>
+</ul>
+
+<div class="foot" style="margin-top:18px;"><strong>Bottom line.</strong> This single doc now holds the systems view, the stack by funding posture, and the corrected six-scenario cost model. The architecture is buildable as drawn — a modular monolith plus two async workers — and the cost math is honest and conservative. The one gate before any of it is real is <strong>§2: generative vs 3D rendering</strong>. It, not the vendor picks, decides Krey's per-render cost, content pipeline, and fit fidelity. Decide it, benchmark it, and rebuild §9–§10 on the real number.</div>
+</div>

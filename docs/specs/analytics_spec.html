@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krey · Analytics &amp; instrumentation spec</title>
+<style>
+:root{--bg:#0D0D0D;--surf:#1A1A1A;--surf2:#242424;--bd:#2E2E2E;--brand:#7C3AED;--acc:#A78BFA;--txt:#F5F5F0;--mut:#888880;--hint:#444441;--chip:#1A1020;--earn:#34D399;--gold:#E8C36A;--amber:#E8A23A;--blue:#5B8AC9;--red:#EF4444;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 64px;}
+.eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--acc);}
+h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:7px 0 6px;}
+.sub{color:var(--mut);font-size:13.5px;max-width:730px;}
+.made{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:var(--mut);margin-top:12px;border:1px solid var(--bd);border-radius:20px;padding:4px 11px;}
+.tri{display:inline-block;width:22px;height:7px;border-radius:2px;background:linear-gradient(90deg,#FF9933 33%,#fff 33% 66%,#138808 66%);}
+.kicker{margin-top:18px;border:1px solid var(--brand);border-radius:14px;background:linear-gradient(135deg,rgba(124,58,237,.13),transparent 70%);padding:14px 16px;font-size:12.5px;line-height:1.6;}
+.kicker b{color:var(--acc);}
+
+.sec{margin-top:16px;border:1px solid var(--bd);border-left:3px solid var(--brand);border-radius:14px;padding:15px 17px 18px;}
+.sec-h{display:flex;align-items:center;gap:11px;margin-bottom:4px;}
+.sec-n{flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:var(--brand);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.sec-t{font-size:15px;font-weight:800;letter-spacing:-.01em;}
+.sec-d{font-size:11.5px;color:var(--mut);margin:2px 0 10px;}
+
+table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px;}
+th{text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--bd);}
+td{padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top;color:var(--txt);line-height:1.45;}
+td.ev{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--acc);white-space:nowrap;}
+td.dec{color:var(--mut);}
+tr:last-child td{border-bottom:none;}
+.pp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;color:var(--gold);}
+
+.spine{margin-top:6px;border:1px solid var(--gold);border-radius:12px;background:rgba(232,195,106,.07);padding:13px 15px;}
+.spine .st{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
+.spine code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;background:var(--surf2);border:1px solid var(--bd);border-radius:5px;padding:2px 6px;color:var(--txt);display:inline-block;margin:2px 3px 2px 0;}
+
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:6px;}
+@media(max-width:680px){.dash{grid-template-columns:1fr;}h1{font-size:24px;}}
+.dcard{background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;}
+.dcard.north{border-color:var(--brand);background:linear-gradient(160deg,rgba(124,58,237,.14),var(--surf));}
+.dcard .dn{font-size:12.5px;font-weight:800;margin-bottom:4px;}
+.dcard .dd{font-size:11px;color:var(--mut);line-height:1.5;}
+.dcard .dm{font-size:10px;color:var(--acc);font-weight:700;margin-top:6px;}
+
+.phase{display:flex;flex-wrap:wrap;gap:11px;margin-top:6px;}
+.pbox{flex:1 1 200px;border:1px solid var(--bd);border-radius:12px;padding:12px 14px;background:var(--surf);}
+.pbox .pt{font-size:11px;font-weight:800;display:flex;align-items:center;gap:7px;margin-bottom:6px;}
+.ptag{font-size:8.5px;font-weight:800;padding:2px 8px;border-radius:20px;}
+.p1{background:var(--brand);color:#fff;}.p2{background:rgba(232,162,58,.14);color:var(--amber);border:1px solid var(--amber);}.p3{background:transparent;color:var(--mut);border:1px solid var(--bd);}
+.pbox .pd{font-size:11px;color:var(--mut);line-height:1.5;}
+
+.caution{margin-top:6px;border:1px solid var(--bd);border-radius:12px;background:var(--surf);padding:6px 4px;}
+.caution .ci{display:flex;gap:9px;padding:9px 12px;border-bottom:1px solid var(--bd);font-size:11.5px;line-height:1.5;}
+.caution .ci:last-child{border-bottom:none;}
+.caution .cd{flex:0 0 auto;color:var(--amber);font-weight:800;}
+.caution .ci b{color:var(--txt);}
+.priv{margin-top:16px;border:1px solid var(--red);border-radius:14px;background:rgba(239,68,68,.06);padding:14px 16px;font-size:12px;line-height:1.6;}
+.priv .pt{font-size:11px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.note{font-size:11px;color:var(--mut);margin-top:16px;line-height:1.6;border-top:1px solid var(--bd);padding-top:14px;}
+</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">Krey · sub-project · analytics &amp; instrumentation</div>
+<h1>The data that keeps it alive</h1>
+<div class="sub">For a try-on app the data isn&rsquo;t reporting &mdash; it trains the models, prices the tokens, and tells you which features to kill. This spec defines every product event to capture, the properties each carries, the decision each powers, and the dashboards that turn it into judgement. Built to be instrumented straight off, cross-linked to the flow nodes and the <span style="color:var(--acc)">Events / Analytics</span> service on the backend map.</div>
+<div class="made"><span class="tri"></span> Made in India</div>
+</header>
+
+<div class="kicker">Two rules decide whether this data is <i>useful</i>, not just present: <b>(1)</b> every event carries the same spine (below) so any metric can be sliced by surface, region, entry-point and signed-in state. <b>(2)</b> Instrument the <b>funnel, not the clicks</b> &mdash; the only question that matters is <i>intent &rarr; render &rarr; outcome</i>, so every render must know where it came from and what happened after.</div>
+
+<div class="spine">
+<div class="st">The event spine &mdash; on every event</div>
+<code>user_id / guest_id</code><code>session_id</code><code>ts</code><code>surface</code><code>entry_point</code><code>user_type</code><code>campus</code><code>engine</code><code>region</code><code>signed_in</code><code>consent_state</code><code>app_version</code><code>device / os</code>
+<div style="font-size:11px;color:var(--mut);margin-top:8px;line-height:1.5"><b style="color:var(--txt)">entry_point</b> is the one people forget and the one that answers &ldquo;did the creators rail or the lens drive that render.&rdquo; Without it the funnel is blind. Guest events use <code style="background:var(--surf2);border:1px solid var(--bd);border-radius:4px;padding:1px 5px">guest_id</code> and must <b style="color:var(--txt)">stitch onto user_id at signup</b> so the pre-account funnel isn&rsquo;t a black hole.</div>
+</div>
+
+<!-- 1 -->
+<div class="sec"><div class="sec-h"><div class="sec-n">1</div><div class="sec-t">Acquisition &amp; onboarding</div></div><div class="sec-d">Where you leak users before they ever feel the magic.</div>
+<table><tr><th>Event</th><th>Fires when</th><th>Key properties</th><th>Decision it powers</th></tr>
+<tr><td class="ev">app_open</td><td>App launched</td><td class="pp">first_open, source</td><td class="dec">Install &rarr; activation</td></tr>
+<tr><td class="ev">onboarding_step</td><td>Each onboarding screen</td><td class="pp">step_id, status(reached/done/skip)</td><td class="dec">Which screen kills people</td></tr>
+<tr><td class="ev">entry_choice</td><td>Guest vs sign-up picked</td><td class="pp">choice(guest/signup)</td><td class="dec">Friction tolerance at the door</td></tr>
+<tr><td class="ev">avatar_build</td><td>Avatar create flow</td><td class="pp">status(start/done/abandon), duration_s</td><td class="dec">The gate for everything &mdash; watch hard</td></tr>
+<tr><td class="ev">signup_completed</td><td>Account created</td><td class="pp">trigger_wall(save/share/render4/none)</td><td class="dec">Which wall converts guests</td></tr>
+<tr><td class="ev">time_to_first_render</td><td>First render done</td><td class="pp">seconds_since_open</td><td class="dec">Speed-to-value</td></tr>
+<tr><td class="ev">invite_redeemed</td><td>Code entered &amp; validated</td><td class="pp">code, user_type(creator/stylist/brand/me), inviter_id</td><td class="dec"><b style="color:var(--gold)">M1 acquisition is invite-redemption, not organic</b> &mdash; the top of this funnel</td></tr>
+<tr><td class="ev">waitlist_joined</td><td>No-code path taken</td><td class="pp">contact, user_type?</td><td class="dec">Who to invite next &mdash; <span class="pp">capture user_type or you can&rsquo;t prioritise</span></td></tr>
+<tr><td class="ev">invite_sent</td><td>Member spends a quota slot</td><td class="pp">inviter_id, channel, quota_remaining</td><td class="dec">Supply side of the loop</td></tr>
+<tr><td class="ev">referral_requested / approved / passed</td><td>Seek-a-referral flow</td><td class="pp">requester_id, decision, mutual_count</td><td class="dec">Vouching demand + approval rate; silent-decline share</td></tr>
+<tr><td class="ev">viral_coefficient</td><td>Derived</td><td class="pp">invites_sent &times; accept-rate &times; completion / inviter</td><td class="dec"><b style="color:var(--acc)">K-factor</b> &mdash; is invite-only self-propelling or bleeding? The single GTM number.</td></tr>
+</table></div>
+
+<!-- 2 -->
+<div class="sec"><div class="sec-h"><div class="sec-n">2</div><div class="sec-t">Render funnel &mdash; the core, instrument obsessively</div></div><div class="sec-d">Intent &rarr; render &rarr; outcome. Every render must carry its origin and its aftermath.</div>
+<table><tr><th>Event</th><th>Fires when</th><th>Key properties</th><th>Decision it powers</th></tr>
+<tr><td class="ev">render_requested</td><td>User commits to render</td><td class="pp">entry_point(tap/styleme/surprise/todays_look/generate_new/occasion/weather/colour/rail/inspo/wardrobe/scan), occasion_type?(travel/date/party/office/vacation), source(catalog/wardrobe), look_id, lens, mood?, prompt_keywords?</td><td class="dec">What drives renders &mdash; <b style="color:var(--acc)">per Outfits sub-feature</b>, so each one earns or loses its place separately</td></tr>
+<tr><td class="ev">scan_started &rarr; scan_look_revealed</td><td>In-store scan overlay &rarr; look resolved</td><td class="pp">geo_coarse, store_hint, match_confidence, where_to_buy_shown</td><td class="dec">Digital&rarr;physical bridge &mdash; the brand-partnership proof</td></tr>
+<tr><td class="ev">render_started &rarr; _completed / _failed</td><td>Job lifecycle</td><td class="pp">latency_ms, <b style="color:var(--gold)">gpu_seconds</b>, fidelity_score, fail_reason</td><td class="dec">Cost-per-render + quality</td></tr>
+<tr><td class="ev">fit_verdict_shown</td><td>&ldquo;Fits your body type&rdquo; badge rendered</td><td class="pp">verdict(fits/doesnt), confidence, look_id</td><td class="dec"><b style="color:var(--gold)">Capture the claim the UI makes</b> &mdash; input for the trust check below</td></tr>
+<tr><td class="ev">confirm_viewed / confirm_abandoned</td><td>&ldquo;See it on you&rdquo; token-gate</td><td class="pp">spent(bool), cost(0/5/10), balance_at_gate, owned(bool), first_paid_of_session(bool), <b style="color:var(--amber)">dwell_ms</b>, exit(back/nav/close)</td><td class="dec"><b style="color:var(--amber)">Price-at-peak bounce</b> &mdash; is the gate costing renders?</td></tr>
+<tr><td class="ev">reroll / tweak</td><td>Free re-roll on confirm</td><td class="pp">count, mode(reroll/tweak)</td><td class="dec">Engagement vs indecision</td></tr>
+<tr><td class="ev">render_outcome</td><td>After reveal</td><td class="pp">action(save/share/compare/rerender/where_to_buy/abandon)</td><td class="dec">Did the render land?</td></tr>
+<tr><td class="ev">verdict_action_divergence</td><td>Derived</td><td class="pp">rate (saved a &ldquo;doesnt fit&rdquo; / discarded a &ldquo;fits&rdquo;)</td><td class="dec"><b style="color:var(--acc)">Inverse AI-trust score</b> &mdash; rises before users complain</td></tr>
+<tr><td class="ev">renders_per_session / _per_week</td><td>Derived</td><td class="pp">count</td><td class="dec"><b style="color:var(--acc)">North Star input</b></td></tr>
+</table><div style="font-size:11px;color:var(--mut);margin-top:8px;line-height:1.5"><b style="color:var(--txt)">Confirm-gate bounce watch.</b> Metric: <code style="background:var(--surf2);border:1px solid var(--bd);border-radius:4px;padding:1px 5px">confirm_abandoned / confirm_viewed</code> among intent-shown users, sliced by <b>cost</b> and <b>balance_at_gate</b>. A tall <code style="background:var(--surf2);border:1px solid var(--bd);border-radius:4px;padding:1px 5px">dwell_ms</code> before an abandon = cost-math at the emotional peak &mdash; the price tag sitting between the user and themselves. If that rate runs hot (worst for the &minus;10 and low-balance cohorts), it is the trigger to A/B the <b style="color:var(--txt)">balance-ticks-down</b> model &mdash; charge silently against balance, wall only at zero &mdash; against today&rsquo;s confirm gate. Billing stays as-is until the data says so.</div></div>
+
+<!-- 3 -->
+<div class="sec"><div class="sec-h"><div class="sec-n">3</div><div class="sec-t">Discovery &amp; feature traction</div></div><div class="sec-d">What&rsquo;s working, and the kill-candidates: low reach + low retention.</div>
+<table><tr><th>Event</th><th>Fires when</th><th>Key properties</th><th>Decision it powers</th></tr>
+<tr><td class="ev">lens_selected / region_toggled</td><td>Discover filters</td><td class="pp">lens, region, dwell_ms</td><td class="dec">CTR &amp; time per lens &rarr; dead lenses</td></tr>
+<tr><td class="ev">card_impression / card_tap</td><td>Feed cards</td><td class="pp">look_id, lens, position</td><td class="dec">CTR per look / per lens</td></tr>
+<tr><td class="ev">feed_scroll</td><td>Scrolling the feed</td><td class="pp">depth, infinite_loads</td><td class="dec">Is the doom-scroll working</td></tr>
+<tr><td class="ev">rail_impression / rail_tap / rail_see_all</td><td>Creators rail</td><td class="pp">creator, look_id</td><td class="dec">Social-hook traction</td></tr>
+<tr><td class="ev">styleme_submitted</td><td>Style-me used</td><td class="pp">mode(prompt/surprise/mood), keywords[], mood, prefilled_accepted(bool), chip_tapped?</td><td class="dec">Intent map + <b style="color:var(--acc)">did the &ldquo;offer&rdquo; posture land</b> (styleGuess sent as-is vs retyped)</td></tr>
+<tr><td class="ev">feature_revealed</td><td>Outfits / Wardrobe unlocks</td><td class="pp">feature, trigger_score, renders_at_reveal, days_since_signup</td><td class="dec"><b style="color:var(--gold)">Analytics tunes the thresholds</b> (outfits@4, wardrobe@10) &mdash; measure post-reveal engagement lift to move them</td></tr>
+<tr><td class="ev">reveal_engagement_lift</td><td>Derived</td><td class="pp">activity before vs after reveal, retention delta</td><td class="dec">Did the gift-beat land? If no lift, the threshold or the surface is wrong</td></tr>
+<tr><td class="ev">taste_dial_changed</td><td>Simple&harr;Glam toggled</td><td class="pp">value(simple/glam), surface</td><td class="dec">Does the taste axis earn its place, or is it ignored?</td></tr>
+<tr><td class="ev">moodboard_created / item_pinned</td><td>Board made / item added</td><td class="pp">board_type(colour story/seasonal/&hellip;), board_id, item_source</td><td class="dec">Which board types earn their place</td></tr>
+<tr><td class="ev">moodboard_liveness</td><td>Derived</td><td class="pp">% boards with 0 pins after 7d</td><td class="dec"><b style="color:var(--acc)">Created-then-abandoned</b> kill signal</td></tr>
+<tr><td class="ev">style_evolution_viewed / preference_updated</td><td>Profile depth touched</td><td class="pp">section</td><td class="dec"><b style="color:var(--acc)">Identity investment</b> &mdash; active curators retain; passive scrollers don&rsquo;t</td></tr>
+<tr><td class="ev">surface_reach</td><td>First touch of a surface</td><td class="pp">surface</td><td class="dec">% who ever use each feature</td></tr>
+</table></div>
+
+<!-- 4 -->
+<div class="sec"><div class="sec-h"><div class="sec-n">4</div><div class="sec-t">Wardrobe &amp; catalog signal</div></div><div class="sec-d">Trains the recommender and the auto-tagger; tells you what to source.</div>
+<table><tr><th>Event</th><th>Fires when</th><th>Key properties</th><th>Decision it powers</th></tr>
+<tr><td class="ev">wardrobe_item_uploaded</td><td>Add-item flow</td><td class="pp">category, auto_tag, tag_corrected(bool)</td><td class="dec"><b style="color:var(--gold)">Tagger accuracy</b> = correct rate</td></tr>
+<tr><td class="ev">catalog_look_rendered</td><td>Any catalog render</td><td class="pp">look_id, category, region</td><td class="dec">Demand &rarr; catalog &amp; brand sourcing</td></tr>
+<tr><td class="ev">save_composition</td><td>On save</td><td class="pp">source(catalog/wardrobe)</td><td class="dec">Own-closet vs discovery balance</td></tr>
+<tr><td class="ev">wardrobe_built</td><td>N items reached</td><td class="pp">item_count, days_since_signup</td><td class="dec">Time-to-useful-wardrobe</td></tr>
+<tr><td class="ev">wear_logged</td><td>User logs / confirms a real wear</td><td class="pp">item_id(s), occasion, date, weather?</td><td class="dec"><b style="color:var(--gold)">Core V2 training signal</b> + habit depth + the non-portable moat &mdash; capture from day 0</td></tr>
+</table></div>
+
+<!-- 5 -->
+<div class="sec"><div class="sec-h"><div class="sec-n">5</div><div class="sec-t">Token economy health</div></div><div class="sec-d">Decides whether the model is solvent. The one ratio that matters lives here.</div>
+<table><tr><th>Event</th><th>Fires when</th><th>Key properties</th><th>Decision it powers</th></tr>
+<tr><td class="ev">token_earned / token_spent</td><td>Ledger moves</td><td class="pp">amount, source(upload/daily) / on(render)</td><td class="dec">Token velocity</td></tr>
+<tr><td class="ev">balance_snapshot</td><td>Daily / on change</td><td class="pp">balance, hit_zero(bool)</td><td class="dec">% running empty</td></tr>
+<tr><td class="ev">out_of_tokens_wall / topup_tapped</td><td>Empty wallet</td><td class="pp">action</td><td class="dec">Monetisation pressure</td></tr>
+<tr><td class="ev">connect_social / connect_health</td><td>Connect-and-earn opt-in</td><td class="pp">platform, earned, <b style="color:var(--red)">consent_class(social vs health)</b></td><td class="dec">Earn source + opt-in rate. <b style="color:var(--red)">Health = sensitive</b> &mdash; separate consent, own audit trail</td></tr>
+<tr><td class="ev">pack_purchased / plan_started</td><td>Real money spent</td><td class="pp">pack(100/300/750) or plan(annual_unlimited), price, founding(bool)</td><td class="dec"><b style="color:var(--acc)">The revenue funnel</b> &mdash; pack tier mix + subscription conversion</td></tr>
+<tr><td class="ev">unlock_purchase_attempt</td><td>Guardrail probe</td><td class="pp">had_activity(bool)</td><td class="dec">Assert: Unlimited + zero activity <b>unlocks nothing</b> &mdash; you can&rsquo;t buy a reveal</td></tr>
+<tr><td class="ev">unit_economics</td><td>Derived</td><td class="pp">gpu_cost vs tokens_spent</td><td class="dec"><b style="color:var(--acc)">Margin in one chart</b></td></tr>
+</table></div>
+
+<!-- 6 -->
+<div class="sec"><div class="sec-h"><div class="sec-n">6</div><div class="sec-t">Commerce intent</div></div><div class="sec-d">Proves (or kills) the where-to-buy thesis and the M2 commerce case.</div>
+<table><tr><th>Event</th><th>Fires when</th><th>Key properties</th><th>Decision it powers</th></tr>
+<tr><td class="ev">where_to_buy_tapped</td><td>Reveal buy block</td><td class="pp">brand, look_id, price</td><td class="dec">Buy-intent per look/brand</td></tr>
+<tr><td class="ev">brand_redirect_clicked</td><td>Out to brand site</td><td class="pp">brand, affiliate_id</td><td class="dec">Affiliate funnel + partner value</td></tr>
+<tr><td class="ev">complete_look_interest</td><td>Complete-the-look tap</td><td class="pp">item, look_id</td><td class="dec">Demand for the 10-min hook (M2)</td></tr>
+<tr><td class="ev">save_to_buy_intent</td><td>Derived</td><td class="pp">rate</td><td class="dec">Commerce conversion thesis</td></tr>
+<tr><td class="ev">buy_sheet_opened</td><td>Where-to-buy sheet shown</td><td class="pp">look_id, aggregators_shown, has_sponsored</td><td class="dec">Comparison-sheet reach</td></tr>
+<tr><td class="ev">buy_row_clicked</td><td>A retailer row tapped</td><td class="pp">retailer, rank, is_sponsored, is_best_value, price</td><td class="dec"><b style="color:var(--red)">Trust assert: best-value wins the sort</b> &mdash; watch sponsored-CTR vs organic; sponsored must never out-rank on relevance</td></tr>
+<tr><td class="ev">buy_sheet_resort / find_in_store</td><td>Re-sort or offline CTA</td><td class="pp">sort_key, offline(bool)</td><td class="dec">Do users trust the default sort? Offline intent = footfall signal</td></tr>
+</table></div>
+
+<!-- 7 -->
+<div class="sec"><div class="sec-h"><div class="sec-n">7</div><div class="sec-t">Retention &amp; habit</div></div><div class="sec-d">The only thing that compounds. Tie features to retention, not to taps.</div>
+<table><tr><th>Event / metric</th><th>Source</th><th>Key properties</th><th>Decision it powers</th></tr>
+<tr><td class="ev">session_start / session_end</td><td>App lifecycle</td><td class="pp">duration_s</td><td class="dec">Session frequency &amp; length</td></tr>
+<tr><td class="ev">D1 / D7 / D30 return</td><td>Derived cohorts</td><td class="pp">cohort, retained(bool)</td><td class="dec">Core retention curve</td></tr>
+<tr><td class="ev">days_to_second_session</td><td>Derived</td><td class="pp">days</td><td class="dec">Early habit formation</td></tr>
+<tr><td class="ev">feature_retention_lift</td><td>Derived</td><td class="pp">feature, lift_vs_baseline</td><td class="dec"><b style="color:var(--acc)">Where to invest / what to cut</b></td></tr>
+</table></div>
+
+<!-- 8 -->
+<div class="sec"><div class="sec-h"><div class="sec-n">8</div><div class="sec-t">Quality &amp; trust &mdash; the silent killers</div></div><div class="sec-d">Bad renders don&rsquo;t complain, they churn. And fidelity gates the whole on-me layer.</div>
+<table><tr><th>Event</th><th>Fires when</th><th>Key properties</th><th>Decision it powers</th></tr>
+<tr><td class="ev">render_failed</td><td>Job error</td><td class="pp">reason, latency_ms</td><td class="dec">Reliability &amp; p95 latency</td></tr>
+<tr><td class="ev">immediate_rerender</td><td>Re-render &lt; Ns after reveal</td><td class="pp">gap_s</td><td class="dec">Dissatisfaction proxy</td></tr>
+<tr><td class="ev">feedback / report</td><td>User flags a render</td><td class="pp">type, look_id, <b style="color:var(--gold)">user_tenure, usage_context</b></td><td class="dec">Explicit quality signal &mdash; <b style="color:var(--acc)">feeds feedback_weighted</b> in the radar</td></tr>
+<tr><td class="ev">fidelity_confidence</td><td>Per render</td><td class="pp">score</td><td class="dec"><b style="color:var(--gold)">Gate for Inspo / on-me</b></td></tr>
+<tr><td class="ev">crash / anr</td><td>App fault</td><td class="pp">screen, trace</td><td class="dec">Stability</td></tr>
+</table></div>
+
+<!-- 9 -->
+<div class="sec"><div class="sec-h"><div class="sec-n">9</div><div class="sec-t">Social / creator &mdash; schema now, fires in M2</div></div><div class="sec-d">Define the events today so the on-me layer has clean inputs when it ships.</div>
+<table><tr><th>Event</th><th>Fires when</th><th>Key properties</th><th>Decision it powers</th></tr>
+<tr><td class="ev">tried_on</td><td>Inspo look rendered on user</td><td class="pp">inspo_post_id, creator</td><td class="dec">&ldquo;Saw it on themselves&rdquo; counter</td></tr>
+<tr><td class="ev">creator_render_share</td><td>Creator-attributed render</td><td class="pp">creator, look_id</td><td class="dec">Creator value &amp; feed ranking</td></tr>
+<tr><td class="ev">provenance_tapped</td><td>&ldquo;Inspired by&rdquo; card tap</td><td class="pp">creator</td><td class="dec">Creator follow-through</td></tr>
+</table></div>
+
+<!-- JOURNEY INFLECTION POINTS -->
+<div class="sec" style="border-left-color:var(--earn)"><div class="sec-h"><div class="sec-n" style="background:var(--earn);color:#0D0D0D">&#9873;</div><div class="sec-t">Journey inflection points &mdash; instrument the designed beats</div></div><div class="sec-d">Thread 1 tracks the <i>mechanical</i> steps; this overlay tracks the <b>designed beats</b> &mdash; the specific moments engineered to produce a feeling (&ldquo;it knows me,&rdquo; &ldquo;it remembers me,&rdquo; &ldquo;it continues,&rdquo; a wow gift). Each beat&rsquo;s job is a feeling; the metric proves the feeling <b>landed</b>, behaviourally. A step can complete while its beat <i>fails</i> &mdash; the user pushes through but the wow didn&rsquo;t fire &mdash; and that failure is invisible on a step-funnel. This is where the objective (<b style="color:var(--acc)">five steps ahead = wow</b>) becomes measurable, and it&rsquo;s the earliest feed into the trust monitor: a beat that stops landing, or that users override, is the first tell.</div>
+
+<table><tr><th>Beat &middot; journey moment</th><th>What the design does (the intended feeling)</th><th>Did it land? &mdash; metric</th><th>Alarm</th></tr>
+<tr><td class="ev">Invite door<br><span class="pp">entry &middot; role capture</span></td><td>One tap declares role (creator/stylist/brand/me) and routes everything downstream &mdash; &ldquo;asked only what it must.&rdquo;</td><td>redemption rate by user_type; door&rarr;signup drop</td><td class="dec">Drop before signup climbing = the door asks too much</td></tr>
+<tr><td class="ev">JIT consent reassurance<br><span class="pp">photo step</span></td><td>Green-lock line (&ldquo;encrypted &middot; delete anytime&rdquo;) answers the privacy fear at the exact moment it surfaces &mdash; five-steps-ahead pointed at trust.</td><td>photo-step abandonment; retake vs bail</td><td class="dec"><span style="color:var(--red)">Rising abandonment</span> = fear is winning; the reassurance isn&rsquo;t holding</td></tr>
+<tr><td class="ev">Capture-ladder goal-gradient<br><span class="pp">5-shot avatar</span></td><td>First photo pays +20 and a live &ldquo;tokens waiting&rdquo; counter climbs &mdash; the goal-gradient pulls her through a required, drop-prone step.</td><td>per-shot completion curve; full-capture rate; does completion <b>rise</b> as the counter climbs</td><td class="dec">Mid-ladder abandon spike = the gradient isn&rsquo;t pulling</td></tr>
+<tr><td class="ev">Confirm &ldquo;we remembered you&rdquo;<br><span class="pp">confirm step</span></td><td>Rows read her real state, each tappable to edit &mdash; the beat is &ldquo;it already remembers me.&rdquo;</td><td><b>edit-rate</b> on confirm rows = persona-mapping accuracy (low edits = nailed it)</td><td class="dec"><span style="color:var(--red)">High edit-rate</span> = we got her wrong; the beat backfires into &ldquo;it misread me&rdquo;</td></tr>
+<tr><td class="ev">Persona-seeded Discover<br><span class="pp">first hub entry</span></td><td>The first feed is taste-framed (&ldquo;because you love X&rdquo;) &mdash; the &ldquo;it knows me&rdquo; payoff that makes onboarding&rsquo;s effort visible.</td><td>first-session hero engagement + save-rate, <b>persona vs no-persona</b></td><td class="dec">No lift over generic = the personalisation reads as wallpaper</td></tr>
+<tr><td class="ev">First render &mdash; the aha<br><span class="pp">activation</span></td><td>See-it-on-me lands &mdash; the core magic, the moment browse becomes belief.</td><td>activation reach; save-per-render</td><td class="dec">The North-Star input; anything upstream that suppresses it is priority-one</td></tr>
+<tr><td class="ev">First-daily-free<br><span class="pp">habit moment</span></td><td>The first render each day is free &mdash; the lazy path is free exactly at the moment of habit, so the meter never bites the ritual.</td><td>free-render use &rarr; same-day / next-day return</td><td class="dec">Free render not driving return = the ritual isn&rsquo;t forming</td></tr>
+<tr><td class="ev">The reveal gift-beat<br><span class="pp">Outfits@4 &middot; Wardrobe@hooked</span></td><td>A tab unlocks 900ms after a render lands (at the peak), framed as a gift personalised to her journey (&ldquo;you&rsquo;ve styled N, kept M&rdquo;) &mdash; variable reward + peak-end.</td><td>reveal&rarr;engagement lift; personalised-copy efficacy <span class="pp">(feature_revealed)</span></td><td class="dec">No lift = threshold, surface, or copy is wrong &mdash; tune it</td></tr>
+<tr><td class="ev">Look-carry-through<br><span class="pp">guest&rarr;member &middot; dormant M1</span></td><td>The first member render is the <i>exact</i> look she loved as a guest, now on her real avatar &mdash; &ldquo;it continues.&rdquo;</td><td>carry occurrence; carry &times; activation correlation</td><td class="dec"><span style="color:var(--gold)">Dormant while GUEST_MODE=false</span>; instrument for the flip</td></tr>
+<tr><td class="ev">Streak / daily check-in<br><span class="pp">habit anchor</span></td><td>A returning ritual with an earned streak &mdash; endowment that rewards the habit.</td><td>streak formation &rarr; retention lift</td><td class="dec">Streak-break clustering + loss-anxiety &rarr; hand to the <b>trust monitor</b> (endowment tipping to hostage)</td></tr>
+</table>
+<div class="kicker"><b>Why this overlay exists:</b> the funnel tells you <i>where</i> she dropped; the beats tell you <i>whether the magic that was supposed to carry her actually fired</i>. Every beat here maps to a real moment in the frozen flow &mdash; so when you sync the flow diagram, these become annotations on the exact nodes that carry them. A designed wow with no measured lift is the cheapest thing to fix and the most expensive thing to miss.</div>
+</div>
+
+<!-- DASHBOARDS -->
+<div class="sec" style="border-left-color:var(--acc)"><div class="sec-h"><div class="sec-n" style="background:var(--acc);color:#1A1A1A">&#9733;</div><div class="sec-t">The judgement layer &mdash; dashboards that decide things</div></div><div class="sec-d">Events are raw; these five are where the calls get made.</div>
+<div class="dash">
+<div class="dcard north"><div class="dn">North Star</div><div class="dd">Weekly <b>renders per active user</b>. Browse &rarr; see-on-self is the entire product; this is the one number to move.</div><div class="dm">render_outcome &middot; WAU</div></div>
+<div class="dcard"><div class="dn">Feature kill-list</div><div class="dd"><b>Reach &times; retention-lift</b> per feature on one grid. Low-reach + low-lift = cut. This is your &ldquo;what&rsquo;s not getting traction&rdquo; answer, made visual.</div><div class="dm">surface_reach &middot; feature_retention_lift</div></div>
+<div class="dcard"><div class="dn">Unit economics</div><div class="dd">Cost-per-render (gpu_seconds &times; price) vs tokens-spent vs commerce-intent, by cohort. Are you solvent?</div><div class="dm">gpu_seconds &middot; token_spent</div></div>
+<div class="dcard"><div class="dn">Funnel leak map</div><div class="dd">install &rarr; avatar &rarr; first render &rarr; <b>4th render</b> (habit threshold) &rarr; week-2 return. Where the cohort bleeds.</div><div class="dm">onboarding &middot; render &middot; D7</div></div>
+<div class="dcard" style="grid-column:1/-1"><div class="dn">Intent map</div><div class="dd">What people actually type into Style-me &mdash; clustered keywords &amp; moods. This is your product roadmap, written by users, for free.</div><div class="dm">styleme_submitted.keywords</div></div>
+</div></div>
+
+<!-- GTM GROWTH LOOP -->
+<div class="sec" style="border-left-color:var(--brand)"><div class="sec-h"><div class="sec-n" style="background:var(--brand);color:#fff;font-size:9px;font-weight:800">GTM</div><div class="sec-t">GTM growth loop &mdash; the four primitives, instrumented</div></div><div class="sec-d">The whole GTM collapses to <b>one idea</b>: every growth loop moves the <i>same object &mdash; the render &mdash;</i> through a different topology (forwarded 1:1 = invite, broadcast 1:many = ad, pooled = social proof, seeded = editorial). So there is <b>one Share primitive</b> and context sets its scope &mdash; never four shareable things. Everything below is a config of four: <b>Share, Credibility, Scarcity, Reveal</b>. <b style="color:var(--gold)">The conflict this forces, owned now:</b> the phase gates <i>are</i> these events &mdash; so GTM analytics is a <b>Phase-1 dependency, not a backfill</b>. No events &rarr; no gate signals &rarr; no unlocks. Instrument the loop the day the loop ships.</div>
+
+<div class="kicker"><b>The load-bearing bet &mdash; validate this before anything scales.</b> M1 has no peer validation, and styling runs on a <b>declared</b> persona over a <b>cold</b> taste engine. The entire ladder rests on one unproven claim: <b>declared-persona styling + self-validation (VTO) + external validation (share) retains past the novelty cliff, before behavioural learning has accumulated.</b> If that fails, no growth loop matters. The <b>novelty-cliff metric in the radar <i>is</i> this test</b> &mdash; the single most important number in the first cohorts.</div>
+
+<table style="margin-top:12px"><tr><th>Primitive</th><th>What it is</th><th>Instrument</th><th>Decision it powers</th></tr>
+<tr><td class="ev">Share<br><span class="pp">load-bearing</span></td><td>render + outbound link. <b>Private</b> &rarr; invite token; <b>public</b> &rarr; waitlist backlink. One primitive, mode sets scope.</td><td class="pp">share_created(mode) + <b style="color:var(--gold)">tracked deep-link</b>: share&rarr;click&rarr;install&rarr;signup&rarr;twin-complete, with campus &amp; inviter attribution</td><td class="dec"><b>K-factor + campus attribution.</b> Until this ships, organic shares convert at <b style="color:var(--red)">zero</b> &mdash; the unblock the whole loop waits on</td></tr>
+<tr><td class="ev">Credibility<br><span class="pp">one model, 3 entry points</span></td><td>One node-credibility model: <b>declared</b> (waitlist) &rarr; <b>revealed</b> (credScore) &rarr; <b>propagated</b> (invite-tree &rarr; quota). Same axes throughout &mdash; built as three scorers, they&rsquo;d contradict.</td><td class="pp">discernment (save-to-render, vibe coherence) &times; reach (IG tier, <b>bucketed then discarded</b>) &mdash; <b style="color:var(--red)">never volume</b></td><td class="dec">Who to promote, how much quota. <b>Backstage</b> &mdash; no visible score</td></tr>
+<tr><td class="ev">Scarcity<br><span class="pp">nested, one governor</span></td><td>Nested caps: <b>global &ge; campus wave &ge; broadcast drop</b>. Monthly top-10% promotion draws from the same pool, so <code style="background:var(--surf2);border:1px solid var(--bd);border-radius:4px;padding:1px 5px">min(10%, capacity)</code> is mandatory.</td><td class="pp">cap utilisation per scope; drop events. <b>Drop = capacity-release; multiplier = demand incentive</b> &mdash; never merged</td><td class="dec">Pace against GPU budget; the promise never exceeds capacity</td></tr>
+<tr><td class="ev">Bounty<br><span class="pp">replaces flat REF_EARN</span></td><td>Resolves on invitee <b>twin-completion + verified campus match</b>; 3&times;/2&times;/1&times; multiplier; jackpot via the reveal gift-beat.</td><td class="pp">bounty_resolved(multiplier, campus_verified) &mdash; <b>backstage</b>, invitee never sees it</td><td class="dec">Reward genuine campus densification, not raw invite spraying. <b>Decay brake:</b> earned quota flexes with recruit <i>activation</i> &mdash; a bounty-farmer&rsquo;s multiplier decays, so taste-density doesn&rsquo;t dilute across hops.</td></tr>
+</table>
+
+<div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px">Waitlist qualification &mdash; the declared-credibility scorer (the joining-list)</div>
+<div class="kicker" style="margin-top:0">The <b>declared</b> entry point of the one credibility model &mdash; the join form (addendum <b>&sect;19.7</b>) that ranks the waitlist so the <b>monthly top-10% release</b> goes to whoever most benefits the app, each person pre-tagged <b>mesh</b> or <b>broadcast</b>. <b>Five short fields, four one-tap</b> &mdash; route priority, don&rsquo;t build a profile. <b style="color:var(--red)">The iron rule:</b> never ask a user to self-rate influence or taste (everyone says &ldquo;great&rdquo;) &mdash; ask only what is <b>verifiable or behaviourally revealing</b>. Krey scores; the user never claims. Backstage &mdash; the applicant never sees a rank.</div>
+<table><tr><th>Field</th><th>Engine fed</th><th>Capture</th><th>Why it earns its place</th></tr>
+<tr><td class="ev">Campus / affiliation</td><td>Mesh</td><td class="pp">auto from email domain, manual fallback</td><td class="dec"><b style="color:var(--acc)">The single most important field</b> &mdash; drives homophily, density &amp; the Phase-2 gate. Zero-friction from the domain.</td></tr>
+<tr><td class="ev">Role</td><td>Routing</td><td class="pp">one tap</td><td>Creator / Stylist / Brand / Just-for-me &mdash; routes onboarding + cohort (same userType selector as the gate).</td></tr>
+<tr><td class="ev">How they arrived</td><td>Both &mdash; tags entry-engine</td><td class="pp">one tap, structured</td><td>friend / someone I follow / campus group / found it myself. <b>&ldquo;A friend&rdquo; = mesh entry; &ldquo;someone I follow&rdquo; = broadcast entry</b> &mdash; cheapest way to tag which engine a user came through, for cohort analysis. <span class="pp">(Or infer from the invite/waitlist path and drop the field.)</span></td></tr>
+<tr><td class="ev">Instagram handle <span class="pp">optional</span></td><td>Broadcast</td><td class="pp">typed &middot; verify-and-discard</td><td>Verifiable reach &mdash; follower tier read then <b>bucketed and discarded</b> (keep &ldquo;tier 3&rdquo;, never the raw count). Optional, so it doesn&rsquo;t filter out high-trust mesh users with no public presence.</td></tr>
+<tr><td class="ev">Taste fingerprint</td><td>Discernment</td><td class="pp">3-tap: pick 3 of the 8 FITS vibes</td><td class="dec"><b style="color:var(--acc)">Coherent picks = a defined eye; all-8 / scattered = undefined.</b> A taste <i>fingerprint</i>, never a self-rating &mdash; doubles as the cold-start persona seed (&ldquo;it already knows me&rdquo;).</td></tr>
+<tr><td class="ev">Date of birth <span class="pp">required &mdash; consent layer, not a credibility field</span></td><td>&mdash;</td><td class="pp">picker</td><td class="dec"><b style="color:var(--red)">Minor-lock: &lt;18 &rarr; never scored, promoted, quota&rsquo;d or bountied.</b></td></tr>
+</table>
+<div class="dash">
+<div class="dcard"><div class="dn">Benefit-to-app score (backstage)</div><div class="dd">Two axes, crossed <b>independently</b>: <b>taste</b> (fingerprint coherence now; save-to-render &middot; vibe coherence once revealed) &times; <b>reach</b> (IG tier, bucketed &amp; discarded). <b style="color:var(--acc)">Reach can&rsquo;t buy in without taste</b> &mdash; scoring volume would make it an engagement-maximiser, the exact dark-pattern the Trust Integrity Index polices.</div><div class="dm">declared &rarr; seeds credScore</div></div>
+<div class="dcard"><div class="dn">Engine routing at join</div><div class="dd"><b>Broadcast</b> = high IG tier / arrived via &lsquo;someone I follow&rsquo; &rarr; <b>held to Phase-3</b> (engage the person early as advisor, hold the megaphone). <b>Mesh</b> = campus-tagged / arrived via &lsquo;a friend&rsquo; &rarr; released <b>early</b>, day-0 engine. The <b>&lsquo;how they arrived&rsquo;</b> tap tags entry-engine directly for cohort analysis.</div><div class="dm">engine tag at join</div></div>
+<div class="dcard"><div class="dn">Monthly top-10% release</div><div class="dd">Rank <b>within engine</b> (a balanced mix, mesh-weighted early since broadcast is held), release <code style="background:var(--surf2);border:1px solid var(--bd);border-radius:4px;padding:1px 5px">min(10%, capacity)</code> under the nested caps (global &ge; campus wave &ge; broadcast drop). The liveness mechanism &mdash; the promise never exceeds GPU.</div><div class="dm">min(10%, capacity) &middot; per engine</div></div>
+<div class="dcard"><div class="dn">Declared is a prior, not a verdict</div><div class="dd">The join score <b>seeds</b> credScore; <b>revealed behaviour corrects it</b> &mdash; a big-follower low-taste applicant decays, a quiet strong-eye node rises. This is what stops the form being gameable: you can fake a follower count, not a retained cohort.</div><div class="dm">declared &times; revealed reconciliation</div></div>
+</div>
+<div class="kicker" style="margin-top:11px"><b>Build-state + DPDP.</b> The form is <b>not built</b> &mdash; in the wireframe &ldquo;Join the waitlist&rdquo; still only fires a toast and captures nothing, so this is the spec, not a readout. Two flags carried from the doctrine: this <b>scores non-users</b> (collecting and profiling before anyone is a user is DPDP-heavy &mdash; sharpens the <b>pre-user-consent</b> counsel item; the waitlist needs its own purpose-limited basis); and keep the waitlist <b>alive</b> (visible position, share-to-move-up, drop pings) or a wide share bridge feeds a dead waitlist and exported desire decays to indifference.</div>
+
+<div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px">Two engines &mdash; never rewarded the same</div>
+<div class="dash">
+<div class="dcard"><div class="dn">Mesh &mdash; the moat</div><div class="dd">Campus micro-creators, closed graph, peer trust, bounty-driven, live <b>day 0</b>. Where <b>retention and the moat</b> are built. <b>campus</b> is the unit; per-campus <b>density / k-factor</b> is the Phase-2 gate (k &ge; 1).</div><div class="dm">engine=mesh &middot; campus density</div></div>
+<div class="dcard"><div class="dn">Broadcast &mdash; the width</div><div class="dd">Established pros, open graph, reach &mdash; <b>held to a Phase-3 retention gate</b>. Split the pro&rsquo;s <i>person</i> (advisor / legitimacy, early) from their <i>megaphone</i> (reach, held). Rewarded with founding-status + M2 payouts, <b>not tokens</b>.</div><div class="dm">engine=broadcast &middot; held</div></div>
+</div>
+
+<div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px">Phase gates &mdash; signals, not dates</div>
+<div style="background:var(--surf2);border:1px solid var(--bd);border-radius:10px;padding:13px 15px;font-family:'SF Mono',ui-monospace,Menlo,monospace;font-size:12px;line-height:1.7;color:var(--txt);white-space:pre">GATE phase &rarr; next <span style="color:var(--mut)">requires ALL three:</span>
+  retention_past_cliff   <span style="color:var(--mut)"># the load-bearing bet holds</span>
+  k_factor &ge; ~1.0        <span style="color:var(--mut)"># the loop self-propels</span>
+  in_budget              <span style="color:var(--mut)"># GTM token outflow + GPU sustainable</span></div>
+<div class="kicker"><b>Any one failing holds the phase.</b> Phase 0 beachhead &middot; 1 render-loop + referral &middot; 2 community (gate: campus k&ge;1) &middot; 3 credibility + creators (gate: retention past cliff) &middot; 4 = M2. <b style="color:var(--gold)">The second conflict &mdash; Conflict B:</b> the token economy <b>re-opens</b>. Bounties, the metered pool and referral-stacking were never budgeted. The <b>unit-economics chart must now net GTM token outflow against per-render GPU</b>, or you scale a loss dressed as growth.</div>
+
+<div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px">GTM dashboard &mdash; the layers on one screen</div>
+<div class="dash">
+<div class="dcard north"><div class="dn">K-factor &mdash; global + per-campus</div><div class="dd">Does the loop self-propel? Below 1 it&rsquo;s a subsidy; at or above 1 it compounds. <b>Per-campus is the one that matters</b> &mdash; a healthy pin hides behind a dead average.</div><div class="dm">viral_coefficient &times; campus</div></div>
+<div class="dcard"><div class="dn">Phase-gate status</div><div class="dd">The three-light composite &mdash; retention-past-cliff &middot; k&ge;1 &middot; in-budget. All green = advance; any red holds. The single &ldquo;are we ready to open wider?&rdquo; readout.</div><div class="dm">gate composite</div></div>
+<div class="dcard"><div class="dn">Mesh vs Broadcast split</div><div class="dd">Acquisition <b>and retention</b> by engine, with broadcast&rsquo;s held-status shown. Mesh should carry retention; if broadcast reach isn&rsquo;t retaining, the Phase-3 gate is doing its job.</div><div class="dm">engine cohorts</div></div>
+<div class="dcard"><div class="dn">Campus density heatmap</div><div class="dd">Which pins are densifying (k&ge;1) vs stalling &mdash; the map that picks the next pin and flags a campus needing support before you move on (&ldquo;stack, don&rsquo;t succeed&rdquo;).</div><div class="dm">campus &times; density</div></div>
+<div class="dcard"><div class="dn">Share deep-link funnel</div><div class="dd">share&rarr;click&rarr;install&rarr;signup&rarr;twin-complete. Health of the load-bearing sensor &mdash; and where attribution leaks (the eng-risk to watch).</div><div class="dm">share_created &rarr; completion</div></div>
+<div class="dcard"><div class="dn">GTM token outflow vs GPU &mdash; Conflict B</div><div class="dd">Bounty + referral token cost netted against per-render GPU. The chart that catches <b>growth that loses money</b> before you scale it.</div><div class="dm">bounty + referral spend vs gpu</div></div>
+</div>
+
+<div style="margin-top:14px;background:var(--surf);border:1px solid rgba(239,68,68,.4);border-radius:14px;padding:15px 18px">
+<div style="font-size:13px;font-weight:800;color:var(--txt)">GTM guardrails &mdash; carried from the doctrine, watched by the trust monitor</div>
+<div style="font-size:12.5px;color:var(--mut);line-height:1.7;margin-top:8px">&bull; <b style="color:var(--txt)">No visible rank, ladder or leaderboard.</b> Status-anxiety is body-image-adjacent harm &mdash; the exact thing Krey exists <i>not</i> to do. Every score (credScore, bounty) stays <b>backstage</b>; the trust monitor watches for any rank/score leaking into the UI.<br>&bull; <b style="color:var(--txt)">Minor lock.</b> <code style="color:var(--acc)">cBehav=false</code> &rarr; a minor is <b>never scored, promoted, quota&rsquo;d or bountied</b>. Enforce on <code style="color:var(--acc)">consent_state</code>, not on the UI.<br>&bull; <b style="color:var(--txt)">Discernment, not volume.</b> Everywhere a score exists it measures taste + judgement, never raw output &mdash; or the incentive becomes a spam engine.<br>&bull; <b style="color:var(--txt)">Exclusivity ignites, never retains</b> (Clubhouse). Scarcity is a Phase-0/1 accelerant; if retention rides the <i>gate</i> rather than the <i>product</i>, that&rsquo;s the crater forming. Watch retention <b>after</b> a campus opens.<br>&bull; <b style="color:var(--txt)">Seeded Discover is labelled honestly.</b> Backend FITS/trends are framed as trends/ideas, <b>never faked peer activity</b>. Instrument seeded vs organic so the two never blur.</div>
+</div>
+
+<div class="kicker" style="margin-top:12px"><b>Open &mdash; scope with eng, don&rsquo;t guess.</b> <b>Outbound attribution is lossy</b> (social&rarr;app deep-links leak; a bad k-factor reading misfires the gates &mdash; scope reliability <i>before</i> it&rsquo;s load-bearing). <b>Non-campus invitees have no clean home</b> (does a friend-invited Hyderabad enthusiast count toward a pin&rsquo;s density, or is she k-factor noise?). <b>Per-campus decay</b> after saturation (GPU / drop cadence / bounty attention must degrade gracefully as N campuses grow &mdash; currently unmodelled).</div>
+</div>
+
+<!-- EARLY-WARNING RADAR -->
+<div class="sec" style="border-left-color:var(--acc)"><div class="sec-h"><div class="sec-n" style="background:var(--acc);color:#1A1A1A">&#9678;</div><div class="sec-t">The early-warning radar &mdash; when to kill, fix, or double down</div></div><div class="sec-d">Dashboards tell you the <i>state</i>; the radar tells you the <i>trend</i> &mdash; and trips an alarm before the decline is obvious. This is the layer that keeps you ahead of the curve instead of reacting to it.</div>
+
+<div class="kicker" style="margin-top:12px"><b>Two traps this layer exists to beat.</b> <b>(1) Growth masks rot.</b> Totals (installs, MAU, total renders) keep rising while the product quietly decays underneath &mdash; acquisition just refills a leaking bucket. Only <b>per-cohort</b> trends expose it. <b>(2) Excitement isn&rsquo;t a verdict.</b> A launch buys curiosity, exploration and goodwill &mdash; people vet a new thing before they judge it. The real signal arrives <b>later</b>, when excitement has to become <b>routine usage</b>; that is when the genuine problems surface. So weight what <b>habit-phase</b> users do and say far above the launch-week noise.</div>
+
+<table><tr><th>Radar signal</th><th>What it catches</th><th>Decision it powers</th></tr>
+<tr><td class="ev">cohort_retention_curve</td><td>Per weekly/monthly cohort, stacked. <b>Flattens</b> = a durable core (PMF); <b>decays to zero</b> = churn machine. Each new cohort shifting <b>down</b> vs older ones = silent rot beneath headline growth.</td><td class="dec"><b style="color:var(--acc)">Scale vs pivot</b> &mdash; the master signal</td></tr>
+<tr><td class="ev">north_star_leading_inputs</td><td class="pp">time_to_first_render &uarr;, render&rarr;save/post rate &darr;, return_render_rate &darr;, sessions_per_week &darr;, gap_between_sessions &uarr;</td><td class="dec">Catch the dip <b>before</b> renders/user falls</td></tr>
+<tr><td class="ev">novelty_cliff</td><td>Per-cohort usage after the week-0 spike; the week-0 vs week-3+ engagement gap. A steep post-launch drop = <b>exciting, not sticky</b>.</td><td class="dec">Value/retention fix &mdash; not more acquisition</td></tr>
+<tr><td class="ev">friction_signals</td><td class="pp">repeat_rerender, back_tap_burst, repeated_abandon@step, repeated_fail@action</td><td class="dec">Silent frustration that grows with usage &mdash; where it hurts</td></tr>
+<tr><td class="ev">feedback_weighted</td><td>Reports &amp; gripes scored by <b>user tenure &times; issue frequency</b>. A week-4 daily user&rsquo;s complaint &raquo; a day-1 tourist&rsquo;s.</td><td class="dec">Which feedback is <b>real</b> &mdash; route it to triage</td></tr>
+<tr><td class="ev">feature_verdict</td><td class="pp">reach &times; retention_lift &times; frequency &rarr; kill / rework / elevate / double-down</td><td class="dec">Where roadmap effort goes</td></tr>
+<tr><td class="ev">guardrail_set</td><td>On every ship: retention, fidelity &amp; token-solvency watched together, so a local win that tanks a global metric gets caught.</td><td class="dec">Don&rsquo;t win the battle, lose the war</td></tr>
+<tr><td class="ev">anomaly_bands</td><td>Week-over-week deltas + thresholds on the above that <b>auto-flag</b> a regression.</td><td class="dec"><b>Auto-alert</b> &rarr; a human makes the call</td></tr>
+</table>
+
+<div style="font-size:11px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.5px;margin-top:14px">Feature verdict &mdash; the kill / fix / elevate grid</div>
+<div class="dash" style="margin-top:8px">
+<div class="dcard"><div class="dn">Kill</div><div class="dd"><b>Low reach + low lift.</b> Few touch it; those who do don&rsquo;t retain better. Cut it &mdash; it&rsquo;s costing focus, not earning it.</div></div>
+<div class="dcard"><div class="dn">Elevate</div><div class="dd"><b>High lift + low reach.</b> It works but it&rsquo;s buried. Surface it, onboard into it &mdash; your cheapest growth lever.</div></div>
+<div class="dcard"><div class="dn">Rework</div><div class="dd"><b>High reach + low lift.</b> Popular but not driving value &mdash; novelty or vanity. Fix the value or stop investing.</div></div>
+<div class="dcard north"><div class="dn">Double down</div><div class="dd"><b>High reach + high lift.</b> The engine. Protect it, deepen it, build the roadmap around it.</div></div>
+</div>
+
+<div class="kicker" style="margin-top:14px"><b>Guest-mode sunset &mdash; trigger on the signal, not the headcount.</b> Guest mode is a starter motor; retire it when it stops adding <i>incremental</i> members, not at an arbitrary user count. Instrument from <b>day 0</b>: guest&rarr;signup conversion as a <b>trend</b> (is it flattening?), conversion-by-render-number, <b>GPU-&#8377; per net-new guest signup vs organic/branded CAC</b>, an incrementality proxy (are guests mostly converting already-high-intent branded/direct traffic?), and whether guest-origin signups <b>retain</b> as well as direct ones. <b>Sunset (B2C only)</b> when conversion flattens, or cost-per-guest-signup exceeds organic CAC, or the marginal guest cohort retains worse than direct &mdash; the point at which guests are just free renders that would&rsquo;ve converted anyway. The <b>B2B in-store mirror keeps anonymous guest access permanently</b> (walk-ins won&rsquo;t sign up at a mirror); QR-to-app is its bridge. The data makes this call; the headcount never does. <b style="color:var(--gold)">Posture note:</b> M1 ships <b>invite-only</b> (guest funnel built but gated behind <code style="background:var(--surf2);border:1px solid var(--bd);border-radius:4px;padding:1px 5px">GUEST_MODE=false</code>), so this whole trigger is <b>dormant</b> until the open-gate inflection flips it on &mdash; but instrument the signals from day 0 so the call is data-ready the moment guest mode goes live.</div>
+
+<div style="font-size:11px;color:var(--mut);margin-top:10px;line-height:1.55"><b style="color:var(--txt)">Make it auto.</b> The radar earns its name only if it <b>pings without being asked</b>. Wire the anomaly bands into alerts &mdash; newest-cohort D7 down &gt;X% vs the trailing-4-cohort average, a leading input crossing its band, render-fail or token-insolvency over threshold, a feature&rsquo;s reach/lift under its floor. The system surfaces the regression; humans make the judgement. Ship order: <b>cohort curves + guest-sunset signals + leading inputs = P1</b> (they ride the render/retention spine you&rsquo;re already building); <b>novelty-cliff, feature verdict &amp; weighted feedback = P2</b> (need cohort depth and feature reach); <b>full anomaly-alerting = P2&ndash;P3</b>.</div>
+</div>
+
+<!-- TRUST-INTEGRITY MONITOR -->
+<div class="sec" style="border-left-color:var(--red)"><div class="sec-h"><div class="sec-n" style="background:var(--red);color:#1A1A1A">&#9878;</div><div class="sec-t">The trust-integrity monitor &mdash; catching the moment reward becomes exploit</div></div><div class="sec-d">The engagement engine and the dark-pattern playbook run on the <i>same</i> forces &mdash; loss aversion, variable reward, scarcity. The only thing separating engineered delight from manipulation is whether the user&rsquo;s laziness is genuinely <b style="color:var(--earn)">rewarded</b> or quietly <b style="color:var(--red)">exploited</b> &mdash; and that difference leaves a data signature. Cross the line and the psychology <b>inverts</b>: the spike is followed by the crater (churn, one-star &ldquo;creepy&rdquo; reviews, regulators). Trust is the one asset a rival can neither copy nor buy, and every mechanism in the spine works <i>only while it holds</i>. This monitor watches for the inversion from <b>day 0</b> &mdash; because you tune the growth levers against it, and without it you can&rsquo;t tell delight from manipulation until the crater has already happened.</div>
+
+<div class="kicker"><b>The master signature: reward compounds; exploitation spikes then craters.</b> Every mechanism that lifts a short-term number is checked against its <i>own cohort&rsquo;s aftermath</i>. Short-term lift on a cohort + that same cohort&rsquo;s retention / satisfaction / sentiment bending <b>down</b> weeks later = the inversion, caught early. This one test generalises across all seven forces &mdash; it is the heart of the guard.</div>
+
+<table style="margin-top:12px"><tr><th>Spine force</th><th>Rewarded &mdash; healthy</th><th>Exploited &mdash; the inversion</th><th>Tripwire &amp; alarm</th></tr>
+<tr><td class="ev">Cognitive miser<br><span class="pp">do-it-for-you</span></td><td>Effort&darr; <b>and</b> they got what they wanted &mdash; low correction.</td><td>Effort&darr; by removing <b>agency</b>; autopilot imposes and they keep undoing it.</td><td class="dec"><b>autopilot_override_rate</b> &amp; anticipation precision. <span style="color:var(--red)">Alarm:</span> overrides climb as &ldquo;for-you&rdquo; actions climb.</td></tr>
+<tr><td class="ev">Asymmetric friction<br><span class="pp">offer, don&rsquo;t wall</span></td><td>Gates convert because the user is <b>hot</b>; easy in, <b>easy out</b>.</td><td><b>Roach-motel</b> &mdash; easy to start, hard to cancel/delete; gates fire cold (nag).</td><td class="dec"><b>friction symmetry</b> (taps to leave vs join) + cold-gate abandon. <span style="color:var(--red)">Alarm:</span> exit-friction &gt; entry-friction.</td></tr>
+<tr><td class="ev">Ownership stack<br><span class="pp">endowment</span></td><td>They keep it because it <b>serves</b> them &mdash; owned <b>and</b> active.</td><td><b>Hostage retention</b> &mdash; they stay only to avoid loss, no longer using.</td><td class="dec"><b>retained-but-dormant ratio</b> + delete/export intent. <span style="color:var(--red)">Alarm:</span> dormant-retained cohort growing.</td></tr>
+<tr><td class="ev">Variable-reward loop</td><td>Unpredictable look they <b>love</b> &mdash; more pulls, more payoff.</td><td><b>Slot machine</b> &mdash; more pulls, <b>less</b> payoff; binge / late-night low-satisfaction loops.</td><td class="dec"><b>renders/session &uarr; while save-rate/render &darr;</b> on the same users. <span style="color:var(--red)">Alarm:</span> frequency up, payoff down.</td></tr>
+<tr><td class="ev">Fluency + understood<br><span class="pp">it knows me</span></td><td>Anticipation reads as recognition &rarr; delight, engagement.</td><td>Anticipation reads as surveillance &rarr; the <b>&ldquo;creepy reflex&rdquo;</b> (dismiss, revoke, close).</td><td class="dec"><b>prediction reaction</b> (engage vs recoil) + permission-revoke after a &ldquo;too-knowing&rdquo; ship. <span style="color:var(--red)">Alarm:</span> recoil ratio rising.</td></tr>
+<tr><td class="ev">Peak&ndash;end rule<br><span class="pp">protect the reveal</span></td><td>Reveal + free turntable stay free; sessions <b>end on a wow</b>.</td><td>Monetisation creeps onto the peak; sessions <b>end on a wall</b>.</td><td class="dec"><b>peak-gated assert</b> (is the reveal ever priced?) + session-end-on-gate rate. <span style="color:var(--red)">Alarm:</span> either climbs off zero.</td></tr>
+<tr><td class="ev">Commitment + goal-gradient<br><span class="pp">fidelity ladder</span></td><td>Each data-give is small <b>and pays back</b> &mdash; better fit, better recs.</td><td><b>Extraction</b> &mdash; asks escalate, value delivered stays flat; the bonus lures then disappoints.</td><td class="dec"><b>give-vs-get ratio</b> (effort/data asked per session vs value + satisfaction delivered). <span style="color:var(--red)">Alarm:</span> asks up, per-give value flat.</td></tr>
+</table>
+
+<div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px">The same lever in disguise &mdash; connecting monitors</div>
+<div class="dash">
+<div class="dcard"><div class="dn">The token&rsquo;s double life breaking</div><div class="dd">The economy works because a token is <b>loud as a reward</b> when earned and <b>quiet as a price</b> when spent &mdash; earning feels like winning, spending never feels like paying. <b>Inversion tell:</b> spend starts to <i>feel</i> like paying (confirm-abandon &amp; hesitation at spend rising) while earning stops thrilling (streak / earn engagement decaying). When the illusion breaks, the user feels the toll &mdash; and the loop&rsquo;s magic goes with it.</div><div class="dm">confirm_abandon@spend &middot; earn_engagement</div></div>
+<div class="dcard"><div class="dn">Endowment &rarr; anxiety</div><div class="dd">Tokens-waiting, owned-discount and build-then-claim are <b>one endowment lever, thrice</b>. Healthy, they read as pride of ownership. <b>Inversion tell:</b> the same surfaces start producing <i>loss-anxiety</i> &mdash; support tickets about &ldquo;losing&rdquo; tokens, anxious language, frantic streak-saving. Pride has tipped into hostage.</div><div class="dm">support_intent &middot; anxiety language</div></div>
+</div>
+
+<div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px">The doctrine&rsquo;s own guardrails, as code checks</div>
+<div class="dash">
+<div class="dcard"><div class="dn">No fake scarcity</div><div class="dd">Any countdown or &ldquo;X left&rdquo; in the UI must map to a <b>real backend constraint</b>. A lint/assert flags any scarcity cue not backed by a real value &mdash; false countdowns are the brightest line into dark-pattern territory.</div><div class="dm">assert: scarcity_cue &rarr; real_constraint</div></div>
+<div class="dcard"><div class="dn">Anticipate only when confident</div><div class="dd">Every five-steps-ahead surface carries a <b>confidence score</b>; suppress below threshold (&ldquo;stay silent&rdquo;). Override-rate is the live calibrator &mdash; if users keep undoing confident predictions, the threshold is wrong.</div><div class="dm">anticipation.confidence &middot; override_rate</div></div>
+<div class="dcard"><div class="dn">Guard wellbeing</div><div class="dd">Flag sessions with <b>high frequency + low satisfaction + late-night clustering</b> &mdash; the compulsion signature, distinct from delight. &ldquo;Use it more&rdquo; is only a win when the <i>more</i> is wanted.</div><div class="dm">binge_guard: freq &times; satisfaction &times; hour</div></div>
+</div>
+
+<div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px">The code situation &mdash; one day-0 guard</div>
+<div style="background:var(--surf2);border:1px solid var(--bd);border-radius:10px;padding:13px 15px;font-family:'SF Mono',ui-monospace,Menlo,monospace;font-size:11px;line-height:1.7;color:var(--txt);overflow-x:auto;white-space:pre"><span style="color:var(--mut)"># trust-integrity guard &mdash; per cohort, per mechanism, from day 0</span>
+<span style="color:var(--acc)">for</span> m <span style="color:var(--acc)">in</span> [autopilot, gates, ownership, variable_reward,
+         anticipation, peak, ladder, token_economy]:
+
+    short = short_term_lift(m, cohort)      <span style="color:var(--mut)"># boosted a near-term metric?</span>
+    after = aftermath(cohort, window=4w)    <span style="color:var(--mut)"># retention&middot;satisfaction&middot;sentiment</span>
+
+    <span style="color:var(--acc)">if</span> short &gt; 0 <span style="color:var(--acc)">and</span> after.trend &lt; 0:       <span style="color:var(--red)"># SPIKE &rarr; CRATER = inversion</span>
+        flag(m, <span style="color:var(--earn)">"reward&rarr;exploit"</span>, cohort)
+
+    <span style="color:var(--acc)">if</span> override_rate(m) rising:      flag(m, <span style="color:var(--earn)">"anticipation imposed"</span>)
+    <span style="color:var(--acc)">if</span> exit_friction &gt; entry_friction:  flag(<span style="color:var(--earn)">"roach-motel"</span>)
+    <span style="color:var(--acc)">if</span> pulls_up <span style="color:var(--acc)">and</span> payoff_down:     flag(<span style="color:var(--earn)">"slot-machine"</span>)
+    <span style="color:var(--acc)">if</span> retained_dormant rising:     flag(<span style="color:var(--earn)">"hostage-retention"</span>)
+    <span style="color:var(--acc)">if</span> recoil_ratio rising:         flag(<span style="color:var(--earn)">"creepy-reflex"</span>)
+    <span style="color:var(--acc)">if</span> peak_gated:                  flag(<span style="color:var(--earn)">"peak priced"</span>)
+
+TII = 100 &minus; &Sigma;(active_inversions &times; severity)
+
+<span style="color:var(--mut)"># trust is pass/fail, not an average: ONE inverted force can</span>
+<span style="color:var(--mut)"># crater it even while the index still looks fine.</span>
+alert <span style="color:var(--acc)">if</span> TII drops <span style="color:var(--acc)">or</span> any single force inverts</div>
+
+<div class="kicker" style="margin-top:12px"><b>Why pass/fail, not an average.</b> The spine says every force works <i>only while trust holds</i> &mdash; so trust doesn&rsquo;t average out. A single inverted mechanism (one creepy feature, one priced peak) can crater it while six others look healthy; the guard therefore alerts on <b>any</b> single inversion, not just a falling composite. <b>Honest limit:</b> telemetry sees behaviour, not felt experience &mdash; the &ldquo;creepy reflex&rdquo; and genuine satisfaction need review-text mining and the occasional interview to read true, so pair this guard with that qualitative eye (same principle as the market-blindness caution). This is <b>P1, always-on</b> &mdash; the instrument that keeps &ldquo;use it more&rdquo; on the delight side of the line the whole model rests on.</div>
+</div>
+
+<!-- V2 ANTICIPATION ENGINE TRIGGER -->
+<div class="sec" style="border-left-color:var(--brand)"><div class="sec-h"><div class="sec-n" style="background:var(--brand);color:#fff;font-size:11px;font-weight:800">V2</div><div class="sec-t">The Anticipation Engine &mdash; dormant release trigger</div></div><div class="sec-d">A <b>dormant reminder</b>, not a launch build. It costs the launch nothing and does nothing until the milestone trips &mdash; its only day-one job is making sure V1 harvests the signals the engine will one day eat. The engine is the fullest expression of the doctrine: it shifts Krey from <b>recommending</b> to <b>pre-executing</b> &mdash; pre-rendering her next look on her own avatar, <i>before she asks</i>, from the accumulated wear-log + style graph. Deliberately <b>not</b> a V1 feature: a thin, untested model anticipates <b style="color:var(--red)">wrong</b>, and wrong anticipation is worse than silence &mdash; it burns first-impression trust. V1&rsquo;s job is to <b>earn the right</b> to build it by collecting the data it runs on. Ship it as the V2 step-change wow &mdash; the fresh &ldquo;how did it know?&rdquo; for existing and new users alike.</div>
+
+<div style="background:var(--surf2);border:1px solid var(--brand);border-radius:10px;padding:13px 15px;font-family:'SF Mono',ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.6;color:var(--acc);font-weight:700;margin-top:4px">NOTIFY <span style="color:var(--mut);font-weight:400">when</span> users_onboarded &ge; 1,000,000 &rarr; raise &ldquo;V2 readiness review&rdquo;</div>
+<div class="kicker" style="margin-top:8px">The headcount is the <b>wake-up call, not the green light</b> &mdash; a million shallow signups can still yield a model that guesses wrong. The alarm opens the gate; the gate decides the ship.</div>
+
+<div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px">The go / no-go gate &mdash; all five must pass to build &amp; ship</div>
+<table><tr><th>Gate</th><th>What it verifies</th></tr>
+<tr><td class="ev">Retention flattened</td><td>Cohort curves plateau (PMF) and newest cohorts are not rotting vs the trailing average &mdash; <span class="pp">reads straight off the early-warning radar</span>.</td></tr>
+<tr><td class="ev">Wear-log has depth</td><td>Median engaged user has &ge; [N] logged wears &mdash; the behavioural sediment the model runs on actually exists. <span class="pp">wear_logged depth</span>.</td></tr>
+<tr><td class="ev">Assumptions validated</td><td>Real data confirms how these users dress: re-wear patterns, session rhythm (Friday? payday?), occasion mix &mdash; not assumed.</td></tr>
+<tr><td class="ev">Backend exists</td><td>Signal pipeline + personal model + <b>pre-render scheduler</b> built and load-tested.</td></tr>
+<tr><td class="ev">Confidence in shadow-test</td><td>On held-out data the model is <b>right &gt; wrong</b> <i>before</i> any user sees a pre-executed output. Gate anticipation on this score.</td></tr>
+</table>
+<div class="kicker"><b>Decision:</b> ship V2 only if <b style="color:var(--earn)">all five pass</b>. If any fail &rarr; keep harvesting, hold the engine, re-run at the next checkpoint. Never ship a model that anticipates wrong &mdash; the whole point inverts.</div>
+
+<div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px">Instrument from day 0 &mdash; so V2 wakes to a populated table, not a cold start</div>
+<div class="dash">
+<div class="dcard"><div class="dn">Wear-log</div><div class="dd">What she actually wears + when &mdash; the core training signal. <span class="pp">wear_logged</span></div></div>
+<div class="dcard"><div class="dn">Save / skip / re-render</div><div class="dd">Incl. glam re-renders &mdash; taste &amp; rejection signal. <span class="pp">render_outcome</span></div></div>
+<div class="dcard"><div class="dn">Try-on depth &amp; dwell</div><div class="dd">What she lingers on vs bounces &mdash; interest weighting. <span class="pp">dwell_ms</span></div></div>
+<div class="dcard"><div class="dn">Session rhythm</div><div class="dd">Open patterns by day &amp; hour &mdash; the <b>&ldquo;when to pre-stage&rdquo;</b> signal. <span class="pp">session_start</span></div></div>
+<div class="dcard"><div class="dn">Purchase / owned</div><div class="dd">New pieces entering the wardrobe &mdash; what to build looks around. <span class="pp">wardrobe_item_uploaded</span></div></div>
+<div class="dcard"><div class="dn">Persona-seeded engagement</div><div class="dd">Response to V1&rsquo;s shallow anticipation &mdash; the early accuracy proxy. <span class="pp">prefilled_accepted</span></div></div>
+</div>
+
+<div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px">Connecting elements &mdash; V1 is already building V2 quietly</div>
+<div class="dash">
+<div class="dcard"><div class="dn">V1&rsquo;s shallow anticipation <i>is</i> the shadow-test</div><div class="dd">Every persona-seeded hero, every pre-filled styleGuess is a live labelled example: accepted = a right guess, overridden = a wrong one. So <b>prefilled_accepted + persona-seeded engagement + override_rate pre-estimate the &ldquo;right &gt; wrong&rdquo; gate</b> long before V2 is built. The confidence criterion is already instrumented.</div><div class="dm">prefilled_accepted &middot; override_rate</div></div>
+<div class="dcard"><div class="dn">The trust monitor is V2&rsquo;s pre-flight guardrail</div><div class="dd">&ldquo;Wrong anticipation worse than silence&rdquo; <i>is</i> the trust monitor&rsquo;s anticipation-precision / recoil tripwire. V2 doesn&rsquo;t need a new safety layer &mdash; it <b>inherits the one already running</b>. The engine ships with its guardrail live from minute one.</div><div class="dm">anticipation.confidence &middot; recoil_ratio</div></div>
+<div class="dcard"><div class="dn">Wear-log depth does double duty</div><div class="dd">The same &ldquo;&ge; N wears&rdquo; that gates V2 readiness <b>is</b> the non-portable IP moat &mdash; the accumulated data a rival can&rsquo;t manufacture. One metric answers both &ldquo;is V2 safe to ship?&rdquo; and the investor moat story.</div><div class="dm">wear_logged depth</div></div>
+<div class="dcard"><div class="dn">Session rhythm &rarr; the pre-stage clock</div><div class="dd">Session timing isn&rsquo;t only retention &mdash; it&rsquo;s the scheduler&rsquo;s input for <b>when to pre-render</b> so the look is ready the instant she opens. This is the mechanism behind &ldquo;five steps ahead, nothing visibly loads.&rdquo;</div><div class="dm">session_start &rarr; pre_render_schedule</div></div>
+</div>
+
+<div class="guard" style="margin-top:14px;background:var(--surf);border:1px solid rgba(239,68,68,.4);border-radius:14px;padding:15px 18px"><div style="font-size:13px;font-weight:800;color:var(--txt)">Carry into the V2 build &mdash; non-negotiable: wrong anticipation is worse than silence.</div><div style="font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:6px">Pre-execute <b style="color:var(--txt)">loudly only when the model is confident</b>; when it isn&rsquo;t, stay quiet or ask. Always frame from her own signals (&ldquo;because you loved X&rdquo;) so it reads as <b style="color:var(--txt)">help, not surveillance</b>. Trust is the substrate every gear floats on. <b style="color:var(--txt)">Objective tie:</b> the engine is the doctrine at full strength &mdash; <b style="color:var(--acc)">less DIY</b> (it finishes the job before she arrives), <b style="color:var(--acc)">maximum wow</b> (five steps ahead), <b style="color:var(--acc)">IP moat</b> (the model is non-portable), <b style="color:var(--acc)">untouchable valuation</b> (retention rises with tenure, switching becomes a downgrade). V1 exists to feed it.</div></div>
+</div>
+
+<!-- PHASING -->
+<div class="sec" style="border-left-color:var(--gold)"><div class="sec-h"><div class="sec-n" style="background:var(--gold);color:#1A1A1A">&#8599;</div><div class="sec-t">Instrument-first phasing</div></div><div class="sec-d">Don&rsquo;t over-instrument before there are users. Ship the decision-critical events first.</div>
+<div class="phase">
+<div class="pbox"><div class="pt"><span class="ptag p1">P1 &middot; with first users</span></div><div class="pd">Render funnel (1&ndash;2) &middot; onboarding funnel (1) &middot; retention (7) &middot; token economy + gpu_seconds (5) &middot; guest-sunset signals &middot; <b>V2-feed harvest</b> (wear_logged, session rhythm &mdash; captured though the engine is off) &middot; <b>GTM gate events</b> (Share deep-link, k-factor, campus density &mdash; a Phase-1 <i>dependency</i>, not a backfill: the gates are the events). Without these you can&rsquo;t price, can&rsquo;t see value, can&rsquo;t judge.</div></div>
+<div class="pbox"><div class="pt"><span class="ptag p2">P2 &middot; as usage grows</span></div><div class="pd">Discovery &amp; feature traction (3) &middot; wardrobe &amp; catalog (4) &middot; commerce intent (6) &middot; quality &amp; trust (8). The &ldquo;what to build / kill&rdquo; layer.</div></div>
+<div class="pbox"><div class="pt"><span class="ptag p3">P3 &middot; M2</span></div><div class="pd">Social / creator (9) &middot; full experimentation / A-B platform &middot; advanced cohorting. Schema defined now; fires when the layers ship.</div></div>
+</div></div>
+
+<!-- CAUTIONS -->
+<div class="sec" style="border-left-color:var(--amber)"><div class="sec-h"><div class="sec-n" style="background:var(--amber);color:#1A1A1A">!</div><div class="sec-t">Cautions &mdash; right data, right call</div></div>
+<div class="caution">
+<div class="ci"><span class="cd">&times;</span><div><b>Vanity vs decision metrics.</b> Installs and total renders feel good and decide nothing. Build dashboards around renders-per-user and retention-lift, not totals.</div></div>
+<div class="ci"><span class="cd">&times;</span><div><b>gpu_seconds per render is non-optional from day one.</b> You cannot price tokens or trust margins without it, and it is painful to backfill.</div></div>
+<div class="ci"><span class="cd">&times;</span><div><b>Stitch guest events onto signup</b> or the entire pre-account funnel is a black hole.</div></div>
+<div class="ci"><span class="cd">&times;</span><div><b>Don&rsquo;t over-instrument pre-PMF.</b> Ship P1, learn, then expand. A thousand events nobody reads is noise, not insight.</div></div>
+<div class="ci"><span class="cd">&times;</span><div><b>Telemetry is blind to the market.</b> The radar&rsquo;s internal signals &mdash; cohorts, friction, retention &mdash; are fully in your control, but competitor moves and category shifts only surface here as <i>second-order</i> effects (rising dormancy, softening new-release adoption, falling session frequency), and late. Catching a shift early still needs an external eye: app-store sentiment, category trends, periodic user interviews. Pair the radar with a light qualitative cadence so you&rsquo;re never flying on event data alone.</div></div>
+</div></div>
+
+<!-- PRIVACY -->
+<div class="priv">
+<div class="pt">Privacy &amp; consent &mdash; non-negotiable, India</div>
+Krey captures <b>sensitive personal data</b> &mdash; photos, body measurements, the avatar. Under India&rsquo;s <b>DPDP Act</b>, that requires clear <b>consent</b>, stated purpose, and the right to withdraw &amp; delete. Analytics must run on <b>consented, ID-resolved or anonymised</b> data; never log raw images or measurements into the event stream (reference them by id). Keep a consent flag on the user record, honour deletion across the warehouse, and separate <b>product analytics</b> from <b>biometric model data</b> with stricter access on the latter.
+</div>
+
+<!-- COMPLIANCE MILESTONES -->
+<div class="sec" style="border-left-color:var(--red)"><div class="sec-h"><div class="sec-n" style="background:var(--red);color:#1A1A1A">&sect;</div><div class="sec-t">Compliance milestones &mdash; dormant alarms &amp; consent architecture</div></div><div class="sec-d">Two DPDP obligations arrive on a <b>clock and a headcount</b>, not on a product decision &mdash; so they belong in the analytics layer, which is the only thing watching both. Same pattern as the V2 trigger: instrument now, alarm later. <b style="color:var(--red)">Claude is not a lawyer &mdash; both route to counsel; what follows is the engineering posture, not legal advice.</b></div>
+
+<div style="background:var(--surf2);border:1px solid var(--red);border-radius:10px;padding:13px 15px;font-family:'SF Mono',ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.7;color:var(--txt);margin-top:4px"><span style="color:var(--acc);font-weight:700">NOTIFY</span> <span style="color:var(--mut)">when</span> users_onboarded &ge; 1,000,000 &nbsp;&rarr; V2 readiness review
+<span style="color:var(--acc);font-weight:700">NOTIFY</span> <span style="color:var(--mut)">when</span> users_onboarded &ge; ~5,000,000 &rarr; <span style="color:var(--red)">SDF review (counsel)</span>
+<span style="color:var(--acc);font-weight:700">NOTIFY</span> <span style="color:var(--mut)">when</span> date &ge; Nov 2026 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&rarr; <span style="color:var(--red)">Consent Manager interop</span></div>
+<div class="kicker" style="margin-top:8px"><b>One registry, not scattered notes.</b> The V2 trigger and the SDF threshold are the <i>same mechanism</i> &mdash; a dormant headcount alarm that raises a review. Wire them into one <b>milestone registry</b> so no obligation depends on someone remembering. Note the scale coincidence: <b>SDF (~5M) is the same order as the V2 engine trigger (1M)</b> &mdash; the growth that unlocks the moat is the growth that raises the duty. Plan the compliance headroom into the same roadmap window, not after it.</div>
+
+<div class="dash" style="margin-top:14px">
+<div class="dcard"><div class="dn">SDF &mdash; Significant Data Fiduciary <span class="pp">~5M users</span></div><div class="dd">Crossing the threshold triggers <b>enhanced obligations</b> &mdash; expect DPO appointment, independent data audits, algorithmic due-diligence and DPIAs. <b>Why it&rsquo;s an analytics item:</b> the trigger is a <i>user count</i> the warehouse owns, and the audit evidence (consent provenance, deletion completeness, purpose limitation) is queried <b>from the event stream</b>. Build for auditability now &mdash; retrofitting an audit trail across a live warehouse is the expensive version. <b>Route to counsel</b> for the exact duty list; treat ~5M as a planning horizon, not a bright line.</div><div class="dm">users_onboarded &middot; audit trail</div></div>
+<div class="dcard"><div class="dn">Consent Manager interop <span class="pp">operational Nov 2026</span></div><div class="dd">DPDP&rsquo;s Consent Manager framework lets users grant/withdraw consent through a <b>third party</b> &mdash; so consent can change <b>outside your app</b>. Architect for it <b>now</b>: consent must be a <b>first-class record</b> (purpose-scoped, versioned, timestamped, machine-readable, revocable via API), never a boolean buried in a user row. If a withdrawal can arrive from an external manager, every downstream consumer &mdash; warehouse, recommender, model training &mdash; must be able to <b>honour it on receipt</b>. Retrofitting that later means re-plumbing every consumer.</div><div class="dm">consent record &middot; purpose &middot; version</div></div>
+</div>
+
+<div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px">Connecting elements &mdash; consent is an analytics dimension, not a checkbox</div>
+<div class="dash">
+<div class="dcard"><div class="dn">Consent state must slice the data</div><div class="dd"><code style="color:var(--acc)">cBehav=false</code> (every minor, regardless of parental sign-off) means behavioural learning is <b>off</b> &mdash; so those events must not be logged, and every cohort metric must be readable <b>within the consented population</b>. Add <b>consent_state to the event spine</b> alongside region and signed_in, or you cannot prove purpose limitation, and your denominators quietly lie.</div><div class="dm">spine: consent_state</div></div>
+<div class="dcard"><div class="dn">Deletion must be provable, not promised</div><div class="dd">&ldquo;Delete my twin&rdquo; is a <b>warehouse event</b>, not just an app action. Instrument deletion <b>completeness</b> &mdash; propagation across warehouse, rollups, backups and training sets, with a verifiable receipt. This is exactly what an SDF audit asks for, and it is the one claim that <b>must</b> be true.</div><div class="dm">deletion_propagated &middot; audit receipt</div></div>
+<div class="dcard"><div class="dn">Reversibility is a conversion lubricant</div><div class="dd">The doctrine already found this: <b>easy deletion lowers the fear of handing over your face &rarr; more people opt in.</b> So instrument it as a <i>growth</i> metric, not just compliance &mdash; watch opt-in rate against the visibility of the delete/withdraw surface. Privacy pays for itself here; measure it and you can defend it.</div><div class="dm">optin_rate &times; delete_surface</div></div>
+<div class="dcard"><div class="dn">DPDP-native &rarr; near-free GDPR</div><div class="dd">Purpose-scoped, versioned, revocable consent + provable deletion <b>is</b> the GDPR architecture. Building it for India makes the Europe story <b>near-free</b> &mdash; one architecture, two markets. The compliance spend is a <b>cross-market moat</b>, not a tax; that reframing is worth carrying into the investor view.</div><div class="dm">one architecture &middot; two markets</div></div>
+</div>
+
+<div class="kicker" style="margin-top:12px"><b>Route to counsel &mdash; not engineering calls.</b> The exact SDF duty list and the ~5M threshold&rsquo;s applicability; the Consent Manager&rsquo;s technical interop spec once published; notice wording <b>in the user&rsquo;s language</b> (Eighth Schedule); and the age-verification method. <b>Timeline that sets the pace:</b> DPDP Rules are in force, enforcement is soft through 2026, and <b style="color:var(--red)">hard enforcement with penalties up to &#8377;250 cr begins 13 May 2027</b> &mdash; so <b>2026 is the build year</b>, and the Nov 2026 Consent Manager date sits inside it. The analytics layer&rsquo;s job is to make the obligations <b>visible and provable</b>; counsel decides what they are.</div>
+</div>
+
+<div class="note"><b>How this connects.</b> Every event here maps to a flow node (entry_point values mirror the diagram&rsquo;s VTO entries) and lands in the <span style="color:var(--acc)">Events / Analytics / Experiments</span> service on the backend map &mdash; the cross-cutting stream + warehouse that also feeds the recommender and feed ranking. Companion docs: the first-screen&rarr;VTO flow diagram, the backend service map, and the master spec.</div>
+
+</div></body></html>

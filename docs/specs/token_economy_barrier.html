@@ -1,0 +1,218 @@
+<style>
+:root{
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --color-text-primary:#1A1A2E;
+  --color-text-secondary:#55556A;
+  --color-text-tertiary:#8A8A9A;
+  --color-background-primary:#FFFFFF;
+  --color-background-secondary:#F4F3FA;
+  --color-border-secondary:#E4E2F0;
+  --color-border-tertiary:#ECEBF4;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+.root{padding:1.6rem 1.1rem;font-family:var(--font-sans,sans-serif);max-width:1000px;margin:0 auto;color:var(--color-text-primary);background:var(--color-background-primary);}
+.kicker{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#7F77DD;}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;margin-top:5px;}
+.doc-sub{font-size:12px;color:var(--color-text-secondary);margin-top:4px;line-height:1.55;}
+.note{background:var(--color-background-secondary);border-radius:10px;padding:13px 16px;margin:16px 0;font-size:11.5px;color:var(--color-text-secondary);line-height:1.65;}
+.note strong{color:var(--color-text-primary);font-weight:600;}
+.toc{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:10px;padding:13px 16px;margin:14px 0;column-count:2;column-gap:24px;font-size:11px;color:var(--color-text-secondary);line-height:1.9;}
+.toc b{color:#7F77DD;}
+h2{font-size:14px;font-weight:600;margin:30px 0 12px;letter-spacing:-0.01em;padding-bottom:7px;border-bottom:0.5px solid var(--color-border-tertiary);}
+h2 .n{display:inline-block;font-size:10px;font-weight:600;color:#fff;background:#7F77DD;border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:middle;}
+h3{font-size:12px;font-weight:600;margin:18px 0 9px;}
+p{font-size:11.5px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:9px;}
+p b,li b,td b{color:var(--color-text-primary);font-weight:600;}
+ul{margin:0 0 10px 0;padding-left:0;list-style:none;}
+li{font-size:11.5px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:6px;padding-left:15px;position:relative;}
+li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:#B0AEE8;}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:11px;}
+th{text-align:left;font-size:9.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-tertiary);padding:7px 9px;border-bottom:1px solid var(--color-border-tertiary);}
+td{padding:7px 9px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);line-height:1.45;vertical-align:top;}
+code{font-family:var(--font-mono,ui-monospace,monospace);font-size:10px;background:var(--color-background-secondary);border-radius:4px;padding:1px 5px;color:#3C3489;}
+pre{font-family:var(--font-mono,ui-monospace,monospace);font-size:10px;background:var(--color-background-secondary);border-radius:9px;padding:12px 14px;margin:10px 0 14px;color:#3C3489;line-height:1.55;overflow-x:auto;white-space:pre;}
+.verdict-bake{color:#1D7D58;font-weight:600;}
+.verdict-have{color:#7F77DD;font-weight:600;}
+.verdict-flag{color:#A36F1A;font-weight:600;}
+
+.fork{background:#FFF8EE;border:1px solid #E8C98A;border-radius:12px;padding:15px 16px;margin:14px 0;}
+.fork .fh{font-size:12px;font-weight:600;color:#7A4F12;margin-bottom:4px;}
+.fork .fhs{font-size:11px;color:#8A6A38;line-height:1.5;margin-bottom:11px;}
+.forkcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fopt{background:#fff;border:0.5px solid #E8C98A;border-radius:9px;padding:11px 12px;}
+.fopt.win{border:1.5px solid #1D7D58;}
+.fopt .ot{font-size:11.5px;font-weight:600;color:var(--color-text-primary);}
+.fopt .od{font-size:10px;color:var(--color-text-secondary);margin-top:5px;line-height:1.5;}
+.fopt .pro{font-size:10px;color:#1D7D58;margin-top:6px;line-height:1.4;}
+.fopt .con{font-size:10px;color:#A32D2D;margin-top:3px;line-height:1.4;}
+.hybrid{background:#EEEDFE;border-radius:9px;padding:11px 13px;margin-top:10px;font-size:10.5px;color:#3C3489;line-height:1.55;}
+.hybrid b{color:#2A2470;}
+
+.locked{background:#F2FBF7;border:1px solid #9FD3BC;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:11px;color:#166149;line-height:1.6;}
+.locked b{color:#0F4A37;font-weight:600;}
+.locked .tag{display:inline-block;font-size:9px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#fff;background:#1D7D58;border-radius:5px;padding:1px 7px;margin-right:7px;vertical-align:middle;}
+
+.diagram{background:var(--color-background-secondary);border-radius:12px;padding:18px 14px;margin:14px 0;}
+.layer{display:flex;align-items:stretch;gap:10px;margin-bottom:7px;}
+.rail{width:80px;flex-shrink:0;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:8.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-text-tertiary);padding:4px;line-height:1.3;}
+.nodes{flex:1;display:flex;gap:7px;flex-wrap:wrap;align-content:center;}
+.node{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:8px 10px;flex:1 1 auto;min-width:120px;}
+.node .nt{font-size:10.5px;font-weight:600;color:var(--color-text-primary);}
+.node .nd{font-size:9px;color:var(--color-text-secondary);margin-top:2px;line-height:1.35;}
+.node.green{border-color:#9FD3BC;background:#F2FBF7;}
+.node.violet{border-color:#C5C2F0;background:#F6F5FE;}
+.node.amber{border-color:#E8C98A;background:#FFF8EE;}
+.node.dark{background:#1A1A1A;border-color:#1A1A1A;}
+.node.dark .nt{color:#F5F5F0;}
+.node.dark .nd{color:#A9A9A2;}
+.privacy{font-size:8px;font-weight:600;color:#1D7D58;background:#E3F5EC;border-radius:5px;padding:1px 6px;display:inline-block;margin-top:5px;}
+.flowdown{text-align:center;color:#B0AEE8;font-size:13px;line-height:1;margin:1px 0 1px 90px;}
+
+.gate{display:flex;align-items:stretch;gap:10px;margin:8px 0;}
+.gate .gn{width:80px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:9px;padding:8px 4px;font-size:9px;font-weight:600;line-height:1.3;}
+.gate.s0 .gn{background:#F2FBF7;color:#166149;border:1px solid #9FD3BC;}
+.gate.s1 .gn{background:#FFF8EE;color:#7A4F12;border:1px solid #E8C98A;}
+.gate.s2 .gn{background:#F6F5FE;color:#3C3489;border:1px solid #C5C2F0;}
+.gate .gb{flex:1;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:9px;padding:9px 12px;}
+.gate .gb .gt{font-size:11px;font-weight:600;color:var(--color-text-primary);}
+.gate .gb .gd{font-size:10px;color:var(--color-text-secondary);margin-top:3px;line-height:1.5;}
+.gate .gb .gf{font-size:9.5px;color:#A32D2D;margin-top:4px;}
+.gate .gb .gf b{color:#8A2323;}
+.gatecost{font-size:8.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;margin-top:4px;}
+
+.banner{background:#FFF8EE;border:1px solid #E8C98A;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:10.5px;color:#7A4F12;line-height:1.6;}
+.banner b{color:#5A3A0A;}
+.callout{background:var(--color-background-secondary);border-radius:9px;padding:11px 14px;margin:10px 0;font-size:10.5px;color:var(--color-text-secondary);line-height:1.6;}
+.callout b{color:var(--color-text-primary);}
+.formula{background:#1A1A1A;border-radius:9px;padding:12px 15px;margin:10px 0;font-family:var(--font-mono,monospace);font-size:10.5px;color:#F5F5F0;line-height:1.6;}
+.formula .hl{color:#B0AEE8;}
+.foot{background:var(--color-background-secondary);border-radius:10px;padding:14px 16px;margin-top:14px;font-size:11px;color:var(--color-text-secondary);line-height:1.65;}
+.foot strong{color:var(--color-text-primary);font-weight:600;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:680px){.two,.forkcols{grid-template-columns:1fr;}.toc{column-count:1;}.gate{flex-direction:column;}.gate .gn{width:100%;}}
+</style>
+
+<div class="root">
+<div class="kicker">Krey · token economy · pricing framework + audit of the closed token map</div>
+<div class="doc-title">Token Economy — The Habit / Value Barrier</div>
+<div class="doc-sub">A lens for the one question that governs pricing: where does free end and paid begin? It lays down the habit-vs-value principle, the three seams that classify any operation, the two barriers, and a per-item audit of the locked token map — surfacing four recommended amendments for the pending token-economy pass. In lockstep with the closed economy (FREE / OWNCOST=5 / COST=10 / LAZYCOST=15 / GRANT=100 / DAILY=5 / KREY UNLIMITED ₹999/yr). The map stays locked; this doc is the reasoning layer on top and the amendment list to settle when the token numbers settle together.</div>
+
+<div class="note"><strong>The one-line model.</strong> Make the <b>habit</b> frictionless and free so it compounds into data and dependence; charge for the <b>value created on top</b> that only that dependence makes worth paying for. The ordering is non-negotiable — reverse it and you get neither.</div>
+
+<div class="toc">
+<b>1</b> The principle — habit vs value-on-top &nbsp;&middot;&nbsp;
+<b>2</b> The comparison &nbsp;&middot;&nbsp;
+<b>3</b> The dependency arrow + the no-moving-up rule &nbsp;&middot;&nbsp;
+<b>4</b> The three seams &nbsp;&middot;&nbsp;
+<b>5</b> The two barriers &nbsp;&middot;&nbsp;
+<b>6</b> The audit — per item &nbsp;&middot;&nbsp;
+<b>7</b> Four fixes (build constraints) &nbsp;&middot;&nbsp;
+<b>8</b> Cost of acquisition, reframed &nbsp;&middot;&nbsp;
+<b>9</b> The alert discipline &nbsp;&middot;&nbsp;
+<b>10</b> Dependency &amp; hand-off
+</div>
+
+<h2><span class="n">1</span>The principle — habit vs value-on-top</h2>
+<p>The intuition "give away cheap info, charge for expensive info" builds the wrong wall. The electrician case — Claude saving you ₹300 on a WiFi fix — doesn't work because the info was cheap; it works because Claude collapsed a cost you were <b>forced</b> to pay. You never wanted an electrician; you wanted working WiFi. The ₹300 was friction, not value.</p>
+<p>So the real seam is not cheap-vs-expensive. It is: <b>give away the thing that removes forced cost and builds the habit; charge for the thing that creates new value on top of the habit.</b> Free is the hook that makes users lazy on you; paid is what they pay <i>because</i> they are already hooked.</p>
+<div class="callout"><b>Habit</b> = the behaviour you want to become automatic — the reflex that costs you ~₹0 and quietly builds your asset. <b>Value on top</b> = the produced thing that is only worth anything <i>because</i> the habit exists underneath it. You give the first away to manufacture dependence; you charge for the second because dependence is what makes people pay.</div>
+
+<h2><span class="n">2</span>The comparison</h2>
+<table>
+<tr><th></th><th>Habit — free, the hook</th><th>Value on top — paid, the payoff</th></tr>
+<tr><td><b>What it is</b></td><td>The reflex: check fit, browse, save, skip</td><td>The artifact: a render, a full look, a plan</td></tr>
+<tr><td><b>User's verb</b></td><td>"Let me just check…"</td><td>"Make me…"</td></tr>
+<tr><td><b>What it answers</b></td><td><i>Will this work on me?</i> (confidence)</td><td><i>Give me the thing</i> (creation)</td></tr>
+<tr><td><b>Who initiates</b></td><td>User, reactively</td><td>Krey, often proactively</td></tr>
+<tr><td><b>Cost to Krey</b></td><td>~₹0 (rule engine, cached, on-device)</td><td>Real GPU-seconds</td></tr>
+<tr><td><b>Frequency</b></td><td>Many times a day, low-stakes</td><td>Occasional, high-intent</td></tr>
+<tr><td><b>Produces for you</b></td><td><b>Data</b> — wear-log, save/skip, taste signal</td><td><b>Revenue</b></td></tr>
+<tr><td><b>Register</b></td><td>Relief (friction removed)</td><td>Delight (something created)</td></tr>
+<tr><td><b>If you charged for it</b></td><td>Trust dies — the rent-seeking electrician</td><td>Fair — they're getting a made thing</td></tr>
+<tr><td><b>Its real job</b></td><td>Acquire the asset &amp; build dependence</td><td>Monetise the dependence</td></tr>
+<tr><td><b>Krey examples</b></td><td>Fit-score, browse, angle-swipe, save/skip, compare</td><td>Render beyond daily-free, Style Me, planner, 3D twin</td></tr>
+</table>
+
+<h2><span class="n">3</span>The dependency arrow + the no-moving-up rule</h2>
+<p>The two rows are not two products. They are a <b>sequence with a dependency arrow</b>: the habit is what <i>makes the value valuable</i>.</p>
+<div class="diagram">
+<div class="layer">
+<div class="rail">Habit</div>
+<div class="nodes">
+<div class="node green"><div class="nt">Free fit-checks, browse, save/skip</div><div class="nd">build trust that the body is really yours + learn your taste · ~₹0 · produces data</div></div>
+</div>
+</div>
+<div class="flowdown">↓ &nbsp;makes valuable</div>
+<div class="layer">
+<div class="rail">Value</div>
+<div class="nodes">
+<div class="node violet"><div class="nt">Render · Style Me · plan · 3D twin</div><div class="nd">worth paying for <b>only because</b> the trust + taste already exist</div></div>
+</div>
+</div>
+</div>
+<p>A render is worth ₹10 only because the user already trusts the body in it is theirs — trust built by a hundred free fit-checks. A styling plan is worth a subscription only because Krey has watched enough save/skips to know the taste. Strip the habit away and the paid tier is a generic image generator nobody pays for. <b>The free layer isn't the cost of the paid layer — it's the reason the paid layer commands a price.</b></p>
+<div class="banner"><b>The no-moving-up rule (hard, not a dial).</b> You may never move an item <i>up</i> from habit to value to boost conversion. The instant "will this fit me?" costs money, you haven't monetised the habit — you've destroyed the thing building it, and starved the data engine that feeds every paid feature downstream. The habit layer stays free <b>even when it converts</b>, because its output isn't revenue, it's the asset. Harvest one layer up, on the created thing, where charging feels like buying — not like a toll on the user's own anxiety.</div>
+
+<h2><span class="n">4</span>The three seams</h2>
+<p>Any operation is classified by three seams. An item is filed correctly only when all three agree with its price.</p>
+<table>
+<tr><th>Seam</th><th>Free side</th><th>Paid side</th><th>Why</th></tr>
+<tr><td><b>S1 · Confidence vs Creation</b></td><td>"Will this work on me?"</td><td>"Make me the thing"</td><td>Confidence is the removed friction (the electrician); creation is a produced artifact.</td></tr>
+<tr><td><b>S2 · Reactive vs Proactive</b></td><td>They ask, you answer</td><td>You do the work before they ask</td><td>Charging for the user's own effort is a toll; charging for Krey's anticipation is value.</td></tr>
+<tr><td><b>S3 · Marginal cost to Krey</b></td><td>~₹0 to serve</td><td>Real GPU-seconds</td><td>Metering ₹0 things is extractive and kills footfall; metering GPU is a fair value signal.</td></tr>
+</table>
+
+<h2><span class="n">5</span>The two barriers</h2>
+<div class="two">
+<div class="fopt win"><div class="ot">Barrier 1 · Free → Metered</div><div class="od">Drawn at the <b>creation line</b>, not the confidence line. Everything that answers "will this work on me?" and everything that costs Krey ₹0 sits <b>below</b> it, free and unlimited. The line is crossed only by a <b>produced render beyond the free daily one</b>.</div><div class="pro">The electrician rule, literal: never charge for removing friction, only for making the new thing.</div></div>
+<div class="fopt win"><div class="ot">Barrier 2 · Metered → Subscription</div><div class="od">Drawn at the <b>proactive line</b>. Style Me, planner, and (later) anticipation are Krey doing labour the user didn't ask for. Their end-state home is the <b>subscription</b>, not a per-use token — they are the reason to pay ₹999.</div><div class="pro">Proactivity is the compounding value; it belongs behind the recurring line, not the meter.</div></div>
+</div>
+
+<h2><span class="n">6</span>The audit — per item</h2>
+<p>Every op in the locked map, run through the three seams. ✓ = correctly filed. <span class="verdict-flag">⚠</span> = mis-filed or missing; see §7.</p>
+<table>
+<tr><th>Token op</th><th>S1</th><th>S2</th><th>S3</th><th>Verdict</th></tr>
+<tr><td>Browse / discover — FREE</td><td>—</td><td>Reactive</td><td>₹0</td><td class="verdict-bake">✓ Free</td></tr>
+<tr><td>Model-preview (stock) — FREE</td><td>Confidence</td><td>Reactive</td><td>₹0 cached</td><td class="verdict-bake">✓ Free</td></tr>
+<tr><td>Angle-swipe / turntable — FREE</td><td>Confidence</td><td>Reactive</td><td>₹0 cached</td><td class="verdict-bake">✓ Free</td></tr>
+<tr><td><b>Fit-score</b> ("fits / suits me")</td><td>Confidence (core)</td><td>Reactive</td><td>~₹0 rule engine</td><td class="verdict-flag">⚠ unpriced — Fix 1</td></tr>
+<tr><td><b>Save / skip / wear-log</b></td><td>data</td><td>Reactive</td><td>₹0</td><td class="verdict-flag">⚠ protect — Fix 2</td></tr>
+<tr><td>First render / day — FREE</td><td>Creation</td><td>Reactive</td><td>GPU (the taste)</td><td class="verdict-bake">✓ Free daily</td></tr>
+<tr><td>Own-wardrobe render — OWNCOST 5</td><td>Creation</td><td>Reactive</td><td>GPU</td><td class="verdict-flag">⚠ tripwire — Fix 3</td></tr>
+<tr><td>Standard render — COST 10</td><td>Creation</td><td>Reactive</td><td>GPU</td><td class="verdict-bake">✓ Meter</td></tr>
+<tr><td>Scan-a-fit — LAZYCOST 15</td><td>Creation</td><td><b>Reactive</b></td><td>₹0 scan + GPU</td><td class="verdict-flag">⚠ mis-filed — Fix 4</td></tr>
+<tr><td>Style Me — LAZYCOST 15</td><td>Creation</td><td><b>Proactive</b></td><td>multi-render GPU</td><td class="verdict-have">→ subscription-native</td></tr>
+<tr><td>Planner / week — LAZYCOST 15</td><td>Creation</td><td><b>Max proactive</b></td><td>multi-render GPU</td><td class="verdict-have">→ subscription-native</td></tr>
+</table>
+
+<h2><span class="n">7</span>Four fixes — build constraints for the token pass</h2>
+<p>Recommended amendments to the closed map. They don't reopen the numbers; they correct filing and close two leaks. Settle them in the pending token-economy pass.</p>
+<ul>
+<li><b>Fix 1 · Expose fit-score as its own free, unlimited action.</b> It's your single most important free item and it isn't on the map. It's a rule engine (₹0, no GPU — the avatar-spec decouple), the electrician-friction you remove, the whole acquisition asset. <b>The fatal bug to avoid:</b> if the fit verdict only appears bundled inside a render, "will this fit me?" is effectively paywalled behind COST=10 — you become the rent-seeking electrician. Ship a standalone "check fit" (no render), unlimited. This is also what makes the parked M2 cost-first mode ("cheapest X in your size that suits your shape") work.</li>
+<li><b>Fix 2 · Save / skip / wear-log free and unmetered, forever.</b> These generate the data flywheel that trains the twin and powers V2. A token on any of them taxes the exact behaviour you're cultivating and starves your own future engine. Correctly unpriced today — flagged so it never <i>accidentally</i> gets a price when the wardrobe/vault is built.</li>
+<li><b>Fix 3 · Own-wardrobe render (OWNCOST 5) sits on a tripwire.</b> It builds the wear-log — a habit you're optimising for; the half-price correctly acknowledges it feeds your data. Same guardrail as LAZYCOST: <b>if usage data shows people not building their wardrobe to save tokens, cut it to free.</b> Consider making the <i>first</i> own-wardrobe render of the day free too — it's your data engine. Doctrine outranks margin.</li>
+<li><b>Fix 4 · Scan-a-fit → COST 10, not LAZYCOST 15.</b> LAZYCOST bundles two seams. Style Me and planner belong there (proactive, decision-load premium). But scan-a-fit is <b>reactive</b> — the user pointed at a garment; its cost is ₹0 on-device scan + one render. Pricing it at 15 overcharges a plain render. It's just a render from a different input → COST 10; the scan itself is free.</li>
+</ul>
+
+<h2><span class="n">8</span>Cost of acquisition, reframed</h2>
+<p>Your free tier <i>is</i> your cost of acquisition — but the reframe is the point: <b>it isn't a loss leader, it's the acquisition of the asset.</b> Every free fit-check and save/skip is data that trains the twin and earns you the right to anticipate (the V1-collects / V2-consumes doctrine). Unlike the electrician — a one-and-done transaction — Krey's free tier <b>compounds</b>.</p>
+<div class="callout"><b>Keep free</b> = everything below Barrier 1: all confidence (fit-score, preview, angle-swipe), all ₹0 ops (browse, save/skip, compare), and the daily render taste. <b>Charge / alert</b> = Barrier 1+ (renders beyond the free daily) and Barrier 2+ (proactivity). Free isn't the cost of acquisition; free is the <b>acquisition of the asset</b>.</div>
+
+<h2><span class="n">9</span>The alert discipline</h2>
+<p>The upgrade prompt fires at <b>Barrier 1</b>, and it is always phrased as <b>creation, never confidence</b>:</p>
+<div class="two">
+<div class="fopt"><div class="ot verdict-bake">Fair</div><div class="od">"You've used your free renders today — want unlimited?" The toll is on the <i>made thing</i>, after the habit's already been served free.</div></div>
+<div class="fopt"><div class="ot" style="color:#A32D2D">Trust-killer</div><div class="od">"Pay to see if it fits." A toll on the anxiety you exist to remove. This is the rent-seeking electrician — never do it.</div></div>
+</div>
+<p>The alert lives on the <b>render wall</b>, never on the fit-score. Same discipline as the standing rule to delete LAZYCOST if usage shows people avoiding Style Me to save tokens: doctrine outranks margin.</p>
+
+<h2><span class="n">10</span>Dependency &amp; hand-off</h2>
+<ul>
+<li><b>Barrier 2's price (₹999) is unvalidated until slice 4.</b> An unlimited tier is a bet that heavy-user render-volume × real per-render GPU cost stays under ₹999/yr. The avatar slice-4 GPU benchmark validates the whole subscription line — settle the annual price against the real number, not the placeholder.</li>
+<li><b>This doc feeds the pending token-economy pass</b> (which owns referral numbers, buy path, subscription tiers — interdependent, settle together). The four fixes are its inputs; the map stays locked until that pass.</li>
+<li><b>Lockstep:</b> when the fixes are accepted, propagate to the closed token map and the analytics spec (instrument fit-score-standalone, render-wall alert fired/converted, own-wardrobe-first-free).</li>
+</ul>
+
+<div class="foot"><strong>Bottom line.</strong> Habit is how you own the user; value-on-top is how you earn from owning them — and the ordering is non-negotiable, because reverse it and you get neither. Free everything below the creation line (confidence + ₹0 ops + the daily taste) because that's not a loss leader, it's the asset compounding into data and dependence. Meter the produced render beyond the daily free one. Reserve the subscription for proactivity — Krey doing work the user didn't ask for. And never, under any conversion pressure, put "will this fit me?" behind the wall.</div>
+</div>
