@@ -120,6 +120,30 @@ reason with. Real values live in the **backend**, are **env-overridable** (`toke
 against measured per-render GPU cost + the free-tier subsidy we allow (Slice 4 benchmark).
 The ₹999 tier especially is a bet unvalidated until that benchmark.
 
+## The dumb-money faucet (catalogue now, ads later)
+
+A durable behavioural truth: **people want simple ways to make dumb money** — low-effort,
+near-passive upside they don't have to work for. It's one of the strongest pulls on a 20–28
+GenZ audience, and it's cheap to give.
+
+In a fashion catalogue this is a **feature**, not a bolt-on: let a user tag / share the fits
+they wear or love, and **earn when their tag drives a try-on or a buy** (creator affiliate on
+the shoppable feed — `shop_the_look` / `creator_render_share`, see `docs/scope_bakeins.md`).
+It's the same move as the advocacy faucet above — *the act that earns is the act that grows
+Krey* — so the growth engine and the earning are one act, and the earning stays low-effort:
+share a look, get paid.
+
+**Earned in tokens first** (it runs through the one-currency wall, not a cash-out door we
+haven't built), and only **later realised as a revenue model**: once inventory + traffic are
+real, brands pay for catalogue placement / affiliate and the creator cut becomes a genuine
+**ads / affiliate rev stream** — Krey takes the spread. The feature *seeds* the business
+model rather than costing us.
+
+Guardrails: it sits **on top of the Habit Line** (earning is bonus value, never gated in
+front of the fit answer or the free render); keep it **honest** (no fake scarcity, no
+invented payouts); and it's an **M2 surface** (the creator rail / shoppable feed), not M1 —
+bake the hooks now, switch the money on when the audience is there.
+
 ### First measurement (the math behind the two open loops)
 
 A first real render was benchmarked on Replicate (IDM-VTON, the example run) so the ₹999
